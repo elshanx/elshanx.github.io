@@ -9,7 +9,9 @@ export function image(key: string): ImageMetadata {
   return file.default
 }
 
-export async function screenShot(slug: string): Promise<string> {
-  const { src } = await getImage({ src: image(`shots/${slug}.jpg`), width: 1440, format: 'webp' })
+export async function webp(key: string, width?: number): Promise<string> {
+  const { src } = await getImage({ src: image(key), width, format: 'webp' })
   return src
 }
+
+export const screenShot = (slug: string): Promise<string> => webp(`shots/${slug}.jpg`, 1440)

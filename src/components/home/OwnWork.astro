@@ -1,6 +1,6 @@
 ---
-import { getImage, Picture } from 'astro:assets'
-import { image } from '../../assets/images.ts'
+import { Picture } from 'astro:assets'
+import { image, webp } from '../../assets/images.ts'
 import { moreWork } from '../../data/projects.ts'
 import { site } from '../../data/site.ts'
 import { getProject } from '../../lib/projects.ts'
@@ -13,7 +13,7 @@ const shown = Object.entries(notes).flatMap(([slug, note]) => {
   const project = getProject(slug)
   return project ? [{ ...project, note }] : []
 })
-const posters = await Promise.all(shown.map(({ media }) => getImage({ src: image(media.image), format: 'webp' })))
+const posters = await Promise.all(shown.map(({ media }) => webp(media.image)))
 const github = site.links.find(({ label }) => label === 'GitHub')
 ---
 
@@ -25,7 +25,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
         <figure>
           <a class="shot" href={`/work/${slug}/`} aria-label={`${title} case study`}>
             {media.video ? (
-              <video data-clip muted loop playsinline preload="none" poster={posters[index].src} aria-label={media.alt}>
+              <video data-clip muted loop playsinline preload="none" poster={posters[index]} aria-label={media.alt}>
                 <source src={media.video} type="video/mp4" />
               </video>
             ) : (
