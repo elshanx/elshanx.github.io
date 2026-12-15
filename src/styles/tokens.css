@@ -1,0 +1,16 @@
+:root {
+  --bg: #0a0d14;
+  --surface: #131824;
+  --ink: #e9edf3;
+  --muted: #8891a1;
+  --accent: #5a9bfc;
+  --accent-ink: #0a0d14;
+  --font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --margin: clamp(20px, 2.25vw, 32px);
+  --section: clamp(112px, 13vw, 200px);
+  --text: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  --small: 1rem;
+  --statement: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  --heading: clamp(2rem, 1.6rem + 1.1vw, 2.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

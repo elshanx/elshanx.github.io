@@ -1,0 +1,164 @@
+---
+import { Picture } from 'astro:assets'
+import { image } from '../assets/images.ts'
+import { site } from '../data/site.ts'
+import { telHref, whatsappUrl } from '../lib/contact.ts'
+
+const words = site.fullName.split(' ')
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <p class="side start">{site.city}, {site.country}<br /><span class="muted" data-clock>{site.utcOffsetLabel}</span></p>
+  <div class="frame">
+    <Picture
+      src={image('portrait.jpg')}
+      formats={['avif', 'webp']}
+      widths={[400, 760, 1024]}
+      sizes="(min-width: 768px) min(380px, 40vh, 36vw), 56vw"
+      loading="eager"
+      fetchpriority="high"
+      alt={site.fullName}
+    />
+  </div>
+  <p class="side end">{site.employerRole} at {site.employer}<br /><span class="muted">{site.availability}</span></p>
+  <h1 id="hero-name" class="name">
+    {words.map((word) => <span class="word"><span>{word}</span></span>)}
+  </h1>
+  <p class="intro">{site.intro}</p>
+  <div class="act">
+    <div class="row">
+      <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href={telHref(site.phone.digits)} data-hero-call>Call {site.phone.display}</a>
+    </div>
+    <p class="live" data-call-line>{site.city}, {site.utcOffsetLabel}</p>
+  </div>
+</section>
+
+<script>
+  import '../client/clock.ts'
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, min(380px, 40svh, 36vw)) 1fr;
+    grid-template-areas: 'start frame end' 'name name name' 'intro intro act';
+    align-items: end;
+    column-gap: 24px;
+    padding: clamp(8px, 2vw, 24px) var(--margin) 0;
+  }
+
+  .frame {
+    grid-area: frame;
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .side {
+    padding-bottom: 8px;
+    line-height: 1.45;
+  }
+
+  .start {
+    grid-area: start;
+  }
+
+  .end {
+    grid-area: end;
+    text-align: right;
+  }
+
+  .name {
+    grid-area: name;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    margin-top: 0.12em;
+    font-size: calc((100vw - 2 * var(--margin)) / 6.9);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  .intro {
+    grid-area: intro;
+    align-self: start;
+    max-width: 40rem;
+    margin-top: clamp(28px, 3vw, 48px);
+    font-size: var(--statement);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .act {
+    grid-area: act;
+    align-self: start;
+    display: grid;
+    gap: 14px;
+    justify-items: end;
+    margin-top: clamp(28px, 3vw, 48px);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .live {
+    min-height: 2lh;
+    font-size: var(--small);
+    color: var(--muted);
+    text-align: right;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: 'frame frame' 'name name' 'intro intro' 'act act' 'start end';
+    }
+
+    .frame {
+      width: 56vw;
+      justify-self: center;
+    }
+
+    .name {
+      margin-top: 0.2em;
+      font-size: calc((100vw - 2 * var(--margin)) / 3.9);
+    }
+
+    .intro,
+    .act {
+      margin-top: 24px;
+    }
+
+    .act {
+      justify-items: stretch;
+    }
+
+    .row {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+
+    .live {
+      text-align: left;
+    }
+
+    .side {
+      align-self: start;
+      margin-top: 32px;
+      font-size: var(--small);
+    }
+  }
+</style>

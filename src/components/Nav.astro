@@ -1,0 +1,75 @@
+---
+import { site } from '../data/site.ts'
+import { telHref } from '../lib/contact.ts'
+
+interface Props {
+  lang?: string
+}
+
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/blog/', label: 'Writing' },
+]
+---
+
+<header class="bar" lang={Astro.props.lang}>
+  <a class="mark" href="/">{site.handle}</a>
+  <nav aria-label="Main">
+    <ul>{links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
+  </nav>
+  <a class="btn call" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`}>Call</a>
+</header>
+
+<style>
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px 40px;
+    padding: 20px var(--margin);
+  }
+
+  .mark {
+    font-weight: 500;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  ul {
+    display: flex;
+    gap: 32px;
+  }
+
+  nav a {
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  .call {
+    padding: 12px 18px;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 639px) {
+    .bar {
+      grid-template-columns: 1fr auto;
+      padding-block: 14px 8px;
+    }
+
+    nav {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+
+    ul {
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+</style>
