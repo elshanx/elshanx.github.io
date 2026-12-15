@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content'
+import PostList from '../../components/PostList.astro'
+import Base from '../../layouts/Base.astro'
+import { visiblePosts } from '../../lib/posts.ts'
+
+const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
+---
+
+<Base title="Writing by Elshan Alkhabaz" description="Posts by Elshan Alkhabaz, front-end engineer in Baku, on fast websites for businesses, SEO, and calls and WhatsApp in one tap.">
+  <section class="section blog">
+    <h1>Writing</h1>
+    <PostList posts={posts} heading="h2" />
+  </section>
+</Base>
+
+<style>
+  .blog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px clamp(40px, 6vw, 96px);
+    align-items: start;
+    min-height: 60svh;
+  }
+
+  h1 {
+    font-size: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 767px) {
+    .blog {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

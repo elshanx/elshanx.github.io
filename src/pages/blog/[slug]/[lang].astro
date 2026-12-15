@@ -1,0 +1,13 @@
+---
+import PostPage from '../../../components/PostPage.astro'
+import { postPaths } from '../_paths.ts'
+import type { PostProps } from '../_paths.ts'
+
+export const getStaticPaths = () => postPaths(false)
+
+type Props = PostProps
+
+const { entry, versions } = Astro.props
+---
+
+<PostPage entry={entry} versions={versions} />

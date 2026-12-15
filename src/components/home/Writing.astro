@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content'
+import { visiblePosts } from '../../lib/posts.ts'
+import PostList from '../PostList.astro'
+
+const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
+---
+
+{
+  posts.length > 0 && (
+    <section id="writing" class="section writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <div>
+        <PostList posts={posts} heading="h3" limit={3} />
+        <a class="link more" href="/blog/">
+          All posts
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .writing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 767px) {
+    .writing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

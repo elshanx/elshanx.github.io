@@ -1,0 +1,86 @@
+---
+import { render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
+import { formatDate } from '../lib/time.ts'
+import '../styles/prose.css'
+
+interface Props {
+  entry: CollectionEntry<'blog'>
+  versions: CollectionEntry<'blog'>[]
+}
+
+const { entry, versions } = Astro.props
+const { title, description, date, topic } = entry.data
+const { Content } = await render(entry)
+const current = postVersion(entry)
+const links = versions.map(postVersion)
+const absolute = (path: string): string => new URL(path, Astro.site).href
+const alternates =
+  links.length > 1
+    ? [...links.map(({ lang, path }) => ({ hreflang: lang, href: absolute(path) })), { hreflang: 'x-default', href: absolute(links[0].path) }]
+    : undefined
+---
+
+<Base title={`${title} · Elshan Alkhabaz`} description={description} lang={current.lang} alternates={alternates}>
+  <article class="section post">
+    <h1>{title}</h1>
+    <p class="meta muted" lang="en">{formatDate(date)} · {topic} · {readingMinutes(entry.body ?? '')} min read</p>
+    {
+      links.length > 1 && (
+        <nav class="meta langs" aria-label="Languages" lang="en">
+          Read in
+          {links.map(({ lang, path }) =>
+            path === current.path ? (
+              <span aria-current="page" lang={lang}>
+                {LANG_NAMES[lang]}
+              </span>
+            ) : (
+              <a class="link" href={path} lang={lang} hreflang={lang}>
+                {LANG_NAMES[lang]}
+              </a>
+            ),
+          )}
+        </nav>
+      )
+    }
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="link back" href="/blog/" lang="en">All posts</a>
+  </article>
+</Base>
+
+<style>
+  .post {
+    max-width: calc(44rem + 2 * var(--margin));
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-size: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .meta {
+    margin-top: 16px;
+    font-size: var(--small);
+  }
+
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .langs span {
+    color: var(--ink);
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 64px;
+  }
+</style>

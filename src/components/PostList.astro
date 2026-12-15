@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { LANG_NAMES, originalsNewestFirst, postVersion, readingMinutes, versionsOf } from '../lib/posts.ts'
+import { formatDate } from '../lib/time.ts'
+
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  heading: 'h2' | 'h3'
+  limit?: number
+}
+
+const { posts, heading: Heading, limit } = Astro.props
+const originals = originalsNewestFirst(posts).slice(0, limit)
+const translationsOf = (slug: string) => versionsOf(posts, slug).map(postVersion).filter(({ isOriginal }) => !isOriginal)
+---
+
+{
+  originals.length === 0 ? (
+    <p class="muted">No posts yet.</p>
+  ) : (
+    <ul class="posts">
+      {originals.map((post) => {
+        const { slug, path } = postVersion(post)
+        const translations = translationsOf(slug)
+        return (
+          <li>
+            <Heading class="title">
+              <a href={path} lang={post.data.lang}>
+                {post.data.title}
+              </a>
+              {post.data.draft && <span class="muted"> (draft)</span>}
+            </Heading>
+            <p class="meta muted">
+              {post.data.topic} · {readingMinutes(post.body ?? '')} min read · {formatDate(post.data.date)}
+            </p>
+            {translations.length > 0 && (
+              <p class="meta muted">
+                Also in{' '}
+                {translations.map(({ lang, path: href }, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a class="link" href={href} lang={lang} hreflang={lang}>
+                      {LANG_NAMES[lang]}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .posts {
+    display: grid;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .title {
+    font-size: var(--statement);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .title a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    margin-top: 8px;
+    font-size: var(--small);
+  }
+</style>
