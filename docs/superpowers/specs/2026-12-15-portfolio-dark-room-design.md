@@ -1,6 +1,6 @@
 # Portfolio "dark room" — design
 
-Status: approved by Elshan on 2026-12-15. One choice is open: the typeface (see Open items).
+Status: approved by Elshan on 2026-12-15.
 
 Supersedes `2026-11-19-portfolio-redesign-design.md` (the Zain-style Next.js build on the `redesign` branch). That spec stays as the record of the earlier build. Where the two disagree, this one wins.
 
@@ -68,6 +68,7 @@ Audiences, in order:
 - Telegram: @elshanx (`https://t.me/elshanx`). Elshan uses the handle elshanx everywhere.
 - Bank work at CV level: PASHA Bank and AccessBank work is described as the CV describes it (onboarding app for business clients, micro frontends, a component library used by 20+ developers; an operations platform with 30+ modules). This replaces the old "only role and dates" rule.
 - Case studies: DAYAQ, frontpage and qaqash keep their pages, on one shared template. The experience section replaces the filtered timeline.
+- Typeface: Geist, picked from the comparison in `fonts.html`.
 - Kept from the old spec: Lenis smooth scroll (off with reduced motion), Vercel hosting, content in typed files, cutover by branch (master stays untouched until launch).
 
 ### Builder's calls (Elshan can override)
@@ -91,7 +92,7 @@ Stack and structure:
 Look:
 
 - **Palette** (dealt "Night and cornflower"): bg `#0a0d14`, surface `#131824`, ink `#e9edf3`, muted `#8891a1`, accent `#5a9bfc` (the Call button and focus rings only), accent ink `#0a0d14`.
-- **Type:** one family, self-hosted from its `@fontsource-variable` package (SIL Open Font License). Light for the name, 400 and 500 elsewhere. The family must have every Azerbaijani and Russian letter, because posts can be translated. Five pass that check: Geist, Onest, Inter, IBM Plex Sans and Commissioner. Elshan picks one in `fonts.html`. The sheet dealt Switzer, but Switzer has no Ə ə and no Cyrillic, and its licence (ITF FFL 2.0, section 02) forbids its files in a public repository.
+- **Type: Geist**, self-hosted from `@fontsource-variable/geist` (SIL Open Font License). Light for the name, 400 and 500 elsewhere. It has every Azerbaijani and Russian letter, which translated posts need. The sheet dealt Switzer, but Switzer has no Ə ə and no Cyrillic, and its licence (ITF FFL 2.0, section 02) forbids its files in a public repository.
 - The portrait is shown square, with its backdrop graded to `#0a0d14`. No fade masks on any picture.
 
 ### Redraws from the direction sheet
@@ -102,7 +103,7 @@ Look:
 - **Work:** dealt "loose scatter". Now the 3D laptop with an active project list. Reason: Elshan picked option A.
 - **Features (a stepping scene over a photo):** now experience as text only. Reason: no Baku photos. It is the page's one quiet screen.
 - **Type size:** the sheet keeps headings at 28–40px with one line up to 5vw. The name is the one big line, at about 11vw. Reason: the references Elshan sent (Thomas Jackson, Leo Carter) lead with a big name. Section headings stay at 40px.
-- **Type family:** Switzer → Elshan's pick (letters and licence, above).
+- **Type family:** Switzer → Geist (letters and licence, above).
 - **Showcase ("headline you can type"):** dropped. The 3D laptop is the page's one interactive thing.
 
 ## Page structure
@@ -164,7 +165,7 @@ The phone layout is its own composition in the same order. Each section opens wi
 ## Constraints
 
 - Elshan's code rules: explicit TypeScript types, no `any`, ES modules, no code comments, every source file under 150 lines, shared code extracted once, short lowercase commit messages.
-- Dependencies, each with its reason: `astro` (framework), `@astrojs/sitemap` and `@astrojs/rss` (search), `three` and `@types/three` (3D), the picked `@fontsource-variable` package (type), `lenis` (kept). `sharp` only if Astro's image service needs it. Anything else needs a written reason.
+- Dependencies, each with its reason: `astro` (framework), `@astrojs/sitemap` and `@astrojs/rss` (search), `three` and `@types/three` (3D), `@fontsource-variable/geist` (type), `lenis` (kept). `sharp` only if Astro's image service needs it. Anything else needs a written reason.
 - design-taste-frontend house rules apply. Gate: `lint.mjs` and `inspect.mjs` at 1440, 768 and 390 on the built site.
 - No third-party requests at runtime. Only links the visitor clicks leave the site.
 - Site copy in plain English. Translated posts are Elshan's; the builder drafts one only when Elshan asks.
@@ -190,9 +191,7 @@ Section layouts within the house rules, spacing, motion timing (the dealt signat
 
 ## Open items
 
-Before building: the typeface. Elshan picks Geist, Onest, Inter, IBM Plex Sans or Commissioner in `fonts.html`.
-
-Before launch:
+Nothing blocks building. Before launch:
 
 - The domain (Elshan buys it). Canonical URLs, hreflang and RSS depend on it.
 - Each client's OK to show their site. Time Academy's page shows named students with photos.
