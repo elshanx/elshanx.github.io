@@ -1,0 +1,72 @@
+import type { Job } from '../lib/types.ts'
+
+export const cvHeadline = 'Front-End Engineer · Angular, TypeScript, RxJS, React · Banking & Payments'
+
+export const cvSummary =
+  'Front-end engineer with 6 years of experience in Angular, React and TypeScript, 5 of them in banking. Built a 30+ module Angular platform that thousands of bank employees use daily, payment monitoring (AZIPS, SWIFT) and online onboarding, plus Web3 checkout for an NFT marketplace.'
+
+export const jobs: Job[] = [
+  {
+    company: 'PASHA Bank',
+    role: 'Software Engineer',
+    place: 'Baku, Azerbaijan',
+    years: '2023 to now',
+    dates: 'December 2023 – present',
+    summary: 'I lead the front-end of the onboarding app for business clients. I moved it to micro frontends and built a component library that 20+ developers use.',
+    highlights: [
+      "Lead front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online.",
+      'Migrated large monolithic front-end apps to Micro Frontends with Webpack 5 Module Federation; each MFE shares dependencies with the host app without version conflicts.',
+      'Architected a React and TypeScript UI component library, documented in Storybook and used by all 20+ front-end developers.',
+      'Wrote multi-step onboarding forms in React and TypeScript, with client-side validation and REST API integration.',
+      'Review code and set front-end standards for the team in Agile sprints with back-end, design and business teams.',
+    ],
+  },
+  {
+    company: 'AccessBank',
+    role: 'Software Engineer',
+    place: 'Baku, Azerbaijan',
+    years: '2021 to 2023',
+    dates: 'December 2021 – December 2023',
+    summary: 'An operations platform with 30+ modules: payment monitoring, cards, terminals and compliance reports.',
+    highlights: [
+      "Developed the bank's internal operations platform in Angular, TypeScript and RxJS. It has 30+ modules for payments, compliance, lending and back office, and thousands of employees use it daily.",
+      'Built monitoring tools for interbank payments through AZIPS, SWIFT and the low-value clearing system (XÖHKS), with live status counters, exception queues, postponed payment handling, PDF payment documents and Excel export.',
+      'Created anti-money-laundering (goAML) reports with a rules-based validation engine covering 17 transaction types, and CRS/FATCA (W-8, W-9) forms for regulatory reporting.',
+      'Added management screens for payment terminals, Visa and Mastercard card services, the corporate payment portal and MPay/eManat reconciliation.',
+      'Added real-time progress for long-running jobs (tax payment files, credit bureau requests, card files) with SignalR.',
+      'Implemented JWT authentication with token refresh, role-based permissions and a shared component library for all modules.',
+      'Migrated the app from legacy MVC to Angular and added internationalization (i18n) in 3 languages (AZ, EN, RU).',
+    ],
+  },
+  {
+    company: 'Zazmic',
+    role: 'Front-End Engineer (contract, full-time)',
+    place: 'Remote',
+    years: '2022 to 2023, remote',
+    dates: 'November 2022 – March 2023',
+    summary: 'A wine NFT marketplace with 40+ pages and card checkout.',
+    highlights: [
+      'Developed the React front-end of Winechain, a wine NFT marketplace (40+ pages), and its admin panel, in a multinational team.',
+      'Built Web3 buy and sell flows with Web3.js and smart contracts (USDC allowance and NFT approval checks), Magic wallets and Ramp card top-ups.',
+      'Wrote the card checkout where users redeem NFTs for physical bottles: saved cards, shipping, EU delivery options, VAT totals and storage plans.',
+      'Added real-time notifications with Socket.IO, Redux Toolkit and Redux-Saga.',
+      'Mentored teammates and reviewed their code; added Husky pre-commit linting and production feature flags.',
+    ],
+  },
+  {
+    company: 'Baku Creative Projects',
+    role: 'Front-End Developer',
+    place: 'Baku, Azerbaijan',
+    years: '2020 to 2021',
+    dates: 'November 2020 – August 2021',
+    summary: 'Responsive websites and SEO.',
+    highlights: ['Built responsive websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
+  },
+]
+
+export const skills: string[] = [
+  'TypeScript', 'JavaScript (ES6+)', 'Angular', 'RxJS', 'Angular Material', 'HTML5', 'CSS3', 'SCSS', 'Flexbox',
+  'Responsive web design', 'React', 'Redux Toolkit', 'Redux-Saga', 'Next.js', 'Micro Frontends (Module Federation)',
+  'Webpack', 'Storybook', 'Web3.js', 'Socket.IO', 'SignalR', 'Tailwind', 'Ant Design', 'Node.js', 'Express', 'NestJS',
+  'Prisma', 'PostgreSQL', 'MongoDB', 'Unit testing', 'Git', 'Jira', 'Agile',
+]

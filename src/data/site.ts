@@ -1,26 +1,28 @@
 import type { Site } from '../lib/types.ts'
 
-const email = 'elshanxakbarov@gmail.com'
+const email = 'elshan.alkhabaz@icloud.com'
+const linkedIn = 'https://www.linkedin.com/in/elshanx/'
 
 export const site: Site = {
-  name: 'Elshan',
-  fullName: 'Elshan Akbarov',
+  handle: 'elshanx',
+  fullName: 'Elshan Alkhabaz',
   role: 'Front-end engineer',
-  location: 'Baku, AZ',
+  intro: 'Front-end engineer in Baku. I build fast websites and web apps for businesses, and payment software for banks.',
+  city: 'Baku',
+  country: 'Azerbaijan',
   timeZone: 'Asia/Baku',
   utcOffsetLabel: 'GMT+4',
-  employer: 'Pasha Bank',
-  employerRole: 'Front-end engineer',
-  availability: 'Open to freelance',
+  employer: 'PASHA Bank',
+  employerRole: 'Software engineer',
+  availability: 'Open to freelance projects',
   email,
+  phone: { display: '+994 51 798 67 71', digits: '994517986771' },
+  callHours: { from: 10, to: 20 },
   links: [
     { label: 'Email', href: `mailto:${email}`, display: email },
     { label: 'GitHub', href: 'https://github.com/elshanx', display: '@elshanx' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/elshanx/', display: 'in/elshanx' },
-    { label: 'Telegram', href: 'https://t.me/ElshanAkbarov', display: '@ElshanAkbarov' },
+    { label: 'LinkedIn', href: linkedIn, display: 'in/elshanx' },
+    { label: 'Telegram', href: 'https://t.me/elshanx', display: '@elshanx' },
   ],
-  about: [
-    'I’m Elshan, a front-end engineer in Baku. Since 2023 I’ve worked at Pasha Bank. Outside of it I take on a few freelance builds and make small tools for myself — mostly Next.js and TypeScript, lately Swift and Rust too.',
-    'I care about pages that load fast, read well and work from the keyboard.',
-  ],
+  recommendationsUrl: linkedIn,
 }

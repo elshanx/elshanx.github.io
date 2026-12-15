@@ -2,14 +2,13 @@ import type { Project } from '../../lib/types.ts'
 
 export const qaqash: Project = {
   slug: 'qaqash',
-  index: '03',
   title: 'qaqash',
   period: '2026',
   role: 'Design and development',
   summary: 'A macOS notch companion for Claude Code and music. Allow or deny from the notch, see sessions on hover. Runs fully on your Mac.',
   stack: ['Swift 6', 'SwiftUI', 'macOS'],
   inProgress: true,
-  media: { tone: 'inverse', label: 'qaqash — notch demo', src: '/work/qaqash-poster.webp', video: '/work/qaqash.mp4', width: 608, height: 240 },
+  media: { image: 'work/qaqash-poster.webp', alt: 'qaqash in the Mac notch', video: '/work/qaqash.mp4' },
   links: [{ label: 'Source', href: 'https://github.com/elshanx/qaqash', display: 'github.com/elshanx/qaqash' }],
   sections: [
     {

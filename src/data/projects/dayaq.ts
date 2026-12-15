@@ -2,15 +2,14 @@ import type { Project } from '../../lib/types.ts'
 
 export const dayaq: Project = {
   slug: 'dayaq',
-  index: '01',
-  title: 'dayaq',
+  title: 'DAYAQ',
   period: 'Freelance · 2026 — now',
   role: 'Sole developer, freelance',
   summary: 'Marketing site and admin for a home-care service in Azerbaijan. Three languages, edited by the client in a rich-text admin, built to rank in local search.',
   stack: ['Next.js 16', 'Prisma', 'Postgres', 'Playwright'],
   inProgress: false,
-  media: { tone: 'surface', label: 'dayaq — home page', src: '/work/dayaq.webp', width: 1440, height: 1000 },
-  links: [{ label: 'Live site', href: 'https://dayaq.vercel.app', display: 'dayaq.vercel.app' }],
+  media: { image: 'stills/dayaq.jpg', alt: 'The DAYAQ site on a laptop' },
+  links: [{ label: 'Live site', href: 'https://www.dayag.az/', display: 'dayag.az' }],
   sections: [
     {
       heading: 'Overview',
