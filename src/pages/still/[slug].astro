@@ -1,6 +1,5 @@
 ---
-import { getImage } from 'astro:assets'
-import { image } from '../../assets/images.ts'
+import { screenShot } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 
 export function getStaticPaths(): { params: { slug: string } }[] {
@@ -9,7 +8,7 @@ export function getStaticPaths(): { params: { slug: string } }[] {
 }
 
 const { slug } = Astro.params
-const shot = await getImage({ src: image(`shots/${slug}.jpg`), width: 1440, format: 'webp' })
+const shot = await screenShot(slug)
 ---
 
 <!doctype html>
@@ -20,7 +19,7 @@ const shot = await getImage({ src: image(`shots/${slug}.jpg`), width: 1440, form
     <title>Still: {slug}</title>
   </head>
   <body>
-    <canvas data-shot={shot.src}></canvas>
+    <canvas data-shot={shot}></canvas>
     <script>
       import { createLaptopScene, loadScreenTexture } from '../../client/laptop/model.ts'
 

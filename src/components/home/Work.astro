@@ -1,13 +1,22 @@
 ---
 import { Picture } from 'astro:assets'
-import { image } from '../../assets/images.ts'
+import { image, screenShot } from '../../assets/images.ts'
 import { alsoBuilt, clients } from '../../data/clients.ts'
+
+const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title">Client work</h2>
   <div class="wx">
-    <div class="stage" data-stage data-active="0" role="img" aria-label={`Laptop showing ${clients[0].display}`}>
+    <div
+      class="stage"
+      data-stage
+      data-active="0"
+      data-shots={JSON.stringify(shots)}
+      role="img"
+      aria-label={`Laptop showing ${clients[0].display}`}
+    >
       {
         clients.map(({ slug }, index) => (
           <Picture
@@ -74,9 +83,29 @@ import { alsoBuilt, clients } from '../../data/clients.ts'
   }
 
   .stage {
+    position: relative;
     display: grid;
     aspect-ratio: 4 / 3;
     background: var(--bg);
+  }
+
+  .stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 300ms var(--ease);
+  }
+
+  .stage :global(canvas[data-on]) {
+    opacity: 1;
+  }
+
+  .stage :global(canvas:active) {
+    cursor: grabbing;
   }
 
   .stage :global(picture) {

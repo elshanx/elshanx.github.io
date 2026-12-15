@@ -86,6 +86,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement): LaptopScene {
       })
       scene.environment?.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
     },
   }
 }
