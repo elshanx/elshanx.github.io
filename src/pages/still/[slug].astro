@@ -1,0 +1,50 @@
+---
+import { getImage } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+import { clients } from '../../data/clients.ts'
+
+export function getStaticPaths(): { params: { slug: string } }[] {
+  if (import.meta.env.PROD) return []
+  return clients.map(({ slug }) => ({ params: { slug } }))
+}
+
+const { slug } = Astro.params
+const shot = await getImage({ src: image(`shots/${slug}.jpg`), width: 1440, format: 'webp' })
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Still: {slug}</title>
+  </head>
+  <body>
+    <canvas data-shot={shot.src}></canvas>
+    <script>
+      import { createLaptopScene, loadScreenTexture } from '../../client/laptop/model.ts'
+
+      const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-shot]')
+      if (canvas?.dataset.shot) {
+        const laptop = createLaptopScene(canvas)
+        laptop.setSize(960, 720, devicePixelRatio)
+        laptop.setScreen(await loadScreenTexture(canvas.dataset.shot))
+        laptop.render()
+        requestAnimationFrame(() => (document.documentElement.dataset.stillReady = 'true'))
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0a0d14;
+      }
+
+      canvas {
+        display: block;
+        width: 960px;
+        height: 720px;
+      }
+    </style>
+  </body>
+</html>

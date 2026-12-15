@@ -9,7 +9,8 @@
     "check": "astro check",
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.ts\"",
-    "capture": "node scripts/capture.ts"
+    "capture": "node scripts/capture.ts",
+    "stills": "node scripts/stills.ts"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

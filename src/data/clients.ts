@@ -29,7 +29,7 @@ export const clients: ClientSite[] = [
 ]
 
 export const alsoBuilt: AlsoBuilt[] = [
-  { name: 'Diksiya Akademiyası', note: 'speech courses', href: 'https://www.diksiya.az/', display: 'diksiya.az' },
+  { name: 'Diksiya Akademiyası', note: 'speech courses, diksiya.az', href: 'https://www.diksiya.az/', display: 'diksiya.az' },
   {
     name: 'FIRST LEGO League Azerbaijan',
     note: 'live in 2023, then moved to firstlegoleague.org',
