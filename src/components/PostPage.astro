@@ -1,8 +1,12 @@
 ---
 import { render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
+import { cardImage, image } from '../assets/images.ts'
+import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
 import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
+import { postSchema } from '../lib/schema.ts'
+import { requireSite } from '../lib/site-url.ts'
 import { formatDate } from '../lib/time.ts'
 import '../styles/prose.css'
 
@@ -17,13 +21,29 @@ const { Content } = await render(entry)
 const current = postVersion(entry)
 const links = versions.map(postVersion)
 const absolute = (path: string): string => new URL(path, Astro.site).href
+const card = image('og/blog.png')
+const schema = postSchema(
+  { ...entry.data, lang: current.lang },
+  absolute(current.path),
+  site,
+  requireSite(Astro.site).origin,
+  absolute(await cardImage(card)),
+)
 const alternates =
   links.length > 1
     ? [...links.map(({ lang, path }) => ({ hreflang: lang, href: absolute(path) })), { hreflang: 'x-default', href: absolute(links[0].path) }]
     : undefined
 ---
 
-<Base title={`${title} · Elshan Alkhabaz`} description={description} lang={current.lang} alternates={alternates}>
+<Base
+  title={`${title} · Elshan Alkhabaz`}
+  description={description}
+  lang={current.lang}
+  alternates={alternates}
+  ogImage={card}
+  ogType="article"
+  schema={schema}
+>
   <article class="section post">
     <h1>{title}</h1>
     <p class="meta muted" lang="en">{formatDate(date)} · {topic} · {readingMinutes(entry.body ?? '')} min read</p>

@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site.ts'
+import Base from '../layouts/Base.astro'
+import { telHref } from '../lib/contact.ts'
+---
+
+<Base title="Page not found · Elshan Alkhabaz" description="This page does not exist. Go to the home page, read the writing, or call Elshan.">
+  <section class="section missing">
+    <h1>This page does not exist</h1>
+    <p class="note">The link may be old, or the address may have a typo.</p>
+    <p class="ways">
+      <a class="link" href="/">Home</a>
+      <a class="link" href="/blog/">Writing</a>
+      <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    align-content: center;
+    min-height: 72svh;
+  }
+
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(3.25rem, 1.5rem + 7vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .note {
+    margin-top: 32px;
+    font-size: var(--statement);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: center;
+    margin-top: 48px;
+  }
+</style>

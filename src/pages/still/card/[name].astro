@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/geist'
+import '../../../styles/tokens.css'
+import { Image } from 'astro:assets'
+import { image } from '../../../assets/images.ts'
+import { cards } from '../../../data/cards.ts'
+import { site } from '../../../data/site.ts'
+
+export function getStaticPaths(): { params: { name: string }; props: { line: string } }[] {
+  if (import.meta.env.PROD) return []
+  return Object.entries(cards).map(([name, line]) => ({ params: { name }, props: { line } }))
+}
+
+interface Props {
+  line: string
+}
+
+const { line } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Card: {Astro.params.name}</title>
+  </head>
+  <body>
+    <main class="card">
+      <Image src={image('portrait.jpg')} width={630} height={630} densities={[1, 2]} alt="" loading="eager" />
+      <div class="text">
+        <p class="name">{site.fullName}</p>
+        <p class="line">{line}</p>
+      </div>
+    </main>
+    <style>
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+      }
+
+      .card {
+        display: grid;
+        grid-template-columns: 630px 1fr;
+        height: 630px;
+      }
+
+      img {
+        display: block;
+        width: 630px;
+        height: 630px;
+        object-fit: cover;
+      }
+
+      .text {
+        align-self: center;
+        padding: 0 64px 0 8px;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .name {
+        font-size: 104px;
+        font-weight: 300;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+      }
+
+      .line {
+        margin-top: 32px;
+        font-size: 32px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </body>
+</html>

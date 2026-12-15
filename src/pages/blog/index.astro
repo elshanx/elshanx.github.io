@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { image } from '../../assets/images.ts'
 import PostList from '../../components/PostList.astro'
 import Base from '../../layouts/Base.astro'
 import { visiblePosts } from '../../lib/posts.ts'
@@ -7,7 +8,7 @@ import { visiblePosts } from '../../lib/posts.ts'
 const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
 ---
 
-<Base title="Writing by Elshan Alkhabaz" description="Posts by Elshan Alkhabaz, front-end engineer in Baku, on fast websites for businesses, SEO, and calls and WhatsApp in one tap.">
+<Base title="Writing by Elshan Alkhabaz" ogImage={image('og/blog.png')} description="Posts by Elshan Alkhabaz, front-end engineer in Baku, on fast websites for businesses, SEO, and calls and WhatsApp in one tap.">
   <section class="section blog">
     <h1>Writing</h1>
     <PostList posts={posts} heading="h2" />
