@@ -123,7 +123,7 @@ const words = site.fullName.split(' ')
 
   @media (max-width: 767px) {
     .hero {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas: 'frame frame' 'name name' 'intro intro' 'act act' 'start end';
     }
 

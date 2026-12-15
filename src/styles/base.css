@@ -131,3 +131,7 @@ p {
 .link:hover {
   text-decoration-color: var(--ink);
 }
+
+.section {
+  padding: var(--section) var(--margin) 0;
+}

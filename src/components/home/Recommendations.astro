@@ -1,0 +1,121 @@
+---
+import { site } from '../../data/site.ts'
+import { testimonials } from '../../data/testimonials.ts'
+import { formatDate } from '../../lib/time.ts'
+
+const initials = (name: string): string =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+---
+
+<section id="recommendations" class="section recs" aria-labelledby="recs-title">
+  <h2 id="recs-title">What colleagues say</h2>
+  <div class="thread">
+    {
+      testimonials.map(({ name, title, relation, date, pull, paragraphs }, index) => (
+        <article class:list={['cm', { reply: index > 0 }]} aria-label={`Recommendation from ${name}`}>
+          <span class="disc" aria-hidden="true">
+            {initials(name)}
+          </span>
+          <p class="who">
+            {name} <span class="muted">· {title}</span>
+          </p>
+          {pull && <p class="pull">{pull}</p>}
+          <blockquote cite={site.recommendationsUrl}>
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </blockquote>
+          <p class="state muted">
+            {relation} · LinkedIn, {formatDate(new Date(date))}
+          </p>
+        </article>
+      ))
+    }
+    <a class="link" href={site.recommendationsUrl} target="_blank" rel="noopener">Read both on LinkedIn</a>
+  </div>
+</section>
+
+<style>
+  .recs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .thread {
+    display: grid;
+    gap: clamp(40px, 4vw, 56px);
+    max-width: 52rem;
+  }
+
+  .cm {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+
+  .cm > :not(.disc, .who) {
+    grid-column: 2;
+  }
+
+  .disc {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: var(--small);
+    font-weight: 500;
+  }
+
+  .who {
+    font-weight: 500;
+  }
+
+  .who span {
+    font-weight: 400;
+  }
+
+  .pull {
+    margin-top: 16px;
+    font-size: var(--statement);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  blockquote {
+    display: grid;
+    gap: 12px;
+    max-width: 62ch;
+    margin-top: 20px;
+  }
+
+  .state {
+    margin-top: 16px;
+    font-size: var(--small);
+  }
+
+  .reply {
+    margin-left: 64px;
+  }
+
+  .thread > .link {
+    justify-self: start;
+    margin-left: 64px;
+  }
+
+  @media (max-width: 767px) {
+    .recs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reply,
+    .thread > .link {
+      margin-left: 0;
+    }
+  }
+</style>

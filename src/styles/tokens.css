@@ -10,7 +10,7 @@
   --section: clamp(112px, 13vw, 200px);
   --text: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
   --small: 1rem;
-  --statement: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  --statement: clamp(1.375rem, 1.1rem + 0.75vw, 1.75rem);
   --heading: clamp(2rem, 1.6rem + 1.1vw, 2.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
