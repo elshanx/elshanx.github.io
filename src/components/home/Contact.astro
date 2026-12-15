@@ -11,8 +11,8 @@ const rows = [
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="write">
-    <h2 id="contact-title">Have a project in mind?</h2>
-    <form action={whatsappUrl(site.phone.digits)} method="get" target="_blank" data-whatsapp-form>
+    <h2 id="contact-title" data-reveal>Have a project in mind?</h2>
+    <form data-reveal action={whatsappUrl(site.phone.digits)} method="get" target="_blank" data-whatsapp-form>
       <label for="wa-text">Write it here. It opens in WhatsApp.</label>
       <div class="field">
         <input id="wa-text" type="text" maxlength="1000" autocomplete="off" placeholder="I need a site for my clinic…" />
@@ -21,9 +21,9 @@ const rows = [
         </button>
       </div>
     </form>
-    <p class="note muted">Nothing is stored on this site. Your message goes straight to my WhatsApp.</p>
+    <p class="note muted" data-reveal>Nothing is stored on this site. Your message goes straight to my WhatsApp.</p>
   </div>
-  <dl class="rows">
+  <dl class="rows" data-reveal>
     {
       rows.map(({ label, value, href }) => (
         <div>
@@ -98,6 +98,10 @@ const rows = [
     background: var(--accent);
     color: var(--accent-ink);
     cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
   }
 
   .note {

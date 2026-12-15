@@ -7,10 +7,11 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
-  <h2 id="work-title">Client work</h2>
+  <h2 id="work-title" data-reveal>Client work</h2>
   <div class="wx">
     <div
       class="stage"
+      data-reveal
       data-stage
       data-active="0"
       data-shots={JSON.stringify(shots)}
@@ -34,7 +35,7 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
     <ul class="picks">
       {
         clients.map(({ name, summary, href, display, caseStudy }, index) => (
-          <li>
+          <li data-reveal>
             <button type="button" data-pick aria-pressed={index === 0 ? 'true' : 'false'}>
               {name}
             </button>
@@ -54,7 +55,7 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
       }
     </ul>
   </div>
-  <p class="also muted">
+  <p class="also muted" data-reveal>
     {
       alsoBuilt.map(({ name, note, href }, index) => (
         <>
@@ -132,12 +133,16 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
 
   button {
     all: unset;
+    display: inline-block;
     cursor: pointer;
     font-size: var(--heading);
     line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--muted);
-    transition: color 160ms var(--ease);
+    transform-origin: left center;
+    transition:
+      color 160ms var(--ease),
+      transform 160ms var(--ease);
   }
 
   button:hover,

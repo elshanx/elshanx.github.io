@@ -5,6 +5,7 @@
   --muted: #8891a1;
   --accent: #5a9bfc;
   --accent-ink: #0a0d14;
+  --accent-hover: color-mix(in oklab, var(--accent), var(--ink) 20%);
   --font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --margin: clamp(20px, 2.25vw, 32px);
   --section: clamp(112px, 13vw, 200px);

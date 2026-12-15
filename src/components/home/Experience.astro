@@ -3,11 +3,11 @@ import { jobs } from '../../data/experience.ts'
 ---
 
 <section id="experience" class="section" aria-labelledby="experience-title">
-  <h2 id="experience-title">Six years of front-end, five in banking</h2>
+  <h2 id="experience-title" data-reveal>Six years of front-end, five in banking</h2>
   <ul class="jobs">
     {
       jobs.map(({ company, years, summary }) => (
-        <li>
+        <li data-reveal>
           <h3>{company}</h3>
           <p class="when muted">{years}</p>
           <p class="what">{summary}</p>
@@ -15,7 +15,7 @@ import { jobs } from '../../data/experience.ts'
       ))
     }
   </ul>
-  <a class="link more" href="/cv/">Full résumé</a>
+  <a class="link more" href="/cv/" data-reveal>Full résumé</a>
 </section>
 
 <style>

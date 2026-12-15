@@ -18,11 +18,11 @@ const github = site.links.find(({ label }) => label === 'GitHub')
 ---
 
 <section id="own-work" class="section" aria-labelledby="own-title">
-  <h2 id="own-title">Things I build for myself</h2>
+  <h2 id="own-title" data-reveal>Things I build for myself</h2>
   <div class="grid">
     {
       shown.map(({ slug, title, media, note }, index) => (
-        <figure>
+        <figure data-reveal>
           <a class="shot" href={`/work/${slug}/`} aria-label={`${title} case study`}>
             {media.video ? (
               <video data-clip muted loop playsinline preload="none" poster={posters[index]} aria-label={media.alt}>
@@ -39,7 +39,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
       ))
     }
   </div>
-  <p class="also muted">
+  <p class="also muted" data-reveal>
     Also {moreWork.map(({ label, href }, index) => <>{index > 0 && ', '}<a href={href}>{label}</a></>)} and <a href={github?.href}>more on GitHub</a>.
   </p>
 </section>
@@ -75,6 +75,18 @@ const github = site.links.find(({ label }) => label === 'GitHub')
   video {
     object-fit: contain;
     object-position: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shot :global(img),
+    video {
+      transition: transform 600ms var(--ease);
+    }
+
+    .shot:hover :global(img),
+    .shot:hover video {
+      transform: scale(1.02);
+    }
   }
 
   figcaption {

@@ -22,7 +22,7 @@ const words = site.fullName.split(' ')
   </div>
   <p class="side end">{site.employerRole} at {site.employer}<br /><span class="muted">{site.availability}</span></p>
   <h1 id="hero-name" class="name">
-    {words.map((word) => <span class="word"><span>{word}</span></span>)}
+    {words.map((word, index) => <span class="word" style={`--w: ${index}`}><span>{word}</span></span>)}
   </h1>
   <p class="intro">{site.intro}</p>
   <div class="act">
@@ -87,6 +87,27 @@ const words = site.fullName.split(' ')
 
   .word {
     display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .word > span {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      overflow: hidden;
+    }
+
+    .word > span {
+      animation: name-rise 700ms var(--ease) calc(var(--w) * 80ms) both;
+    }
+  }
+
+  @keyframes name-rise {
+    from {
+      transform: translateY(100%);
+    }
   }
 
   .intro {

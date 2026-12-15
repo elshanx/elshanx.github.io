@@ -3,6 +3,8 @@ import '@fontsource-variable/geist'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 import '../styles/tokens.css'
 import '../styles/base.css'
+import 'lenis/dist/lenis.css'
+import '../styles/motion.css'
 import type { ImageMetadata } from 'astro'
 import { cardImage, image } from '../assets/images.ts'
 import Footer from '../components/Footer.astro'
@@ -55,5 +57,9 @@ const chromeLang = lang === 'en' ? undefined : 'en'
     <Nav lang={chromeLang} />
     <main id="main"><slot /></main>
     <Footer lang={chromeLang} />
+    <script>
+      import '../client/reveal.ts'
+      import '../client/smooth.ts'
+    </script>
   </body>
 </html>

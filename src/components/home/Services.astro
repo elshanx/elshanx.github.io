@@ -5,7 +5,7 @@ import { services } from '../../data/services.ts'
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
-  <div class="phone">
+  <div class="phone" data-reveal>
     <Picture
       src={image('shots/dayaq-phone.jpg')}
       formats={['avif', 'webp']}
@@ -15,11 +15,11 @@ import { services } from '../../data/services.ts'
     />
   </div>
   <div class="list">
-    <h2 id="services-title">What I build</h2>
+    <h2 id="services-title" data-reveal>What I build</h2>
     <ul>
       {
         services.map(({ name, note, detail }) => (
-          <li>
+          <li data-reveal>
             <h3>
               {name} <span class="note muted">{note}</span>
             </h3>

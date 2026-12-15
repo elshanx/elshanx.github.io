@@ -11,11 +11,11 @@ const initials = (name: string): string =>
 ---
 
 <section id="recommendations" class="section recs" aria-labelledby="recs-title">
-  <h2 id="recs-title">What colleagues say</h2>
+  <h2 id="recs-title" data-reveal>What colleagues say</h2>
   <div class="thread">
     {
       testimonials.map(({ name, title, relation, date, pull, paragraphs }, index) => (
-        <article class:list={['cm', { reply: index > 0 }]} aria-label={`Recommendation from ${name}`}>
+        <article data-reveal class:list={['cm', { reply: index > 0 }]} aria-label={`Recommendation from ${name}`}>
           <span class="disc" aria-hidden="true">
             {initials(name)}
           </span>
@@ -32,7 +32,7 @@ const initials = (name: string): string =>
         </article>
       ))
     }
-    <a class="link" href={site.recommendationsUrl} target="_blank" rel="noopener">Read both on LinkedIn</a>
+    <a class="link" data-reveal href={site.recommendationsUrl} target="_blank" rel="noopener">Read both on LinkedIn</a>
   </div>
 </section>
 
