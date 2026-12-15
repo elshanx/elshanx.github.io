@@ -1,10 +1,10 @@
 # Portfolio "dark room" — design
 
-Status: draft, waiting for Elshan's approval. Date: 2026-12-15.
+Status: approved by Elshan on 2026-12-15. One choice is open: the typeface (see Open items).
 
 Supersedes `2026-11-19-portfolio-redesign-design.md` (the Zain-style Next.js build on the `redesign` branch). That spec stays as the record of the earlier build. Where the two disagree, this one wins.
 
-Mockups (local, git-ignored): `.superpowers/brainstorm/43407-1797334042/content/dark-room-3.html` (the page) and `3d-demo.html` (the 3D options). Art direction: `.taste-skill/direction.json` (design-taste-frontend draw, direction "dark-room", seed 283701988), changed by the redraws listed below.
+Mockups (local, git-ignored): `.superpowers/brainstorm/43407-1797334042/content/dark-room-3.html` (the page) and `3d-demo.html` (the 3D options) and `fonts.html` (the font comparison, with the real recommendations). Art direction: `.taste-skill/direction.json` (design-taste-frontend draw, direction "dark-room", seed 283701988), changed by the redraws listed below.
 
 ## Intent
 
@@ -56,7 +56,7 @@ Audiences, in order:
 - Market: "both". English site and blog, plus one services page each in Azerbaijani and Russian.
 - Call in one tap on +994 51 798 67 71.
 - A blog, for search engines.
-- Testimonials: real LinkedIn recommendations ("my linkedin has real recommendations by real people").
+- Testimonials: real LinkedIn recommendations ("my linkedin has real recommendations by real people"). Two so far: Orkhan Huseynli (12 December 2026) and Galib Huseynzade (7 December 2026), about 80 words each in three paragraphs. Both are shown in full, with name, title, how each worked with Elshan, the date and a link to Elshan's LinkedIn recommendations. No photos of the recommenders. Source: `linkedin-recs.png` in the mockup folder. `fonts.html` shows one layout: a pull quote, then both texts in full.
 - Domain: Elshan buys it.
 - Client work shown: dayag.az, manualterapiya.az, diksiya.az, timeacademy.az and FIRST LEGO League Azerbaijan. FLL was live in 2023 and then moved to firstlegoleague.org, so it links there.
 - No Baku background photos.
@@ -65,6 +65,7 @@ Audiences, in order:
 - Blender and other apps may be used.
 - Portrait: Elshan's own photo. The repo copy carries no file metadata.
 - Location: Baku.
+- Telegram: @elshanx (`https://t.me/elshanx`). Elshan uses the handle elshanx everywhere.
 - Bank work at CV level: PASHA Bank and AccessBank work is described as the CV describes it (onboarding app for business clients, micro frontends, a component library used by 20+ developers; an operations platform with 30+ modules). This replaces the old "only role and dates" rule.
 - Case studies: DAYAQ, frontpage and qaqash keep their pages, on one shared template. The experience section replaces the filtered timeline.
 - Kept from the old spec: Lenis smooth scroll (off with reduced motion), Vercel hosting, content in typed files, cutover by branch (master stays untouched until launch).
@@ -85,12 +86,12 @@ Stack and structure:
 - `/cv.pdf` is printed from `/cv/`, as on `redesign`, so the PDF and the page always agree.
 - Fix: the DAYAQ link becomes https://www.dayag.az/ (dayaq.vercel.app returns 404).
 - Add `.taste-skill/` to `.gitignore`.
-- Contact defaults, each a constant Elshan can change: calls 10:00 to 20:00 local time, every day; WhatsApp on +994 51 798 67 71; no Telegram (the handle has the old surname, and call, WhatsApp and email cover contact).
+- Contact defaults, each a constant Elshan can change: calls 10:00 to 20:00 local time, every day; WhatsApp on +994 51 798 67 71.
 
 Look:
 
 - **Palette** (dealt "Night and cornflower"): bg `#0a0d14`, surface `#131824`, ink `#e9edf3`, muted `#8891a1`, accent `#5a9bfc` (the Call button and focus rings only), accent ink `#0a0d14`.
-- **Type: Geist** (SIL Open Font License), self-hosted. Light for the name, 400 and 500 elsewhere. The sheet dealt Switzer, but its licence (ITF FFL 2.0, section 02) forbids putting the font files in a public repository, and this repo is public. The Fontshare API would add a third-party request on every visit.
+- **Type:** one family, self-hosted from its `@fontsource-variable` package (SIL Open Font License). Light for the name, 400 and 500 elsewhere. The family must have every Azerbaijani and Russian letter. Five pass that check: Geist, Onest, Inter, IBM Plex Sans and Commissioner. Elshan picks one in `fonts.html`. The sheet dealt Switzer, but Switzer has no Ə ə and no Cyrillic, and its licence (ITF FFL 2.0, section 02) forbids its files in a public repository.
 - The portrait is shown square, with its backdrop graded to `#0a0d14`. No fade masks on any picture.
 
 ### Redraws from the direction sheet
@@ -101,7 +102,7 @@ Look:
 - **Work:** dealt "loose scatter". Now the 3D laptop with an active project list. Reason: Elshan picked option A.
 - **Features (a stepping scene over a photo):** now experience as text only. Reason: no Baku photos. It is the page's one quiet screen.
 - **Type size:** the sheet keeps headings at 28–40px with one line up to 5vw. The name is the one big line, at about 11vw. Reason: the references Elshan sent (Thomas Jackson, Leo Carter) lead with a big name. Section headings stay at 40px.
-- **Type family:** Switzer → Geist (licence, above).
+- **Type family:** Switzer → Elshan's pick (letters and licence, above).
 - **Showcase ("headline you can type"):** dropped. The 3D laptop is the page's one interactive thing.
 
 ## Page structure
@@ -132,7 +133,7 @@ The phone layout is its own composition in the same order. Each section opens wi
 
 - Call: `tel:+994517986771`. WhatsApp: `https://wa.me/994517986771`.
 - The one-field form builds `https://wa.me/994517986771?text=<the typed message, encoded>` and opens it. Nothing is stored or sent anywhere else. Without JavaScript the form is a plain WhatsApp link.
-- Email link, GitHub and LinkedIn.
+- Email, Telegram, GitHub and LinkedIn links.
 - Call-hours line, computed in the browser from Asia/Baku time: inside hours "It's 14:20 in Baku. I pick up calls until 20:00."; outside hours it points to WhatsApp. Without JavaScript it shows "Baku, GMT+4".
 
 ## 3D laptop (layers)
@@ -162,7 +163,7 @@ The phone layout is its own composition in the same order. Each section opens wi
 ## Constraints
 
 - Elshan's code rules: explicit TypeScript types, no `any`, ES modules, no code comments, every source file under 150 lines, shared code extracted once, short lowercase commit messages.
-- Dependencies, each with its reason: `astro` (framework), `@astrojs/sitemap` and `@astrojs/rss` (search), `three` and `@types/three` (3D), a self-hosted Geist package or Astro's font support (type), `lenis` (kept). `sharp` only if Astro's image service needs it. Anything else needs a written reason.
+- Dependencies, each with its reason: `astro` (framework), `@astrojs/sitemap` and `@astrojs/rss` (search), `three` and `@types/three` (3D), the picked `@fontsource-variable` package (type), `lenis` (kept). `sharp` only if Astro's image service needs it. Anything else needs a written reason.
 - design-taste-frontend house rules apply. Gate: `lint.mjs` and `inspect.mjs` at 1440, 768 and 390 on the built site.
 - No third-party requests at runtime. Only links the visitor clicks leave the site.
 - Site copy in plain English. The Azerbaijani and Russian copy is drafted by the builder and edited by Elshan.
@@ -177,6 +178,7 @@ The phone layout is its own composition in the same order. Each section opens wi
 - Keyboard: every control works; the project list changes the laptop; arrow keys turn it; focus is visible; no axe violations on `/`.
 - Reduced motion: no smooth scroll, no animated headline, no idle turn.
 - Call and WhatsApp links use 994517986771. The form opens WhatsApp with the typed text.
+- `/az/` and `/ru/` show every letter in the site font, with no fallback glyphs.
 - The sitemap lists every page and post with hreflang alternates. RSS and structured data validate.
 - Everything shown in the 3D also exists as text.
 - No placeholder testimonials, post titles or prices on the live site.
@@ -187,10 +189,11 @@ Section layouts within the house rules, spacing, motion timing (the dealt signat
 
 ## Open items
 
-Nothing blocks building. Before launch:
+Before building: the typeface. Elshan picks Geist, Onest, Inter, IBM Plex Sans or Commissioner in `fonts.html`.
+
+Before launch:
 
 - The domain (Elshan buys it). Canonical URLs, hreflang and RSS depend on it.
 - Each client's OK to show their site. Time Academy's page shows named students with photos.
-- The LinkedIn recommendations, word for word. The testimonial section does not ship with placeholders.
 - Elshan's edit of the first post and of the Azerbaijani and Russian copy.
 - Vercel project switched to the Astro build; Netlify retired after cutover.
