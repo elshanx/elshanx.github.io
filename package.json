@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.ts\"",
     "capture": "node scripts/capture.ts",
-    "stills": "node scripts/stills.ts"
+    "stills": "node scripts/stills.ts",
+    "cv": "node scripts/cv-pdf.ts"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

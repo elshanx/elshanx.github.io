@@ -12,3 +12,10 @@ export function openBrowser(prefix: string): Browser {
   const run = (...args: string[]): string => execFileSync('agent-browser', ['--session', session, ...args], { encoding: 'utf8' })
   return { run, close: () => void run('close') }
 }
+
+export async function requireServer(url: string, hint: string): Promise<void> {
+  const running = await fetch(url).then(({ ok }) => ok, () => false)
+  if (running) return
+  console.error(hint)
+  process.exit(1)
+}

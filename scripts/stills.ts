@@ -1,12 +1,8 @@
 import { clients } from '../src/data/clients.ts'
-import { openBrowser } from './ab.ts'
+import { openBrowser, requireServer } from './ab.ts'
 
 const origin = 'http://localhost:4321'
-const running = await fetch(origin).then(({ ok }) => ok, () => false)
-if (!running) {
-  console.error('Run pnpm dev first')
-  process.exit(1)
-}
+await requireServer(origin, 'Run pnpm dev first')
 
 const browser = openBrowser('stills')
 try {
