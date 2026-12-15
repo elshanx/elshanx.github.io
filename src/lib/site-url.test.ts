@@ -7,5 +7,5 @@ test('uses the Vercel production host when set', () => {
 })
 
 test('falls back to localhost', () => {
-  equal(siteUrl({}), 'http://localhost:3000')
+  equal(siteUrl({}), 'http://localhost:4321')
 })

@@ -1,4 +1,4 @@
-import { projects } from '../content/projects.ts'
+import { projects } from '../data/projects.ts'
 import type { Project } from './types.ts'
 
 export function getProject(slug: string): Project | undefined {

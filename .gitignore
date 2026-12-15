@@ -1,10 +1,10 @@
 node_modules/
-.next/
-out/
-next-env.d.ts
+dist/
+.astro/
 *.tsbuildinfo
 .vercel
 .env*.local
 .DS_Store
 *.log
 .superpowers/
+.taste-skill/
