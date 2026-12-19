@@ -1,23 +1,10 @@
 ---
-import { Picture } from 'astro:assets'
-import { image } from '../assets/images.ts'
 import { site } from '../data/site.ts'
 import { telHref, whatsappUrl } from '../lib/contact.ts'
 import RisingWords from './RisingWords.astro'
 ---
 
 <section class="hero" aria-labelledby="hero-name">
-  <div class="frame">
-    <Picture
-      src={image('portrait.jpg')}
-      formats={['avif', 'webp']}
-      widths={[400, 760, 1024]}
-      sizes="(min-width: 768px) min(380px, 40vh, 36vw), 56vw"
-      loading="eager"
-      fetchpriority="high"
-      alt={site.fullName}
-    />
-  </div>
   <h1 id="hero-name" class="name display">
     <RisingWords text={site.fullName} />
   </h1>
@@ -34,21 +21,10 @@ import RisingWords from './RisingWords.astro'
 <style>
   .hero {
     display: grid;
-    grid-template-columns: 1fr minmax(0, min(380px, 40svh, 36vw)) 1fr;
-    grid-template-areas: '. frame .' 'name name name' 'intro intro act' 'role role act';
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name name' 'intro act' 'role act';
     column-gap: 24px;
-    padding: clamp(8px, 2vw, 24px) var(--margin) 0;
-  }
-
-  .frame {
-    grid-area: frame;
-  }
-
-  .frame :global(img) {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
+    padding: clamp(48px, 8vw, 128px) var(--margin) 0;
   }
 
   .name {
@@ -92,12 +68,7 @@ import RisingWords from './RisingWords.astro'
   @media (max-width: 767px) {
     .hero {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas: 'frame frame' 'name name' 'intro intro' 'act act' 'role role';
-    }
-
-    .frame {
-      width: 56vw;
-      justify-self: center;
+      grid-template-areas: 'name name' 'intro intro' 'act act' 'role role';
     }
 
     .name {
