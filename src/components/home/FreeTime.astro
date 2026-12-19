@@ -1,0 +1,37 @@
+---
+import { hobbies } from '../../data/hobbies.ts'
+---
+
+<section id="free-time" class="section free" aria-labelledby="free-title">
+  <h2 id="free-title" data-reveal>In my free time</h2>
+  <ul>
+    {hobbies.map((hobby) => <li data-reveal>{hobby}</li>)}
+  </ul>
+</section>
+
+<style>
+  .free {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  ul {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+  }
+
+  li {
+    font-size: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 767px) {
+    .free {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
