@@ -2,16 +2,17 @@
 import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
 import { telHref } from '../lib/contact.ts'
+import RisingWords from '../components/RisingWords.astro'
 ---
 
 <Base title="Page not found · Elshan Alkhabaz" description="This page does not exist. Go to the home page, read the writing, or call Elshan.">
   <section class="section missing">
-    <h1>This page does not exist</h1>
-    <p class="note">The link may be old, or the address may have a typo.</p>
+    <h1 class="display"><RisingWords text="This page does not exist" /></h1>
+    <p class="note" data-enter style="--i: 1">The link may be old, or the address may have a typo.</p>
     <p class="ways">
-      <a class="link" href="/">Home</a>
-      <a class="link" href="/blog/">Writing</a>
-      <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
+      <a class="link" href="/" data-enter style="--i: 2">Home</a>
+      <a class="link" href="/blog/" data-enter style="--i: 3">Writing</a>
+      <a class="btn" href={telHref(site.phone.digits)} data-enter style="--i: 4">Call {site.phone.display}</a>
     </p>
   </section>
 </Base>
@@ -25,10 +26,6 @@ import { telHref } from '../lib/contact.ts'
 
   h1 {
     max-width: 12ch;
-    font-size: clamp(3.25rem, 1.5rem + 7vw, 8rem);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
   }
 
   .note {

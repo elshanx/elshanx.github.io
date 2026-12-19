@@ -1,0 +1,132 @@
+---
+import { Picture } from 'astro:assets'
+import { image, webp } from '../assets/images.ts'
+import type { Project } from '../lib/types.ts'
+import RisingWords from './RisingWords.astro'
+
+interface Props {
+  project: Project
+}
+
+const { title, summary, period, role, stack, inProgress, media, links } = Astro.props.project
+const poster = media.video ? await webp(media.image) : undefined
+const facts = [
+  { label: 'Period', value: period },
+  { label: 'Role', value: role },
+  { label: 'Stack', value: stack.join(', ') },
+  ...(inProgress ? [{ label: 'Status', value: 'In progress' }] : []),
+]
+---
+
+<header class="section head">
+  <h1 class="display"><RisingWords text={title} /></h1>
+  <div class="intro">
+    <figure class:list={['media', { clip: media.video }]}>
+      {
+        media.video ? (
+          <video data-clip controls muted loop playsinline preload="none" poster={poster} aria-label={media.alt}>
+            <source src={media.video} type="video/mp4" />
+          </video>
+        ) : (
+          <Picture
+            src={image(media.image)}
+            formats={['avif', 'webp']}
+            widths={[640, 960, 1440, 1920]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            loading="eager"
+            alt={media.alt}
+          />
+        )
+      }
+    </figure>
+    <div>
+      <p class="summary" data-enter style="--i: 1">{summary}</p>
+      <dl class="facts" data-enter style="--i: 2">
+        {
+          facts.map(({ label, value }) => (
+            <div>
+              <dt class="muted">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+        {
+          links.map(({ label, href, display }) => (
+            <div>
+              <dt class="muted">{label}</dt>
+              <dd>
+                <a class="link" href={href} target="_blank" rel="noopener noreferrer">
+                  {display}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../client/clip.ts'
+</script>
+
+<style>
+  h1 {
+    font-size: clamp(3.25rem, 1.5rem + 11vw, 11rem);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 48px clamp(40px, 5vw, 80px);
+    align-items: center;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  .media :global(img),
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .clip {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 64px);
+    background: var(--surface);
+  }
+
+  .clip video {
+    max-width: 608px;
+  }
+
+  .summary {
+    font-size: var(--statement);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .facts {
+    display: grid;
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  dt {
+    font-size: var(--small);
+  }
+
+  @media (max-width: 1023px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ export const qaqash: Project = {
   title: 'qaqash',
   period: '2026',
   role: 'Design and development',
-  summary: 'A macOS notch companion for Claude Code and music. Allow or deny from the notch, see sessions on hover. Runs fully on your Mac.',
+  summary: 'A macOS notch companion for Claude Code and music. Allow or deny from the notch, see sessions on hover.',
   stack: ['Swift 6', 'SwiftUI', 'macOS'],
   inProgress: true,
   media: { image: 'work/qaqash-poster.webp', alt: 'qaqash in the Mac notch', video: '/work/qaqash.mp4' },

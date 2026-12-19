@@ -5,7 +5,7 @@ export const frontpage: Project = {
   title: 'frontpage',
   period: '2026',
   role: 'Design and development',
-  summary: 'RSS and Atom reader with search, a ranked daily digest and full keyboard control. Started as a Frontend Mentor brief, grown into a real product.',
+  summary: 'RSS and Atom reader with search, a ranked daily digest and full keyboard control.',
   stack: ['Next.js 16', 'Prisma 7', 'Better Auth', 'Tailwind 4'],
   inProgress: false,
   media: { image: 'work/frontpage.webp', alt: 'The frontpage reader view' },

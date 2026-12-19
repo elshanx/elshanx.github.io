@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content'
 import { cardImage, image } from '../assets/images.ts'
 import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
+import RisingWords from './RisingWords.astro'
 import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
 import { postSchema } from '../lib/schema.ts'
 import { requireSite } from '../lib/site-url.ts'
@@ -45,7 +46,7 @@ const alternates =
   schema={schema}
 >
   <article class="section post">
-    <h1>{title}</h1>
+    <h1><RisingWords text={title} /></h1>
     <p class="meta muted" lang="en">{formatDate(date)} · {topic} · {readingMinutes(entry.body ?? '')} min read</p>
     {
       links.length > 1 && (

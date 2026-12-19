@@ -5,6 +5,15 @@ button {
     transform 160ms var(--ease);
 }
 
+.word,
+.word > span {
+  display: inline-block;
+}
+
+.word {
+  vertical-align: top;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -17,17 +26,42 @@ button {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  html.reveal-on [data-reveal] {
+  .word {
+    overflow: hidden;
+    padding-block: 0.1em 0.25em;
+    margin-block: -0.1em -0.25em;
+  }
+
+  .word > span {
+    animation: rise 700ms var(--ease) calc(var(--w, 0) * 80ms) backwards;
+  }
+
+  [data-enter] {
+    animation: enter 700ms var(--ease) calc(160ms + var(--i, 0) * 70ms) backwards;
+  }
+
+  html.reveal-on [data-reveal]:not(.is-in) {
     opacity: 0;
     transform: translateY(24px);
   }
 
-  html.reveal-on .is-in [data-reveal] {
-    opacity: 1;
-    transform: none;
+  html.reveal-on [data-reveal].is-in {
     transition:
       opacity 700ms var(--ease),
       transform 700ms var(--ease);
     transition-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(calc(100% + 0.35em));
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }

@@ -1,31 +1,25 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const REACHED_REVEAL_LINE = '100000px 0px -10% 0px'
 
-function revealSections(): void {
-  const sectionOf = new Map<Element, Element>()
+function revealParts(): void {
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue
-        sectionOf.get(target)?.classList.add('is-in')
+      let step = 0
+      for (const { isIntersecting, target, boundingClientRect } of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue
+        const onScreen = boundingClientRect.bottom > 0
+        target.style.setProperty('--i', String(onScreen ? step++ : 0))
+        target.classList.add('is-in')
         observer.unobserve(target)
       }
     },
     { rootMargin: REACHED_REVEAL_LINE },
   )
-  for (const section of document.querySelectorAll('section')) {
-    const parts = [...section.querySelectorAll<HTMLElement>('[data-reveal]')]
-    const [first] = parts
-    if (!first) continue
-    parts.forEach((part, index) => part.style.setProperty('--i', String(index)))
-    if (first.getBoundingClientRect().top < innerHeight) {
-      section.classList.add('is-in')
-      continue
-    }
-    sectionOf.set(first, section)
-    observer.observe(first)
+  for (const part of document.querySelectorAll('[data-reveal]')) {
+    if (part.getBoundingClientRect().top < innerHeight) part.classList.add('is-in')
+    else observer.observe(part)
   }
   document.documentElement.classList.add('reveal-on')
 }
 
-if (!calm.matches) revealSections()
+if (!calm.matches) revealParts()

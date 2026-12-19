@@ -10,9 +10,9 @@ const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
   posts.length > 0 && (
     <section id="writing" class="section writing" aria-labelledby="writing-title">
       <h2 id="writing-title" data-reveal>Writing</h2>
-      <div data-reveal>
+      <div>
         <PostList posts={posts} heading="h3" limit={3} />
-        <a class="link more" href="/blog/">
+        <a class="link more" href="/blog/" data-reveal>
           All posts
         </a>
       </div>

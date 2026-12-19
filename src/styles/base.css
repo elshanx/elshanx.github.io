@@ -73,6 +73,13 @@ p {
   text-wrap: pretty;
 }
 
+.display {
+  font-size: var(--display);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

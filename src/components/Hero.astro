@@ -3,12 +3,10 @@ import { Picture } from 'astro:assets'
 import { image } from '../assets/images.ts'
 import { site } from '../data/site.ts'
 import { telHref, whatsappUrl } from '../lib/contact.ts'
-
-const words = site.fullName.split(' ')
+import RisingWords from './RisingWords.astro'
 ---
 
 <section class="hero" aria-labelledby="hero-name">
-  <p class="side start">{site.city}, {site.country}<br /><span class="muted" data-clock>{site.utcOffsetLabel}</span></p>
   <div class="frame">
     <Picture
       src={image('portrait.jpg')}
@@ -20,11 +18,11 @@ const words = site.fullName.split(' ')
       alt={site.fullName}
     />
   </div>
-  <p class="side end">{site.employerRole} at {site.employer}<br /><span class="muted">{site.availability}</span></p>
-  <h1 id="hero-name" class="name">
-    {words.map((word, index) => <span class="word" style={`--w: ${index}`}><span>{word}</span></span>)}
+  <h1 id="hero-name" class="name display">
+    <RisingWords text={site.fullName} />
   </h1>
   <p class="intro">{site.intro}</p>
+  <p class="role">{site.employerRole} at {site.employer}<br /><span class="muted">{site.availability}</span></p>
   <div class="act">
     <div class="row">
       <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
@@ -42,7 +40,7 @@ const words = site.fullName.split(' ')
   .hero {
     display: grid;
     grid-template-columns: 1fr minmax(0, min(380px, 40svh, 36vw)) 1fr;
-    grid-template-areas: 'start frame end' 'name name name' 'intro intro act';
+    grid-template-areas: '. frame .' 'name name name' 'intro intro act' 'role role act';
     align-items: end;
     column-gap: 24px;
     padding: clamp(8px, 2vw, 24px) var(--margin) 0;
@@ -58,56 +56,10 @@ const words = site.fullName.split(' ')
     object-fit: cover;
   }
 
-  .side {
-    padding-bottom: 8px;
-    line-height: 1.45;
-  }
-
-  .start {
-    grid-area: start;
-  }
-
-  .end {
-    grid-area: end;
-    text-align: right;
-  }
-
   .name {
     grid-area: name;
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.25em;
     margin-top: 0.12em;
     font-size: calc((100vw - 2 * var(--margin)) / 6.9);
-    font-weight: 300;
-    line-height: 0.9;
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-  }
-
-  .word {
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .word > span {
-    display: inline-block;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .word {
-      overflow: hidden;
-    }
-
-    .word > span {
-      animation: name-rise 700ms var(--ease) calc(var(--w) * 80ms) both;
-    }
-  }
-
-  @keyframes name-rise {
-    from {
-      transform: translateY(100%);
-    }
   }
 
   .intro {
@@ -118,6 +70,13 @@ const words = site.fullName.split(' ')
     font-size: var(--statement);
     line-height: 1.35;
     letter-spacing: -0.015em;
+  }
+
+  .role {
+    grid-area: role;
+    align-self: start;
+    margin-top: 16px;
+    line-height: 1.45;
   }
 
   .act {
@@ -145,7 +104,7 @@ const words = site.fullName.split(' ')
   @media (max-width: 767px) {
     .hero {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas: 'frame frame' 'name name' 'intro intro' 'act act' 'start end';
+      grid-template-areas: 'frame frame' 'name name' 'intro intro' 'act act' 'role role';
     }
 
     .frame {
@@ -176,8 +135,7 @@ const words = site.fullName.split(' ')
       text-align: left;
     }
 
-    .side {
-      align-self: start;
+    .role {
       margin-top: 32px;
       font-size: var(--small);
     }

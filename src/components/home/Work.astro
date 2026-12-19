@@ -1,37 +1,12 @@
 ---
-import { Picture } from 'astro:assets'
-import { image, screenShot } from '../../assets/images.ts'
 import { alsoBuilt, clients } from '../../data/clients.ts'
-
-const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
+import WorkStage from './WorkStage.astro'
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title" data-reveal>Client work</h2>
   <div class="wx">
-    <div
-      class="stage"
-      data-reveal
-      data-stage
-      data-active="0"
-      data-shots={JSON.stringify(shots)}
-      role="img"
-      aria-label={`Laptop showing ${clients[0].display}`}
-    >
-      {
-        clients.map(({ slug }, index) => (
-          <Picture
-            src={image(`stills/${slug}.jpg`)}
-            formats={['avif', 'webp']}
-            widths={[640, 960, 1920]}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            loading="lazy"
-            alt=""
-            pictureAttributes={{ 'data-on': index === 0 ? '' : undefined }}
-          />
-        ))
-      }
-    </div>
+    <WorkStage />
     <ul class="picks">
       {
         clients.map(({ name, summary, href, display, caseStudy }, index) => (
@@ -39,7 +14,6 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
             <button type="button" data-pick aria-pressed={index === 0 ? 'true' : 'false'}>
               {name}
             </button>
-            <p class="summary">{summary}</p>
             <p class="links">
               <a class="link" href={href} target="_blank" rel="noopener">
                 {display}
@@ -50,6 +24,7 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
                 </a>
               )}
             </p>
+            <p class="summary">{summary}</p>
           </li>
         ))
       }
@@ -81,48 +56,6 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
     gap: 48px clamp(40px, 5vw, 80px);
     align-items: center;
     margin-top: clamp(40px, 4vw, 56px);
-  }
-
-  .stage {
-    position: relative;
-    display: grid;
-    aspect-ratio: 4 / 3;
-    background: var(--bg);
-  }
-
-  .stage :global(canvas) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: grab;
-    touch-action: pan-y;
-    transition: opacity 300ms var(--ease);
-  }
-
-  .stage :global(canvas[data-on]) {
-    opacity: 1;
-  }
-
-  .stage :global(canvas:active) {
-    cursor: grabbing;
-  }
-
-  .stage :global(picture) {
-    grid-area: 1 / 1;
-    opacity: 0;
-    transition: opacity 200ms var(--ease);
-  }
-
-  .stage :global(picture[data-on]) {
-    opacity: 1;
-  }
-
-  .stage :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
   }
 
   .picks {
@@ -157,19 +90,19 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
 
   .summary {
     max-width: 40ch;
-    margin-top: 10px;
+    margin-top: 12px;
     color: var(--muted);
     transition: color 160ms var(--ease);
   }
 
-  button[aria-pressed='true'] + .summary {
+  button[aria-pressed='true'] ~ .summary {
     color: var(--ink);
   }
 
   .links {
     display: flex;
     gap: 24px;
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .also {
@@ -190,7 +123,6 @@ const shots = await Promise.all(clients.map(({ slug }) => screenShot(slug)))
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .stage :global(picture),
     button,
     .summary {
       transition: none;

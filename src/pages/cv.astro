@@ -1,8 +1,10 @@
 ---
 import { cvHeadline, cvSummary, jobs, skills } from '../data/experience.ts'
 import { site } from '../data/site.ts'
+import RisingWords from '../components/RisingWords.astro'
 import Base from '../layouts/Base.astro'
 import { telHref } from '../lib/contact.ts'
+import '../styles/cv-print.css'
 
 const bare = (href: string): string => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 const profiles = ['LinkedIn', 'GitHub', 'Telegram'].flatMap((label) =>
@@ -20,20 +22,20 @@ const contacts: { text: string; href?: string }[] = [
   <article class="section cv">
     <header class="top">
       <div>
-        <h1>{site.fullName}</h1>
-        <p class="headline">{cvHeadline}</p>
+        <h1 class="display"><RisingWords text={site.fullName} /></h1>
+        <p class="headline" data-enter style="--i: 1">{cvHeadline}</p>
       </div>
       <a class="btn download" href="/cv.pdf" download>Download PDF</a>
     </header>
-    <ul class="contacts">
+    <ul class="contacts" data-enter style="--i: 2">
       {contacts.map(({ text, href }) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}
     </ul>
-    <p class="summary">{cvSummary}</p>
+    <p class="summary" data-enter style="--i: 3">{cvSummary}</p>
     <section class="block" aria-labelledby="cv-experience">
-      <h2 id="cv-experience">Experience</h2>
+      <h2 id="cv-experience" data-reveal>Experience</h2>
       {
         jobs.map(({ company, role, place, dates, highlights }) => (
-          <section class="job">
+          <section class="job" data-reveal>
             <h3>
               {role}, {company}
             </h3>
@@ -50,8 +52,8 @@ const contacts: { text: string; href?: string }[] = [
       }
     </section>
     <section class="block" aria-labelledby="cv-skills">
-      <h2 id="cv-skills">Skills</h2>
-      <p>{skills.join(', ')}</p>
+      <h2 id="cv-skills" data-reveal>Skills</h2>
+      <p data-reveal>{skills.join(', ')}</p>
     </section>
   </article>
 </Base>
@@ -70,14 +72,9 @@ const contacts: { text: string; href?: string }[] = [
     justify-content: space-between;
   }
 
-  h1 {
-    font-size: var(--heading);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
   .headline {
     margin-top: 10px;
+    text-wrap: balance;
     font-size: var(--statement);
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -128,7 +125,7 @@ const contacts: { text: string; href?: string }[] = [
   .job ul {
     display: grid;
     gap: 8px;
-    max-width: 68ch;
+    max-width: 62ch;
     margin-top: 14px;
     padding-left: 1.1em;
     list-style: disc;
@@ -139,87 +136,7 @@ const contacts: { text: string; href?: string }[] = [
   }
 
   .block > p {
-    max-width: 68ch;
+    max-width: 62ch;
     margin-top: 20px;
-  }
-</style>
-
-<style is:global>
-  @media print {
-    @page {
-      size: A4;
-      margin: 14mm;
-    }
-
-    :root {
-      --bg: #fff;
-      --surface: #fff;
-      --ink: #000;
-      --muted: #3b3f47;
-      --text: 9.25pt;
-      --small: 8.25pt;
-      --statement: 11pt;
-      --heading: 18pt;
-      --margin: 0px;
-      --section: 0px;
-    }
-
-    html,
-    body {
-      background: #fff;
-      color: #000;
-    }
-
-    body > header,
-    body > footer,
-    .skip-link,
-    .cv .download {
-      display: none !important;
-    }
-
-    .cv {
-      max-width: none;
-      line-height: 1.35;
-    }
-
-    .cv .headline {
-      margin-top: 4pt;
-    }
-
-    .cv .contacts,
-    .cv .summary {
-      margin-top: 8pt;
-    }
-
-    .cv .contacts {
-      gap: 2pt 12pt;
-    }
-
-    .cv .summary,
-    .cv .block > p {
-      max-width: none !important;
-    }
-
-    .cv .block > p {
-      margin-top: 6pt !important;
-    }
-
-    .cv .block {
-      margin-top: 12pt;
-    }
-
-    .cv .job {
-      margin-top: 8pt;
-    }
-
-    .cv .job ul {
-      gap: 1pt !important;
-      max-width: none !important;
-      margin-top: 4pt !important;
-    }
-
-    .cv h2 {
-      break-after: avoid;
-    }
   }
 </style>
