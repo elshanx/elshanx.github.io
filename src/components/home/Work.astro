@@ -1,131 +1,165 @@
 ---
-import { alsoBuilt, clients } from '../../data/clients.ts'
-import WorkStage from './WorkStage.astro'
+import { Picture } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+import { clients } from '../../data/clients.ts'
+
+const SPANS = ['wide', 'narrow', 'narrow', 'wide', 'full']
+const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ?? 'full' }))
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title" data-reveal>Client work</h2>
-  <div class="wx">
-    <WorkStage />
-    <ul class="picks">
-      {
-        clients.map(({ name, summary, href, display, caseStudy }, index) => (
-          <li data-reveal>
-            <button type="button" data-pick aria-pressed={index === 0 ? 'true' : 'false'}>
-              {name}
-            </button>
-            <p class="links">
-              <a class="link" href={href} target="_blank" rel="noopener">
-                {display}
+  <ul class="grid">
+    {
+      cards.map(({ slug, name, summary, href, display, caseStudy, capture, span }) => (
+        <li class:list={['card', span, { bare: !capture }]} data-reveal>
+          {capture && (
+            <a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <Picture
+                src={image(`pages/${slug}.jpg`)}
+                formats={['avif', 'webp']}
+                widths={[560, 840, 1120]}
+                sizes={span === 'wide' ? '(min-width: 1024px) 56vw, 100vw' : '(min-width: 1024px) 40vw, 100vw'}
+                loading="lazy"
+                alt=""
+              />
+            </a>
+          )}
+          <div class="text">
+            <h3>
+              <a href={href} target="_blank" rel="noopener">
+                {name}
               </a>
+            </h3>
+            <p class="summary">{summary}</p>
+            <p class="links">
+              <span class="muted">{display}</span>
               {caseStudy && (
                 <a class="link" href={`/work/${caseStudy}/`}>
                   Case study
                 </a>
               )}
             </p>
-            <p class="summary">{summary}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-  <p class="also muted" data-reveal>
-    {
-      alsoBuilt.map(({ name, note, href }, index) => (
-        <>
-          {index === 0 ? 'Also ' : ' And '}
-          <a href={href} target="_blank" rel="noopener">
-            {name}
-          </a>
-          , {note}.
-        </>
+          </div>
+        </li>
       ))
     }
-  </p>
+  </ul>
 </section>
 
-<script>
-  import '../../client/work.ts'
-</script>
-
 <style>
-  .wx {
+  .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: 48px clamp(40px, 5vw, 80px);
-    align-items: center;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 72px) clamp(20px, 2.5vw, 32px);
     margin-top: clamp(40px, 4vw, 56px);
-  }
-
-  .picks {
-    display: grid;
-    gap: 36px;
     list-style: none;
   }
 
-  button {
-    all: unset;
-    display: inline-block;
-    cursor: pointer;
+  .wide {
+    grid-column: span 7;
+  }
+
+  .narrow {
+    grid-column: span 5;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: clamp(300px, 36vw, 580px);
+    container-type: size;
+    background: var(--surface);
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 900ms var(--ease);
+  }
+
+  .text {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  h3 {
     font-size: var(--heading);
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: var(--muted);
-    transform-origin: left center;
-    transition:
-      color 160ms var(--ease),
-      transform 160ms var(--ease);
-  }
-
-  button:hover,
-  button[aria-pressed='true'] {
-    color: var(--ink);
-  }
-
-  button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
   }
 
   .summary {
-    max-width: 40ch;
-    margin-top: 12px;
-    color: var(--muted);
-    transition: color 160ms var(--ease);
-  }
-
-  button[aria-pressed='true'] ~ .summary {
-    color: var(--ink);
+    max-width: 48ch;
   }
 
   .links {
     display: flex;
     gap: 24px;
-    margin-top: 8px;
+    font-size: var(--small);
   }
 
-  .also {
-    margin-top: 56px;
+  .bare {
+    padding: clamp(32px, 5vw, 72px) var(--margin);
+    margin-inline: calc(-1 * var(--margin));
+    background: var(--surface);
   }
 
-  .also a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--muted);
-    text-underline-offset: 0.3em;
+  .bare .text {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 16px clamp(40px, 6vw, 96px);
+    margin-top: 0;
   }
 
-  @media (max-width: 1023px) {
-    .wx {
-      grid-template-columns: minmax(0, 1fr);
+  .bare h3 {
+    grid-row: span 2;
+    font-size: clamp(2rem, 1rem + 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .card:has(.frame):hover .frame :global(img),
+    .card:focus-within .frame :global(img) {
+      transform: translateY(calc(-100% + 100cqh));
+      transition-duration: 9s;
+      transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (hover: none) {
+        .frame :global(img) {
+          animation: page-scroll linear both;
+          animation-timeline: view();
+          animation-range: entry 40% exit 20%;
+        }
+      }
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    button,
-    .summary {
-      transition: none;
+  @keyframes page-scroll {
+    to {
+      transform: translateY(calc((-100% + 100cqh) * 0.6));
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .wide,
+    .narrow {
+      grid-column: 1 / -1;
+    }
+
+    .bare .text {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

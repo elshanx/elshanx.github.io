@@ -1,4 +1,4 @@
-import type { AlsoBuilt, ClientSite } from '../lib/types.ts'
+import type { ClientSite } from '../lib/types.ts'
 
 export const clients: ClientSite[] = [
   {
@@ -26,13 +26,18 @@ export const clients: ClientSite[] = [
     display: 'timeacademy.az',
     capture: { offset: 0, hide: ['a.whatsapp-icon', 'main > header > div > div:last-child'] },
   },
-]
-
-export const alsoBuilt: AlsoBuilt[] = [
-  { name: 'Diksiya Akademiyası', note: 'speech courses, diksiya.az', href: 'https://www.diksiya.az/', display: 'diksiya.az' },
   {
+    slug: 'diksiya',
+    name: 'Diksiya Akademiyası',
+    summary: 'Speech and diction courses. Students pick a course and buy it on the site.',
+    href: 'https://www.diksiya.az/',
+    display: 'diksiya.az',
+    capture: { offset: 0, hide: [] },
+  },
+  {
+    slug: 'fll',
     name: 'FIRST LEGO League Azerbaijan',
-    note: 'live in 2023, then moved to firstlegoleague.org',
+    summary: 'The national robotics league site, live for the 2023 season. The league now uses firstlegoleague.org.',
     href: 'https://firstlegoleague.org/',
     display: 'firstlegoleague.org',
   },

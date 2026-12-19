@@ -13,16 +13,20 @@ export interface Site {
   intro: string
   city: string
   country: string
-  timeZone: string
-  utcOffsetLabel: string
   employer: string
   employerRole: string
   availability: string
   email: string
   phone: { display: string; digits: string }
-  callHours: { from: number; to: number }
   links: ExternalLink[]
   recommendationsUrl: string
+}
+
+export interface Tool {
+  name: string
+  href: string
+  summary: string
+  stack: string
 }
 
 export interface ClientSite {
@@ -32,14 +36,7 @@ export interface ClientSite {
   href: string
   display: string
   caseStudy?: string
-  capture: { offset: number; hide: string[] }
-}
-
-export interface AlsoBuilt {
-  name: string
-  note: string
-  href: string
-  display: string
+  capture?: { offset: number; hide: string[] }
 }
 
 export interface Job {

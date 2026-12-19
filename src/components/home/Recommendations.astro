@@ -14,8 +14,8 @@ const initials = (name: string): string =>
   <h2 id="recs-title" data-reveal>What colleagues say</h2>
   <div class="thread">
     {
-      testimonials.map(({ name, title, relation, date, pull, paragraphs }, index) => (
-        <article data-reveal class:list={['cm', { reply: index > 0 }]} aria-label={`Recommendation from ${name}`}>
+      testimonials.map(({ name, title, relation, date, pull, paragraphs }) => (
+        <article data-reveal class="cm" aria-label={`Recommendation from ${name}`}>
           <span class="disc" aria-hidden="true">
             {initials(name)}
           </span>
@@ -32,7 +32,7 @@ const initials = (name: string): string =>
         </article>
       ))
     }
-    <a class="link" data-reveal href={site.recommendationsUrl} target="_blank" rel="noopener">Read both on LinkedIn</a>
+    <a class="link" data-reveal href={site.recommendationsUrl} target="_blank" rel="noopener">Read all on LinkedIn</a>
   </div>
 </section>
 
@@ -99,10 +99,6 @@ const initials = (name: string): string =>
     font-size: var(--small);
   }
 
-  .reply {
-    margin-left: 64px;
-  }
-
   .thread > .link {
     justify-self: start;
     margin-left: 64px;
@@ -113,7 +109,6 @@ const initials = (name: string): string =>
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .reply,
     .thread > .link {
       margin-left: 0;
     }

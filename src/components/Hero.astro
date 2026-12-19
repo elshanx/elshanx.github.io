@@ -28,13 +28,8 @@ import RisingWords from './RisingWords.astro'
       <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn" href={telHref(site.phone.digits)} data-hero-call>Call {site.phone.display}</a>
     </div>
-    <p class="live" data-call-line>{site.city}, {site.utcOffsetLabel}</p>
   </div>
 </section>
-
-<script>
-  import '../client/clock.ts'
-</script>
 
 <style>
   .hero {
@@ -94,13 +89,6 @@ import RisingWords from './RisingWords.astro'
     gap: 28px;
   }
 
-  .live {
-    min-height: 2lh;
-    font-size: var(--small);
-    color: var(--muted);
-    text-align: right;
-  }
-
   @media (max-width: 767px) {
     .hero {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -129,10 +117,6 @@ import RisingWords from './RisingWords.astro'
     .row {
       flex-direction: row-reverse;
       justify-content: space-between;
-    }
-
-    .live {
-      text-align: left;
     }
 
     .role {

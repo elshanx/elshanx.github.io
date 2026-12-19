@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import { deepEqual, doesNotMatch, equal, ok } from 'node:assert/strict'
-import { alsoBuilt, clients } from './clients.ts'
+import { clients } from './clients.ts'
 import { cvSummary, jobs } from './experience.ts'
-import { moreWork, projects } from './projects.ts'
+import { projects, tools } from './projects.ts'
 import { services } from './services.ts'
 import { site } from './site.ts'
 import { testimonials } from './testimonials.ts'
@@ -12,7 +12,6 @@ test('phone and contact facts', () => {
   equal(site.phone.display, '+994 51 798 67 71')
   equal(site.fullName, 'Elshan Alkhabaz')
   equal(site.email, 'elshan.alkhabaz@icloud.com')
-  deepEqual(site.callHours, { from: 10, to: 20 })
 })
 
 test('site links are email, GitHub, LinkedIn, Telegram in that order', () => {
@@ -21,12 +20,12 @@ test('site links are email, GitHub, LinkedIn, Telegram in that order', () => {
 })
 
 test('no retired name, city or link anywhere in the data', () => {
-  const all = JSON.stringify({ site, clients, alsoBuilt, jobs, cvSummary, services, testimonials, projects, moreWork })
+  const all = JSON.stringify({ site, clients, jobs, cvSummary, services, testimonials, projects, tools })
   doesNotMatch(all, /Akbarov|Tbilisi|gmail|fll\.az|dayaq\.vercel\.app/)
 })
 
-test('client sites in laptop order, DAYAQ on dayag.az', () => {
-  deepEqual(clients.map(({ slug }) => slug), ['dayaq', 'manual-terapiya', 'time-academy'])
+test('client sites in grid order, DAYAQ on dayag.az', () => {
+  deepEqual(clients.map(({ slug }) => slug), ['dayaq', 'manual-terapiya', 'time-academy', 'diksiya', 'fll'])
   equal(clients[0].href, 'https://www.dayag.az/')
 })
 

@@ -14,8 +14,6 @@ export async function webp(key: string, width?: number): Promise<string> {
   return src
 }
 
-export const screenShot = (slug: string): Promise<string> => webp(`shots/${slug}.jpg`, 1440)
-
 export async function cardImage(src: ImageMetadata): Promise<string> {
   const card = await getImage({ src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })
   return card.src

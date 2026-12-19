@@ -8,7 +8,7 @@ export const dayaq: Project = {
   summary: 'Marketing site and admin for a home-care service in Azerbaijan. Three languages, edited by the client in a rich-text admin, built to rank in local search.',
   stack: ['Next.js 16', 'Prisma', 'Postgres', 'Playwright'],
   inProgress: false,
-  media: { image: 'stills/dayaq.jpg', alt: 'The DAYAQ site on a laptop' },
+  media: { image: 'shots/dayaq.jpg', alt: 'The DAYAQ home page' },
   links: [{ label: 'Live site', href: 'https://www.dayag.az/', display: 'dayag.az' }],
   sections: [
     {

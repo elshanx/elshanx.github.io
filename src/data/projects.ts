@@ -1,11 +1,21 @@
-import type { ExternalLink, Project } from '../lib/types.ts'
+import type { Project, Tool } from '../lib/types.ts'
 import { dayaq } from './projects/dayaq.ts'
 import { frontpage } from './projects/frontpage.ts'
 import { qaqash } from './projects/qaqash.ts'
 
 export const projects: Project[] = [dayaq, frontpage, qaqash]
 
-export const moreWork: ExternalLink[] = [
-  { label: 'devports', href: 'https://github.com/elshanx/devports', display: 'A menu bar app for the dev servers on your ports' },
-  { label: 'devclean', href: 'https://github.com/elshanx/devclean', display: 'Finds and deletes node_modules and .next folders' },
+export const tools: Tool[] = [
+  {
+    name: 'devports',
+    href: 'https://github.com/elshanx/devports',
+    summary: 'A macOS menu bar app to see, open, stop and restart the dev servers on your ports.',
+    stack: 'Swift, macOS',
+  },
+  {
+    name: 'devclean',
+    href: 'https://github.com/elshanx/devclean',
+    summary: 'Finds and deletes node_modules and .next folders to free disk space.',
+    stack: 'Rust, command line',
+  },
 ]
