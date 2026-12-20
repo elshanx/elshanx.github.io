@@ -46,9 +46,19 @@ a {
   text-underline-offset: 0.3em;
 }
 
-a:not(.btn):hover {
+a:not(.btn) {
   text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.5em;
+  transition:
+    text-decoration-color 320ms var(--ease),
+    text-underline-offset 320ms var(--ease);
+}
+
+a:not(.btn):hover {
   text-decoration-color: currentColor;
+  text-underline-offset: 0.25em;
 }
 
 ul {
@@ -138,12 +148,16 @@ p {
   background: var(--accent-hover);
 }
 
-.link {
+a.link {
   font-weight: 500;
-  text-decoration: underline;
   text-decoration-thickness: 2px;
   text-decoration-color: var(--muted);
   text-underline-offset: 0.3em;
+}
+
+a.link:hover {
+  text-decoration-color: var(--ink);
+  text-underline-offset: 0.2em;
 }
 
 
