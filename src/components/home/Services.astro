@@ -5,88 +5,110 @@ import { services } from '../../data/services.ts'
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
-  <div class="phone" data-reveal>
-    <Picture
-      src={image('shots/dayaq-phone.jpg')}
-      formats={['avif', 'webp']}
-      widths={[390, 780]}
-      sizes="(min-width: 768px) min(400px, 30vw), 76vw"
-      alt="dayag.az on a phone, with Call and WhatsApp buttons at the bottom"
-    />
-  </div>
-  <div class="list">
+  <div>
     <h2 id="services-title" data-reveal>What I build</h2>
-    <ul>
+    <ul class="stack">
       {
         services.map(({ name, note, detail }) => (
           <li data-reveal>
-            <h3>
-              {name} <span class="note muted">{note}</span>
-            </h3>
-            <p>{detail}</p>
+            <h3 class="name">{name}</h3>
+            <div class="side">
+              <p class="meta muted">{note}</p>
+              <p class="detail">{detail}</p>
+            </div>
           </li>
         ))
       }
     </ul>
+  </div>
+  <div class="device" data-reveal>
+    <Picture
+      src={image('shots/dayaq-phone.jpg')}
+      formats={['avif', 'webp']}
+      widths={[390, 780]}
+      sizes="(min-width: 1024px) min(300px, 22vw), 76vw"
+      alt="dayag.az on a phone, with Call and WhatsApp buttons at the bottom"
+    />
   </div>
 </section>
 
 <style>
   .services {
     display: grid;
-    grid-template-columns: minmax(0, min(400px, 30vw)) minmax(0, 1fr);
-    gap: clamp(40px, 8vw, 120px);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(320px, 24vw));
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
   }
 
-  .phone {
-    padding: 10px;
-    background: var(--surface);
-    border-radius: 48px;
-  }
-
-  .phone :global(img) {
-    width: 100%;
-    border-radius: 38px;
-  }
-
-  ul {
+  .stack {
     display: grid;
-    gap: clamp(28px, 3vw, 40px);
-    max-width: 40rem;
-    margin-top: clamp(32px, 3.5vw, 56px);
+    margin-top: clamp(24px, 3vw, 40px);
+    list-style: none;
   }
 
-  h3 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  .stack li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 8px clamp(24px, 3vw, 48px);
     align-items: baseline;
-    gap: 4px 24px;
-    font-size: var(--statement);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    padding-block: clamp(20px, 2.4vw, 36px);
   }
 
-  .note {
+  .name {
+    font-size: clamp(2.25rem, 1.3rem + 2.5vw, 3.75rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    transition: color 300ms var(--ease);
+  }
+
+  .meta {
     font-size: var(--small);
     letter-spacing: -0.01em;
   }
 
-  li p {
-    max-width: 40ch;
-    margin-top: 10px;
+  .detail {
+    max-width: 34ch;
+    margin-top: 8px;
   }
 
-  @media (max-width: 767px) {
-    .services {
+  .device {
+    position: sticky;
+    top: 96px;
+    padding: 10px;
+    background: var(--surface);
+    border-radius: 44px;
+  }
+
+  .device :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 34px;
+  }
+
+  @media (hover: hover) {
+    .stack:hover .name {
+      color: var(--muted);
+    }
+
+    .stack li:hover .name {
+      color: var(--ink);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .services,
+    .stack li {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .phone {
-      width: 76vw;
+    .device {
+      position: static;
       justify-self: center;
-      order: 2;
+      width: min(76vw, 360px);
+      margin-top: 56px;
     }
   }
 </style>
