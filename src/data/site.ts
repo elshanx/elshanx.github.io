@@ -10,8 +10,6 @@ export const site: Site = {
   intro: 'Front-end engineer in Baku. I build fast websites and web apps for businesses, and payment software for banks.',
   city: 'Baku',
   country: 'Azerbaijan',
-  employer: 'PASHA Bank',
-  employerRole: 'Software engineer',
   availability: 'Open to freelance projects',
   email,
   phone: { display: '+994 51 798 67 71', digits: '994517986771' },

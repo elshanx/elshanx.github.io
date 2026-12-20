@@ -13,8 +13,6 @@ export interface Site {
   intro: string
   city: string
   country: string
-  employer: string
-  employerRole: string
   availability: string
   email: string
   phone: { display: string; digits: string }

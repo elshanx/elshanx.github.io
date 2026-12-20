@@ -9,33 +9,24 @@ import RisingWords from './RisingWords.astro'
     <RisingWords text={site.fullName} />
   </h1>
   <p class="intro">{site.intro}</p>
-  <p class="role">{site.employerRole} at {site.employer}<br /><span class="muted">{site.availability}</span></p>
-  <div class="act">
-    <div class="row">
-      <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" href={telHref(site.phone.digits)} data-hero-call>Call {site.phone.display}</a>
-    </div>
-  </div>
+  <p class="act">
+    <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
+    <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
+    <span class="muted">{site.availability}</span>
+  </p>
 </section>
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'name name' 'intro act' 'role act';
-    column-gap: 24px;
     padding: clamp(48px, 8vw, 128px) var(--margin) 0;
   }
 
   .name {
-    grid-area: name;
     margin-top: 0.12em;
     font-size: calc((100vw - 2 * var(--margin)) / 6.9);
   }
 
   .intro {
-    grid-area: intro;
-    align-self: start;
     max-width: 40rem;
     margin-top: clamp(28px, 3vw, 48px);
     font-size: var(--statement);
@@ -43,56 +34,26 @@ import RisingWords from './RisingWords.astro'
     letter-spacing: -0.015em;
   }
 
-  .role {
-    grid-area: role;
-    align-self: start;
-    margin-top: 16px;
-    line-height: 1.45;
-  }
-
   .act {
-    grid-area: act;
-    align-self: start;
-    display: grid;
-    gap: 14px;
-    justify-items: end;
-    margin-top: clamp(28px, 3vw, 48px);
-  }
-
-  .row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 28px;
+    gap: 16px 28px;
+    margin-top: clamp(28px, 3vw, 40px);
   }
 
   @media (max-width: 767px) {
-    .hero {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas: 'name name' 'intro intro' 'act act' 'role role';
-    }
-
     .name {
       margin-top: 0.2em;
       font-size: calc((100vw - 2 * var(--margin)) / 3.9);
     }
 
-    .intro,
-    .act {
+    .intro {
       margin-top: 24px;
     }
 
-    .act {
-      justify-items: stretch;
-    }
-
-    .row {
-      flex-direction: row-reverse;
-      justify-content: space-between;
-    }
-
-    .role {
-      margin-top: 32px;
-      font-size: var(--small);
+    .act .muted {
+      flex-basis: 100%;
     }
   }
 </style>
