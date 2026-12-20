@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
+import MoreRow from '../MoreRow.astro'
 import ScrollShot from '../ScrollShot.astro'
 import { image, webp } from '../../assets/images.ts'
 import { tools } from '../../data/projects.ts'
@@ -65,7 +66,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
       ))
     }
   </ul>
-  <a class="link more" href={github?.href} target="_blank" rel="noopener" data-reveal>More on GitHub</a>
+  {github && <MoreRow href={github.href} label="More on GitHub" external />}
 </section>
 
 <script>
@@ -154,11 +155,6 @@ const github = site.links.find(({ label }) => label === 'GitHub')
 
   .tools .muted {
     font-size: var(--small);
-  }
-
-  .more {
-    display: inline-block;
-    margin-top: 40px;
   }
 
   @media (max-width: 767px) {

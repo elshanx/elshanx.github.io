@@ -1,4 +1,5 @@
 ---
+import MoreRow from '../MoreRow.astro'
 import { site } from '../../data/site.ts'
 import { testimonials } from '../../data/testimonials.ts'
 import { formatDate } from '../../lib/time.ts'
@@ -11,7 +12,13 @@ const initials = (name: string): string =>
 ---
 
 <section id="recommendations" class="section recs" aria-labelledby="recs-title">
-  <h2 id="recs-title" data-reveal>What colleagues say</h2>
+  <div class="side">
+    <h2 id="recs-title" data-reveal>What colleagues say</h2>
+    <p class="count" data-reveal>
+      <span>{testimonials.length}</span>
+      <span class="muted">recommendations on LinkedIn, in their own words</span>
+    </p>
+  </div>
   <div class="thread">
     {
       testimonials.map(({ name, title, relation, date, pull, paragraphs }) => (
@@ -32,7 +39,9 @@ const initials = (name: string): string =>
         </article>
       ))
     }
-    <a class="link" data-reveal href={site.recommendationsUrl} target="_blank" rel="noopener">Read all on LinkedIn</a>
+  </div>
+  <div class="all">
+    <MoreRow href={site.recommendationsUrl} label="Read all on LinkedIn" external />
   </div>
 </section>
 
@@ -42,6 +51,33 @@ const initials = (name: string): string =>
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 40px clamp(40px, 6vw, 96px);
     align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: clamp(24px, 4vw, 48px);
+  }
+
+  .count {
+    display: grid;
+    gap: 8px;
+    margin-top: clamp(32px, 4vw, 64px);
+  }
+
+  .count span:first-child {
+    font-family: var(--mono);
+    font-size: clamp(5rem, 3rem + 6vw, 10rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.08em;
+  }
+
+  .count .muted {
+    max-width: 22ch;
+  }
+
+  .all {
+    grid-column: 1 / -1;
   }
 
   .thread {
@@ -99,18 +135,13 @@ const initials = (name: string): string =>
     font-size: var(--small);
   }
 
-  .thread > .link {
-    justify-self: start;
-    margin-left: 64px;
-  }
-
   @media (max-width: 767px) {
     .recs {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .thread > .link {
-      margin-left: 0;
+    .side {
+      position: static;
     }
   }
 </style>
