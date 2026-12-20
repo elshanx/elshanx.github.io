@@ -16,6 +16,10 @@ const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro fronte
   </div>
 </div>
 
+<script>
+  import '../../client/ticker.ts'
+</script>
+
 <style>
   .ticker {
     margin-top: clamp(40px, 5vw, 72px);
@@ -28,10 +32,6 @@ const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro fronte
     display: flex;
     width: max-content;
     animation: tick 48s linear infinite;
-  }
-
-  .ticker:hover .track {
-    animation-play-state: paused;
   }
 
   ul {
