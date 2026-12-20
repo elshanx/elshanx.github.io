@@ -1,6 +1,5 @@
 ---
-import { Picture } from 'astro:assets'
-import { image } from '../../assets/images.ts'
+import ScrollShot from '../ScrollShot.astro'
 import { clients } from '../../data/clients.ts'
 
 const SPANS = ['wide', 'narrow', 'narrow', 'wide', 'full']
@@ -14,16 +13,7 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     {
       cards.map(({ slug, name, summary, href, display, caseStudy, span }) => (
         <li class:list={['card', span]} data-reveal>
-            <a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <Picture
-                src={image(`pages/${slug}.jpg`)}
-                formats={['avif', 'webp']}
-                widths={[560, 840, 1120, 1440]}
-                sizes={SIZES[span] ?? '100vw'}
-                loading="lazy"
-                alt=""
-              />
-            </a>
+          <ScrollShot src={`pages/${slug}.jpg`} href={href} sizes={SIZES[span] ?? '100vw'} height="clamp(300px, 36vw, 580px)" />
           <div class="text">
             <h3>
               <a href={href} target="_blank" rel="noopener">
@@ -67,22 +57,6 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     grid-column: 1 / -1;
   }
 
-  .frame {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    height: clamp(300px, 36vw, 580px);
-    container-type: size;
-    background: var(--surface);
-  }
-
-  .frame :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 900ms var(--ease);
-  }
-
   .text {
     display: grid;
     gap: 10px;
@@ -103,31 +77,6 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     display: flex;
     gap: 24px;
     font-size: var(--small);
-  }
-
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .card:hover .frame :global(img),
-    .card:focus-within .frame :global(img) {
-      transform: translateY(calc(-100% + 100cqh));
-      transition-duration: 9s;
-      transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
-
-    @supports (animation-timeline: view()) {
-      @media (hover: none) {
-        .frame :global(img) {
-          animation: page-scroll linear both;
-          animation-timeline: view();
-          animation-range: entry 40% exit 20%;
-        }
-      }
-    }
-  }
-
-  @keyframes page-scroll {
-    to {
-      transform: translateY(calc((-100% + 100cqh) * 0.6));
-    }
   }
 
   @media (max-width: 1023px) {

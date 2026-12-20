@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
+import ScrollShot from '../ScrollShot.astro'
 import { image, webp } from '../../assets/images.ts'
 import { tools } from '../../data/projects.ts'
 import { site } from '../../data/site.ts'
@@ -21,8 +22,11 @@ const github = site.links.find(({ label }) => label === 'GitHub')
   <h2 id="own-title" data-reveal>Things I build for myself</h2>
   <div class="grid">
     {
-      shown.map(({ slug, title, media, note }, index) => (
+      shown.map(({ slug, title, media, note, links }, index) => (
         <figure data-reveal>
+          {media.page ? (
+            <ScrollShot src={media.page} href={links[0]?.href ?? `/work/${slug}/`} sizes="(min-width: 768px) 44vw, 100vw" height="clamp(240px, 30vw, 440px)" />
+          ) : (
           <a class="shot" href={`/work/${slug}/`} aria-label={`${title} case study`}>
             {media.video ? (
               <video data-clip muted loop playsinline preload="none" poster={posters[index]} aria-label={media.alt}>
@@ -32,6 +36,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
               <Picture src={image(media.image)} formats={['avif', 'webp']} widths={[560, 1120]} sizes="(min-width: 768px) 44vw, 100vw" alt={media.alt} />
             )}
           </a>
+          )}
           <figcaption>
             <h3>
               <a href={`/work/${slug}/`}>{title}</a>

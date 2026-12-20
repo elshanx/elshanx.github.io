@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets'
+import { image } from '../assets/images.ts'
+
+interface Props {
+  src: string
+  href: string
+  sizes: string
+  height: string
+}
+
+const { src, href, sizes, height } = Astro.props
+---
+
+<a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style={`--frame-height: ${height}`}>
+  <Picture src={image(src)} formats={['avif', 'webp']} widths={[560, 840, 1120, 1440]} sizes={sizes} loading="lazy" alt="" />
+</a>
+
+<style>
+  .frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: var(--frame-height);
+    container-type: size;
+    background: var(--surface);
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 900ms var(--ease);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global(:is(li, figure):hover) > .frame :global(img),
+    :global(:is(li, figure):focus-within) > .frame :global(img) {
+      transform: translateY(calc(-100% + 100cqh));
+      transition-duration: 9s;
+      transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (hover: none) {
+        .frame :global(img) {
+          animation: page-scroll linear both;
+          animation-timeline: view();
+          animation-range: entry 40% exit 20%;
+        }
+      }
+    }
+  }
+
+  @keyframes page-scroll {
+    to {
+      transform: translateY(calc((-100% + 100cqh) * 0.6));
+    }
+  }
+</style>

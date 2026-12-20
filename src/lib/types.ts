@@ -79,7 +79,7 @@ export interface Project {
   summary: string
   stack: string[]
   inProgress: boolean
-  media: { image: string; alt: string; video?: string }
+  media: { image: string; alt: string; video?: string; page?: string }
   links: ExternalLink[]
   sections: CaseSection[]
 }
