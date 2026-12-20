@@ -1,12 +1,14 @@
 :root {
-  --bg: #0a0d14;
-  --surface: #131824;
-  --ink: #e9edf3;
-  --muted: #8891a1;
-  --accent: #5a9bfc;
-  --accent-ink: #0a0d14;
-  --accent-hover: color-mix(in oklab, var(--accent), var(--ink) 20%);
+  --bg: #000;
+  --surface: #0d0d0d;
+  --ink: #fff;
+  --muted: #7a7a7a;
+  --accent: #fff;
+  --accent-ink: #000;
+  --accent-hover: #d4d4d4;
   --font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --rule: 2px dotted #333;
   --margin: clamp(20px, 2.25vw, 32px);
   --section: clamp(112px, 13vw, 200px);
   --text: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
@@ -15,6 +17,6 @@
   --heading: clamp(2rem, 1.6rem + 1.1vw, 2.5rem);
   --display: clamp(3.25rem, 1.5rem + 7vw, 8rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --radius: 8px;
-  --radius-control: 10px;
+  --radius: 0px;
+  --radius-control: 0px;
 }

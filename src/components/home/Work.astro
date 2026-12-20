@@ -33,7 +33,7 @@ const columns = clients.map((client, index) => [client, bySlug.get(SECOND_ROW[in
   <ul class="list">
     {
       clients.map(({ name, summary, href, display, caseStudy }) => (
-        <li data-reveal>
+        <li class="row" data-reveal>
           <h3>
             <a href={href} target="_blank" rel="noopener">
               {name}
@@ -92,7 +92,6 @@ const columns = clients.map((client, index) => [client, bySlug.get(SECOND_ROW[in
     grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
     gap: 8px clamp(24px, 3vw, 48px);
     align-items: baseline;
-    padding-block: clamp(14px, 1.6vw, 24px);
   }
 
   .summary {
@@ -126,7 +125,6 @@ const columns = clients.map((client, index) => [client, bySlug.get(SECOND_ROW[in
     .list li {
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
-      padding-block: 36px;
     }
 
     .links {
