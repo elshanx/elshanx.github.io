@@ -15,4 +15,6 @@
   --heading: clamp(2rem, 1.6rem + 1.1vw, 2.5rem);
   --display: clamp(3.25rem, 1.5rem + 7vw, 8rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --radius: 8px;
+  --radius-control: 10px;
 }

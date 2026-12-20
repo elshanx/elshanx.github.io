@@ -131,6 +131,7 @@ p {
   font-size: 1.125rem;
   line-height: 1;
   white-space: nowrap;
+  border-radius: var(--radius-control);
 }
 
 .btn:hover {

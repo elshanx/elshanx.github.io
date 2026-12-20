@@ -3,7 +3,9 @@ import { Picture } from 'astro:assets'
 import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 
-const columns = clients.map((client, index) => [client, clients[(index + 2) % clients.length]])
+const SECOND_ROW = ['time-academy', 'diksiya', 'manual-terapiya', 'fll', 'dayaq', 'winechain']
+const bySlug = new Map(clients.map((client) => [client.slug, client]))
+const columns = clients.map((client, index) => [client, bySlug.get(SECOND_ROW[index]) ?? client])
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
@@ -76,6 +78,7 @@ const columns = clients.map((client, index) => [client, clients[(index + 2) % cl
     display: block;
     width: 100%;
     height: auto;
+    border-radius: var(--radius);
   }
 
   .list {
