@@ -1,0 +1,67 @@
+---
+const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro frontends', 'Module Federation', 'Storybook', 'AZIPS', 'SWIFT', 'Web3 checkout']
+---
+
+<div class="ticker">
+  <div class="track">
+    {
+      [false, true].map((copy) => (
+        <ul aria-label={copy ? undefined : 'Tools and systems I work with'} aria-hidden={copy ? 'true' : undefined}>
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    margin-top: clamp(40px, 5vw, 72px);
+    overflow: hidden;
+    border-bottom: var(--rule);
+    padding-bottom: clamp(32px, 3.5vw, 48px);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: tick 48s linear infinite;
+  }
+
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+  }
+
+  li {
+    padding-inline: clamp(20px, 2.5vw, 40px);
+    font-family: var(--mono);
+    font-size: var(--heading);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  li:nth-child(even) {
+    color: var(--muted);
+  }
+
+  @keyframes tick {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

@@ -1,22 +1,29 @@
 ---
-const stats: { value: string; label: string }[] = [
-  { value: '6', label: 'years building for the web' },
-  { value: '5', label: 'years in banking' },
-  { value: '30+', label: 'modules in one bank platform' },
-  { value: '20+', label: 'developers on my component library' },
+const stats: { value: number; suffix: string; label: string }[] = [
+  { value: 6, suffix: '', label: 'years building for the web' },
+  { value: 5, suffix: '', label: 'years in banking' },
+  { value: 30, suffix: '+', label: 'modules in one bank platform' },
+  { value: 20, suffix: '+', label: 'developers on my component library' },
 ]
 ---
 
 <dl class="stats">
   {
-    stats.map(({ value, label }) => (
+    stats.map(({ value, suffix, label }) => (
       <div>
-        <dt>{value}</dt>
+        <dt data-count={value} data-suffix={suffix}>
+          {value}
+          {suffix}
+        </dt>
         <dd>{label}</dd>
       </div>
     ))
   }
 </dl>
+
+<script>
+  import '../../client/count.ts'
+</script>
 
 <style>
   .stats {
@@ -25,10 +32,11 @@ const stats: { value: string; label: string }[] = [
     gap: 32px var(--margin);
     margin: clamp(64px, 8vw, 120px) var(--margin) 0;
     padding-block: clamp(32px, 3.5vw, 48px);
-    border-block: var(--rule);
+    border-top: var(--rule);
   }
 
   dt {
+    font-variant-numeric: tabular-nums;
     font-family: var(--mono);
     font-size: clamp(3rem, 1.5rem + 4vw, 6rem);
     font-weight: 500;
