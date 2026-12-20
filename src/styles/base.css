@@ -110,6 +110,12 @@ p {
   color: var(--accent-ink);
 }
 
+:is(.row:hover, .btn, button) ::selection,
+:is(.row:hover, .btn, button)::selection {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
 .muted {
   color: var(--muted);
 }
