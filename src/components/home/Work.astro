@@ -1,66 +1,95 @@
 ---
-import ScrollShot from '../ScrollShot.astro'
+import { Picture } from 'astro:assets'
+import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 
-const SPANS = ['wide', 'narrow', 'narrow', 'wide', 'full']
-const SIZES: Record<string, string> = { wide: '(min-width: 1024px) 56vw, 100vw', narrow: '(min-width: 1024px) 40vw, 100vw' }
-const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ?? 'full' }))
+const columns = clients.map((client, index) => [client, clients[(index + 2) % clients.length]])
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title" data-reveal>Client work</h2>
-  <ul class="grid">
+  <div class="wall" aria-hidden="true" data-drift>
     {
-      cards.map(({ slug, name, summary, href, display, caseStudy, span }) => (
-        <li class:list={['card', span]} data-reveal>
-          <ScrollShot src={`pages/${slug}.jpg`} href={href} sizes={SIZES[span] ?? '100vw'} height="clamp(300px, 36vw, 580px)" />
-          <div class="text">
-            <h3>
-              <a href={href} target="_blank" rel="noopener">
-                {name}
+      columns.map((pages) => (
+        <div class="column">
+          {pages.map(({ slug, href }) => (
+            <a href={href} target="_blank" rel="noopener" tabindex="-1">
+              <Picture
+                src={image(`pages/${slug}.jpg`)}
+                formats={['avif', 'webp']}
+                widths={[400, 800]}
+                sizes="(min-width: 1024px) 20vw, 33vw"
+                loading="lazy"
+                alt=""
+              />
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <ul class="list">
+    {
+      clients.map(({ name, summary, href, display, caseStudy }) => (
+        <li data-reveal>
+          <h3>
+            <a href={href} target="_blank" rel="noopener">
+              {name}
+            </a>
+          </h3>
+          <p>{summary}</p>
+          <p class="links">
+            <span class="domain muted">{display}</span>
+            {caseStudy && (
+              <a class="link" href={`/work/${caseStudy}/`}>
+                Case study
               </a>
-            </h3>
-            <p class="summary">{summary}</p>
-            <p class="links">
-              <span class="muted">{display}</span>
-              {caseStudy && (
-                <a class="link" href={`/work/${caseStudy}/`}>
-                  Case study
-                </a>
-              )}
-            </p>
-          </div>
+            )}
+          </p>
         </li>
       ))
     }
   </ul>
 </section>
 
+<script>
+  import '../../client/drift.ts'
+</script>
+
 <style>
-  .grid {
+  .wall {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(48px, 5vw, 72px) clamp(20px, 2.5vw, 32px);
-    margin-top: clamp(40px, 4vw, 56px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 0.8vw, 12px);
+    height: clamp(520px, 52vw, 820px);
+    margin: clamp(40px, 4vw, 56px) calc(-1 * var(--margin)) 0;
+    overflow: hidden;
+  }
+
+  .column {
+    display: grid;
+    align-content: start;
+    gap: clamp(8px, 0.8vw, 12px);
+  }
+
+  .wall :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .list {
+    display: grid;
+    margin-top: clamp(40px, 4vw, 64px);
     list-style: none;
   }
 
-  .wide {
-    grid-column: span 7;
-  }
-
-  .narrow {
-    grid-column: span 5;
-  }
-
-  .full {
-    grid-column: 1 / -1;
-  }
-
-  .text {
+  .list li {
     display: grid;
-    gap: 10px;
-    margin-top: 20px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
+    gap: 8px clamp(24px, 3vw, 48px);
+    align-items: baseline;
+    padding-block: clamp(20px, 2.2vw, 32px);
   }
 
   h3 {
@@ -69,20 +98,37 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     letter-spacing: -0.03em;
   }
 
-  .summary {
-    max-width: 48ch;
-  }
-
   .links {
-    display: flex;
-    gap: 24px;
+    display: grid;
+    gap: 6px;
     font-size: var(--small);
   }
 
   @media (max-width: 1023px) {
-    .wide,
-    .narrow {
-      grid-column: 1 / -1;
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .column:nth-child(n + 4) {
+      display: none;
+    }
+
+    .list li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 36px;
+    }
+
+    .links {
+      display: flex;
+      gap: 24px;
+      grid-row: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .domain {
+      display: none;
     }
   }
 </style>

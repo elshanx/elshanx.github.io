@@ -22,7 +22,7 @@ const phones = clients.filter(({ capture }) => capture)
       ))
     }
   </ul>
-  <ul class="wall" aria-hidden="true">
+  <ul class="wall" aria-hidden="true" data-drift>
     {
       phones.map(({ slug, href }) => (
         <li>
@@ -43,20 +43,7 @@ const phones = clients.filter(({ capture }) => capture)
 </section>
 
 <script>
-  import { animate, scroll } from 'motion'
-
-  const wall = document.querySelector<HTMLElement>('.wall')
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (wall && !still) {
-    wall.querySelectorAll('img').forEach((img, index) => {
-      const path = index % 2 === 0 ? ['0%', '-24%'] : ['-32%', '-8%']
-      scroll(animate(img, { y: path }, { ease: 'linear' }), {
-        target: wall,
-        offset: ['start end', 'end start'],
-      })
-    })
-  }
+  import '../../client/drift.ts'
 </script>
 
 <style>
@@ -107,7 +94,6 @@ const phones = clients.filter(({ capture }) => capture)
 
   .wall :global(img) {
     display: block;
-    will-change: transform;
     width: 100%;
     height: auto;
     border-radius: 14px;
