@@ -5,8 +5,8 @@ const MAGNET = { type: 'spring', stiffness: 220, damping: 18, mass: 0.6 } as con
 const PRESSABLE = '.btn, button'
 const REACH = 60
 const PULL = 0.35
-const MAX_X = 18
-const MAX_Y = 12
+const MAX_X = 5
+const MAX_Y = 5
 
 const pulls = new Map<HTMLElement, { x: number; y: number }>()
 
