@@ -1,18 +1,35 @@
 ---
-const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro frontends', 'Module Federation', 'Storybook', 'AZIPS', 'SWIFT', 'Web3 checkout']
+import { getImage } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+import { clients } from '../../data/clients.ts'
+
+const items = await Promise.all(
+  clients.map(async ({ slug, name, href }) => {
+    const shot = await getImage({ src: image(`pages/${slug}.jpg`), width: 400, format: 'webp' })
+    return { name, href, shot: shot.src }
+  }),
+)
 ---
 
 <div class="ticker">
   <div class="track">
     {
       [false, true].map((copy) => (
-        <ul aria-label={copy ? undefined : 'Tools and systems I work with'} aria-hidden={copy ? 'true' : undefined}>
-          {stack.map((item) => (
-            <li>{item}</li>
+        <ul aria-label={copy ? undefined : 'Client sites'} aria-hidden={copy ? 'true' : undefined}>
+          {items.map(({ name, href, shot }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener" data-shot={shot} tabindex={copy ? -1 : undefined}>
+                {name}
+              </a>
+            </li>
           ))}
         </ul>
       ))
     }
+  </div>
+  <div class="float" aria-hidden="true">
+    <img alt="" />
+    <span>View site ↗</span>
   </div>
 </div>
 
@@ -23,9 +40,9 @@ const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro fronte
 <style>
   .ticker {
     margin-top: clamp(40px, 5vw, 72px);
+    padding-bottom: clamp(32px, 3.5vw, 48px);
     overflow: hidden;
     border-bottom: var(--rule);
-    padding-bottom: clamp(32px, 3.5vw, 48px);
   }
 
   .track {
@@ -49,8 +66,49 @@ const stack: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro fronte
     white-space: nowrap;
   }
 
-  li:nth-child(even) {
+  li:nth-child(even) a {
     color: var(--muted);
+  }
+
+  .ticker a::after {
+    display: none;
+  }
+
+  .ticker:has(.float.on) a {
+    cursor: none;
+  }
+
+  .float {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: clamp(220px, 20vw, 300px);
+    margin: 16px 0 0 16px;
+    pointer-events: none;
+    background: var(--ink);
+    transform: scale(0);
+    transform-origin: top left;
+  }
+
+  .float img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .float span {
+    display: block;
+    padding: 10px 12px;
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   @keyframes tick {
