@@ -6,7 +6,7 @@ import RisingWords from './RisingWords.astro'
 
 <section class="hero" aria-labelledby="hero-name">
   <h1 id="hero-name" class="name display">
-    <RisingWords text={site.fullName} />
+    <RisingWords text={site.headline} />
   </h1>
   <p class="intro">{site.intro}</p>
   <p class="act">
@@ -23,7 +23,7 @@ import RisingWords from './RisingWords.astro'
 
   .name {
     margin-top: 0.12em;
-    font-size: calc((100vw - 2 * var(--margin)) / 6.9);
+    font-size: calc((100vw - 2 * var(--margin)) / 7.2);
   }
 
   .intro {
@@ -32,6 +32,7 @@ import RisingWords from './RisingWords.astro'
     font-size: var(--statement);
     line-height: 1.35;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   .act {
@@ -45,7 +46,7 @@ import RisingWords from './RisingWords.astro'
   @media (max-width: 767px) {
     .name {
       margin-top: 0.2em;
-      font-size: calc((100vw - 2 * var(--margin)) / 3.9);
+      font-size: calc((100vw - 2 * var(--margin)) / 4.25);
     }
 
     .intro {

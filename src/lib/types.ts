@@ -9,6 +9,7 @@ export interface ExternalLink {
 export interface Site {
   handle: string
   fullName: string
+  headline: string
   role: string
   intro: string
   city: string

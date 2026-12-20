@@ -11,7 +11,7 @@ const elsewhere = [...site.links.filter(({ label }) => label !== 'Email'), ...rs
 ---
 
 <footer class="foot" lang={Astro.props.lang}>
-  <p>Front-end engineer in {site.city}</p>
+  <p>{site.role} in {site.city}</p>
   <nav aria-label="Elsewhere">
     <ul>{elsewhere.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
   </nav>

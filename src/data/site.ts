@@ -6,8 +6,9 @@ const linkedIn = 'https://www.linkedin.com/in/elshanx/'
 export const site: Site = {
   handle: 'elshanx',
   fullName: 'Elshan Alkhabaz',
-  role: 'Front-end engineer',
-  intro: 'Front-end engineer in Baku. I build fast websites and web apps for businesses, and payment software for banks.',
+  headline: 'Better call Elshan',
+  role: 'Senior Software Engineer',
+  intro: 'Senior Software Engineer in Baku. Web engineering & banking payments.',
   city: 'Baku',
   country: 'Azerbaijan',
   availability: 'Open to freelance projects',

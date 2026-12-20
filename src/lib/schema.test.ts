@@ -30,7 +30,7 @@ test('person on the home page', () => {
   const person = byType('Person')
   equal(person?.telephone, '+994517986771')
   equal(person?.email, 'elshan.alkhabaz@icloud.com')
-  equal(person?.jobTitle, 'Front-end engineer')
+  equal(person?.jobTitle, 'Senior Software Engineer')
   deepEqual(person?.address, { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' })
   const sameAs = person?.sameAs as string[]
   ok(sameAs.includes('https://github.com/elshanx'))

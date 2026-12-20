@@ -8,7 +8,7 @@ export async function GET({ site }: APIContext): Promise<Response> {
   const posts = originalsNewestFirst(visiblePosts(await getCollection('blog'), import.meta.env.DEV))
   return rss({
     title: 'Writing by Elshan Alkhabaz',
-    description: 'Posts by Elshan Alkhabaz, front-end engineer in Baku.',
+    description: 'Posts by Elshan Alkhabaz, senior software engineer in Baku.',
     site: requireSite(site),
     items: posts.map((post) => ({
       title: post.data.title,
