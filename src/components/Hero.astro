@@ -12,7 +12,6 @@ import RisingWords from './RisingWords.astro'
   <p class="act">
     <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
     <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
-    <span class="muted">{site.availability}</span>
   </p>
 </section>
 
@@ -54,10 +53,6 @@ import RisingWords from './RisingWords.astro'
 
     .intro {
       margin-top: 24px;
-    }
-
-    .act .muted {
-      flex-basis: 100%;
     }
   }
 </style>

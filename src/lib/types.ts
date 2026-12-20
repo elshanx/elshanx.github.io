@@ -14,7 +14,6 @@ export interface Site {
   intro: string
   city: string
   country: string
-  availability: string
   email: string
   phone: { display: string; digits: string }
   links: ExternalLink[]

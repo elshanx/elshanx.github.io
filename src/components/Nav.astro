@@ -7,18 +7,29 @@ interface Props {
   lang?: string
 }
 
-const links = published.length > 0 ? [{ href: '/blog/', label: 'Writing' }] : []
+const writing = published.length > 0 ? [{ href: '/blog/', label: 'Writing', external: false }] : []
+const profiles = site.links
+  .filter(({ label }) => label !== 'Email')
+  .map(({ href, label }) => ({ href, label, external: true }))
+const links = [...writing, ...profiles]
 ---
 
 <header class="bar" lang={Astro.props.lang}>
   <a class="mark" href="/">{site.handle}</a>
-  {
-    links.length > 0 && (
-      <nav aria-label="Main">
-        <ul>{links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
-      </nav>
-    )
-  }
+  <nav aria-label="Main">
+    <ul>
+      {
+        links.map(({ href, label, external }) => (
+          <li>
+            <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+              {label}
+              {external && <span aria-hidden="true">↗</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
   <a class="btn call" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`}>Call</a>
 </header>
 
@@ -44,8 +55,22 @@ const links = published.length > 0 ? [{ href: '/blog/', label: 'Writing' }] : []
   }
 
   nav a {
+    display: inline-flex;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: var(--small);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--muted);
     transition: color 150ms ease;
+  }
+
+  nav span {
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  nav a:hover span {
+    transform: translate(2px, -2px);
   }
 
   nav a:hover {

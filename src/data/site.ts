@@ -11,7 +11,6 @@ export const site: Site = {
   intro: 'Senior Software Engineer in Baku. Web engineering & banking payments.',
   city: 'Baku',
   country: 'Azerbaijan',
-  availability: 'Open to freelance projects',
   email,
   phone: { display: '+994 51 798 67 71', digits: '994517986771' },
   links: [
