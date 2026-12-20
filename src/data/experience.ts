@@ -12,10 +12,11 @@ export const jobs: Job[] = [
     place: 'Baku, Azerbaijan',
     years: '2023 to now',
     dates: 'December 2023 – present',
-    summary: 'I lead the front-end of the onboarding app for business clients. I moved it to micro frontends and built a component library that 20+ developers use.',
+    summary: 'I lead the front-end of the onboarding app for business clients. The bank runs 80+ front-end repos: 2–3 host apps, and micro frontends for the rest. I built a component library that 20+ developers use.',
     highlights: [
       "Lead front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online.",
       'Migrated large monolithic front-end apps to Micro Frontends with Webpack 5 Module Federation; each MFE shares dependencies with the host app without version conflicts.',
+      'Work across 80+ front-end repos: 2–3 host apps, and micro frontends for everything else.',
       'Architected a React and TypeScript UI component library, documented in Storybook and used by all 20+ front-end developers.',
       'Wrote multi-step onboarding forms in React and TypeScript, with client-side validation and REST API integration.',
       'Review code and set front-end standards for the team in Agile sprints with back-end, design and business teams.',
