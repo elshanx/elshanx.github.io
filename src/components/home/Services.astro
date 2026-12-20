@@ -1,7 +1,11 @@
 ---
 import { Picture } from 'astro:assets'
 import { image } from '../../assets/images.ts'
+import { clients } from '../../data/clients.ts'
 import { services } from '../../data/services.ts'
+
+const phones = clients.filter(({ capture }) => capture)
+const cycle = `${phones.length * 3.5}s`
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
@@ -21,15 +25,25 @@ import { services } from '../../data/services.ts'
       }
     </ul>
   </div>
-  <div class="device" data-reveal>
-    <Picture
-      src={image('shots/dayaq-phone.jpg')}
-      formats={['avif', 'webp']}
-      widths={[390, 780]}
-      sizes="(min-width: 1024px) min(300px, 22vw), 76vw"
-      alt="dayag.az on a phone, with Call and WhatsApp buttons at the bottom"
-    />
-  </div>
+  <figure class="device" data-reveal style={`--count: ${phones.length}; --cycle: ${cycle}`}>
+    <div class="screen">
+      {
+        phones.map(({ slug, display }, index) => (
+          <Picture
+            src={image(`shots/${slug}-phone.jpg`)}
+            formats={['avif', 'webp']}
+            widths={[390, 780]}
+            sizes="(min-width: 1024px) min(300px, 22vw), 76vw"
+            alt={`${display} on a phone`}
+            style={`--i: ${index}`}
+          />
+        ))
+      }
+    </div>
+    <figcaption class="sites muted">
+      {phones.map(({ display }, index) => <span style={`--i: ${index}`}>{display}</span>)}
+    </figcaption>
+  </figure>
 </section>
 
 <style>
@@ -76,16 +90,58 @@ import { services } from '../../data/services.ts'
   .device {
     position: sticky;
     top: 96px;
+  }
+
+  .screen {
+    display: grid;
     padding: 10px;
     background: var(--surface);
     border-radius: 44px;
   }
 
-  .device :global(img) {
+  .screen > :global(*),
+  .sites > span {
+    grid-area: 1 / 1;
+  }
+
+  .screen :global(img) {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 34px;
+  }
+
+  .screen > :global(*:not(:first-child) img),
+  .sites > span:not(:first-child) {
+    opacity: 0;
+  }
+
+  .sites {
+    display: grid;
+    justify-items: center;
+    margin-top: 16px;
+    font-size: var(--small);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .screen :global(img),
+    .sites > span {
+      opacity: 0;
+      animation: phone-cycle var(--cycle) linear infinite;
+      animation-delay: calc(var(--i) * var(--cycle) / var(--count) - 0.6s);
+    }
+  }
+
+  @keyframes phone-cycle {
+    4%,
+    25% {
+      opacity: 1;
+    }
+
+    29%,
+    100% {
+      opacity: 0;
+    }
   }
 
   @media (hover: hover) {
