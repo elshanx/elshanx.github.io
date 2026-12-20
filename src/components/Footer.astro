@@ -1,11 +1,13 @@
 ---
+import { published } from './published.ts'
 import { site } from '../data/site.ts'
 
 interface Props {
   lang?: string
 }
 
-const elsewhere = [...site.links.filter(({ label }) => label !== 'Email'), { label: 'RSS', href: '/rss.xml', display: 'RSS' }]
+const rss = published.length > 0 ? [{ label: 'RSS', href: '/rss.xml', display: 'RSS' }] : []
+const elsewhere = [...site.links.filter(({ label }) => label !== 'Email'), ...rss]
 ---
 
 <footer class="foot" lang={Astro.props.lang}>
@@ -22,7 +24,7 @@ const elsewhere = [...site.links.filter(({ label }) => label !== 'Email'), { lab
     grid-template-columns: 1fr auto 1fr;
     align-items: baseline;
     gap: 16px;
-    padding: var(--section) var(--margin) 32px;
+    padding: clamp(56px, 6vw, 96px) var(--margin) 32px;
     font-size: var(--small);
     color: var(--muted);
   }

@@ -1,9 +1,8 @@
 ---
-import { getCollection } from 'astro:content'
-import { visiblePosts } from '../../lib/posts.ts'
+import { published } from '../published.ts'
 import PostList from '../PostList.astro'
 
-const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
+const posts = published
 ---
 
 {

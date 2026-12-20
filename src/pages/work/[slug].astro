@@ -36,8 +36,15 @@ const next = nextProject(project.slug)
         ))
       }
     </div>
-    <nav class="section next" aria-label="Next case study" data-reveal>
-      <a href={`/work/${next.slug}/`}>Next: {next.title}</a>
+    <nav class="next" aria-label="Next case study">
+      <a href={`/work/${next.slug}/`}>
+        <span class="title">
+          <span class="muted">Next:</span>
+          {next.title}
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+        </span>
+        <span class="summary muted">{next.summary}</span>
+      </a>
     </nav>
   </article>
 </Base>
@@ -60,10 +67,40 @@ const next = nextProject(project.slug)
     max-width: 62ch;
   }
 
+  .next {
+    margin-top: var(--section);
+    background: var(--surface);
+  }
+
   .next a {
-    font-size: var(--heading);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    display: grid;
+    gap: 12px;
+    padding: clamp(56px, 8vw, 120px) var(--margin);
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    font-size: var(--display);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .title svg {
+    width: 0.6em;
+    height: 0.6em;
+    transition: transform 400ms var(--ease);
+  }
+
+  .next a:hover svg,
+  .next a:focus-visible svg {
+    transform: translateX(0.15em);
+  }
+
+  .summary {
+    max-width: 48ch;
   }
 
   @media (max-width: 1023px) {

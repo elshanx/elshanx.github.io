@@ -1,4 +1,5 @@
 ---
+import { published } from './published.ts'
 import { site } from '../data/site.ts'
 import { telHref } from '../lib/contact.ts'
 
@@ -10,7 +11,7 @@ const links = [
   { href: '/#work', label: 'Work' },
   { href: '/#services', label: 'Services' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/blog/', label: 'Writing' },
+  ...(published.length > 0 ? [{ href: '/blog/', label: 'Writing' }] : []),
 ]
 ---
 

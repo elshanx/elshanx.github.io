@@ -101,6 +101,10 @@ const github = site.links.find(({ label }) => label === 'GitHub')
     object-position: center;
   }
 
+  .shot:has(video) {
+    background: #000;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .shot :global(img),
     video {
