@@ -1,35 +1,18 @@
 ---
-import { getImage } from 'astro:assets'
-import { image } from '../../assets/images.ts'
-import { clients } from '../../data/clients.ts'
-
-const items = await Promise.all(
-  clients.map(async ({ slug, name, href }) => {
-    const shot = await getImage({ src: image(`pages/${slug}.jpg`), width: 400, format: 'webp' })
-    return { name, href, shot: shot.src }
-  }),
-)
+import { skills } from '../../data/skills.ts'
 ---
 
-<div class="ticker">
+<div class="ticker" style={`--count: ${skills.length}`}>
   <div class="track">
     {
       [false, true].map((copy) => (
-        <ul aria-label={copy ? undefined : 'Client sites'} aria-hidden={copy ? 'true' : undefined}>
-          {items.map(({ name, href, shot }) => (
-            <li>
-              <a href={href} target="_blank" rel="noopener" data-shot={shot} tabindex={copy ? -1 : undefined}>
-                {name}
-              </a>
-            </li>
+        <ul aria-label={copy ? undefined : 'Skills'} aria-hidden={copy ? 'true' : undefined}>
+          {skills.map((skill) => (
+            <li>{skill}</li>
           ))}
         </ul>
       ))
     }
-  </div>
-  <div class="float" aria-hidden="true">
-    <img alt="" />
-    <span>View site ↗</span>
   </div>
 </div>
 
@@ -48,7 +31,7 @@ const items = await Promise.all(
   .track {
     display: flex;
     width: max-content;
-    animation: tick 48s linear infinite;
+    animation: tick calc(var(--count) * 4.5s) linear infinite;
   }
 
   ul {
@@ -66,49 +49,8 @@ const items = await Promise.all(
     white-space: nowrap;
   }
 
-  li:nth-child(even) a {
+  li:nth-child(even) {
     color: var(--muted);
-  }
-
-  .ticker a::after {
-    display: none;
-  }
-
-  .ticker:has(.float.on) a {
-    cursor: none;
-  }
-
-  .float {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: clamp(220px, 20vw, 300px);
-    margin: 16px 0 0 16px;
-    pointer-events: none;
-    background: var(--ink);
-    transform: scale(0);
-    transform-origin: top left;
-  }
-
-  .float img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    filter: grayscale(1) contrast(1.1);
-  }
-
-  .float span {
-    display: block;
-    padding: 10px 12px;
-    color: var(--bg);
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   @keyframes tick {
