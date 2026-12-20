@@ -3,9 +3,10 @@ import { Picture } from 'astro:assets'
 import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 
-const SECOND_ROW = ['winechain', 'fll', 'dayaq', 'manual-terapiya', 'time-academy', 'diksiya']
+const TOP_ROW = ['dayaq', 'time-academy', 'diksiya', 'winechain', 'fll', 'dayaq']
+const BOTTOM_ROW = ['fll', 'winechain', 'dayaq', 'time-academy', 'diksiya', 'manual-terapiya']
 const bySlug = new Map(clients.map((client) => [client.slug, client]))
-const columns = clients.map((client, index) => [client, bySlug.get(SECOND_ROW[index]) ?? client])
+const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((key) => bySlug.get(key) ?? []))
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
