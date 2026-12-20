@@ -157,8 +157,23 @@ p {
   border-radius: var(--radius-control);
 }
 
-.btn:hover {
+:is(.btn, button):hover {
   background: var(--accent-hover);
+}
+
+:is(.btn, button):active {
+  background: var(--accent-press);
+}
+
+:is(.btn, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+:is(.btn, button):is(:disabled, [aria-disabled='true']) {
+  background: #1f1f1f;
+  color: var(--muted);
+  pointer-events: none;
 }
 
 a.link {

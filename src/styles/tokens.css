@@ -6,6 +6,7 @@
   --accent: #fff;
   --accent-ink: #000;
   --accent-hover: #d4d4d4;
+  --accent-press: #a8a8a8;
   --font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --rule: 2px dotted #333;

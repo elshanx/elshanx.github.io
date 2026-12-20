@@ -119,8 +119,12 @@ const reach = [
     cursor: pointer;
   }
 
-  button:hover {
-    background: var(--accent-hover);
+  button svg {
+    transition: transform 240ms var(--ease);
+  }
+
+  button:hover svg {
+    transform: translateX(3px);
   }
 
   .note {
