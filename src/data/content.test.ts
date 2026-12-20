@@ -25,7 +25,7 @@ test('no retired name, city or link anywhere in the data', () => {
 })
 
 test('client sites in grid order, DAYAQ on dayag.az', () => {
-  deepEqual(clients.map(({ slug }) => slug), ['dayaq', 'manual-terapiya', 'time-academy', 'diksiya', 'fll'])
+  deepEqual(clients.map(({ slug }) => slug), ['dayaq', 'manual-terapiya', 'time-academy', 'diksiya', 'winechain', 'fll'])
   equal(clients[0].href, 'https://www.dayag.az/')
 })
 

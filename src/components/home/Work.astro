@@ -8,7 +8,7 @@ const columns = clients.map((client, index) => [client, clients[(index + 2) % cl
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title" data-reveal>Client work</h2>
-  <div class="wall" aria-hidden="true" data-drift>
+  <div class="wall" aria-hidden="true" data-drift style={`--count: ${columns.length}`}>
     {
       columns.map((pages) => (
         <div class="column">
@@ -18,7 +18,7 @@ const columns = clients.map((client, index) => [client, clients[(index + 2) % cl
                 src={image(`pages/${slug}.jpg`)}
                 formats={['avif', 'webp']}
                 widths={[400, 800]}
-                sizes="(min-width: 1024px) 20vw, 33vw"
+                sizes="(min-width: 1024px) 17vw, 33vw"
                 loading="lazy"
                 alt=""
               />
@@ -59,7 +59,7 @@ const columns = clients.map((client, index) => [client, clients[(index + 2) % cl
 <style>
   .wall {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
     gap: clamp(8px, 0.8vw, 12px);
     height: clamp(520px, 52vw, 820px);
     margin: clamp(40px, 4vw, 56px) calc(-1 * var(--margin)) 0;

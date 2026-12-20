@@ -35,6 +35,13 @@ export const clients: ClientSite[] = [
     capture: { offset: 0, hide: [] },
   },
   {
+    slug: 'winechain',
+    name: 'WineChain',
+    summary: 'A wine NFT marketplace I built at Zazmic, where wineries sold bottles straight to collectors. It is no longer online.',
+    href: 'https://zazmic.com/',
+    display: 'zazmic.com',
+  },
+  {
     slug: 'fll',
     name: 'FIRST LEGO League Azerbaijan',
     summary: 'The national robotics league site, live for the 2023 season. The league now uses firstlegoleague.org.',
