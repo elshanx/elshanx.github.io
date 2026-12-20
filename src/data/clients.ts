@@ -11,14 +11,6 @@ export const clients: ClientSite[] = [
     capture: { offset: 0, hide: ['div.fixed.bottom-0.z-40'] },
   },
   {
-    slug: 'manual-terapiya',
-    name: 'Manual Terapiya',
-    summary: 'A manual therapy center. Patients write to it on WhatsApp in one tap.',
-    href: 'https://www.manualterapiya.az/',
-    display: 'manualterapiya.az',
-    capture: { offset: 0, hide: ['a.whatsapp-icon'] },
-  },
-  {
     slug: 'time-academy',
     name: 'Time Academy',
     summary: 'English and IELTS courses, with real results of past students.',
@@ -47,5 +39,13 @@ export const clients: ClientSite[] = [
     summary: 'The national robotics league site, live for the 2023 season. The league now uses firstlegoleague.org.',
     href: 'https://firstlegoleague.org/',
     display: 'firstlegoleague.org',
+  },
+  {
+    slug: 'manual-terapiya',
+    name: 'Manual Terapiya',
+    summary: 'A manual therapy center. Patients write to it on WhatsApp in one tap.',
+    href: 'https://www.manualterapiya.az/',
+    display: 'manualterapiya.az',
+    capture: { offset: 0, hide: ['a.whatsapp-icon'] },
   },
 ]
