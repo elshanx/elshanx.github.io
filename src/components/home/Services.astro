@@ -5,59 +5,69 @@ import { clients } from '../../data/clients.ts'
 import { services } from '../../data/services.ts'
 
 const phones = clients.filter(({ capture }) => capture)
-const cycle = `${phones.length * 3.5}s`
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
-  <div>
-    <h2 id="services-title" data-reveal>What I build</h2>
-    <ul class="stack">
-      {
-        services.map(({ name, note, detail }) => (
-          <li data-reveal>
-            <h3 class="name">{name}</h3>
-            <div class="side">
-              <p class="meta muted">{note}</p>
-              <p class="detail">{detail}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-  <figure class="device" data-reveal style={`--count: ${phones.length}; --cycle: ${cycle}`}>
-    <div class="screen">
-      {
-        phones.map(({ slug, display }, index) => (
-          <Picture
-            src={image(`shots/${slug}-phone.jpg`)}
-            formats={['avif', 'webp']}
-            widths={[390, 780]}
-            sizes="(min-width: 1024px) min(300px, 22vw), 76vw"
-            alt={`${display} on a phone`}
-            style={`--i: ${index}`}
-          />
-        ))
-      }
-    </div>
-    <figcaption class="sites muted">
-      {phones.map(({ display }, index) => <span style={`--i: ${index}`}>{display}</span>)}
-    </figcaption>
-  </figure>
+  <h2 id="services-title" data-reveal>What I build</h2>
+  <ul class="stack">
+    {
+      services.map(({ name, note, detail }) => (
+        <li data-reveal>
+          <h3 class="name">{name}</h3>
+          <div class="side">
+            <p class="meta muted">{note}</p>
+            <p class="detail">{detail}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <ul class="wall" aria-hidden="true">
+    {
+      phones.map(({ slug, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener" tabindex="-1">
+            <Picture
+              src={image(`pages/${slug}-phone.jpg`)}
+              formats={['avif', 'webp']}
+              widths={[400, 780]}
+              sizes="(min-width: 768px) 25vw, 50vw"
+              loading="lazy"
+              alt=""
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
+<script>
+  import { animate, scroll } from 'motion'
+
+  const wall = document.querySelector<HTMLElement>('.wall')
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (wall && !still) {
+    wall.querySelectorAll('img').forEach((img, index) => {
+      const path = index % 2 === 0 ? ['0%', '-24%'] : ['-32%', '-8%']
+      scroll(animate(img, { y: path }, { ease: 'linear' }), {
+        target: wall,
+        offset: ['start end', 'end start'],
+      })
+    })
+  }
+</script>
+
 <style>
-  .services {
+  .stack,
+  .wall {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(320px, 24vw));
-    gap: clamp(40px, 6vw, 96px);
-    align-items: start;
+    list-style: none;
   }
 
   .stack {
-    display: grid;
     margin-top: clamp(24px, 3vw, 40px);
-    list-style: none;
   }
 
   .stack li {
@@ -65,7 +75,7 @@ const cycle = `${phones.length * 3.5}s`
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 8px clamp(24px, 3vw, 48px);
     align-items: baseline;
-    padding-block: clamp(20px, 2.4vw, 36px);
+    padding-block: clamp(14px, 1.6vw, 24px);
   }
 
   .name {
@@ -87,61 +97,20 @@ const cycle = `${phones.length * 3.5}s`
     margin-top: 8px;
   }
 
-  .device {
-    position: sticky;
-    top: 96px;
+  .wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 14px);
+    height: clamp(560px, 64vw, 920px);
+    margin: clamp(56px, 6vw, 96px) calc(-1 * var(--margin)) 0;
+    overflow: hidden;
   }
 
-  .screen {
-    display: grid;
-    padding: 10px;
-    background: var(--surface);
-    border-radius: 44px;
-  }
-
-  .screen > :global(*),
-  .sites > span {
-    grid-area: 1 / 1;
-  }
-
-  .screen :global(img) {
+  .wall :global(img) {
     display: block;
+    will-change: transform;
     width: 100%;
     height: auto;
-    border-radius: 34px;
-  }
-
-  .screen > :global(*:not(:first-child) img),
-  .sites > span:not(:first-child) {
-    opacity: 0;
-  }
-
-  .sites {
-    display: grid;
-    justify-items: center;
-    margin-top: 16px;
-    font-size: var(--small);
-  }
-
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .screen :global(img),
-    .sites > span {
-      opacity: 0;
-      animation: phone-cycle var(--cycle) linear infinite;
-      animation-delay: calc(var(--i) * var(--cycle) / var(--count) - 0.6s);
-    }
-  }
-
-  @keyframes phone-cycle {
-    4%,
-    25% {
-      opacity: 1;
-    }
-
-    29%,
-    100% {
-      opacity: 0;
-    }
+    border-radius: 14px;
   }
 
   @media (hover: hover) {
@@ -155,16 +124,19 @@ const cycle = `${phones.length * 3.5}s`
   }
 
   @media (max-width: 1023px) {
-    .services,
     .stack li {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
 
-    .device {
-      position: static;
-      justify-self: center;
-      width: min(76vw, 360px);
-      margin-top: 56px;
+  @media (max-width: 767px) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      height: 640px;
+    }
+
+    .wall li:nth-child(n + 3) {
+      display: none;
     }
   }
 </style>

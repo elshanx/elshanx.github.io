@@ -8,7 +8,7 @@ export const clients: ClientSite[] = [
     href: 'https://www.dayag.az/',
     display: 'dayag.az',
     caseStudy: 'dayaq',
-    capture: { offset: 0, hide: [] },
+    capture: { offset: 0, hide: ['div.fixed.bottom-0.z-40'] },
   },
   {
     slug: 'manual-terapiya',

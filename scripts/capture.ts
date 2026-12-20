@@ -44,8 +44,8 @@ try {
   for (const client of captured) shoot(client, `src/assets/shots/${client.slug}.jpg`)
   browser.run('set', 'viewport', '1440', '900', '1')
   for (const client of captured) shoot(client, `src/assets/pages/${client.slug}.jpg`, '--full')
-  browser.run('set', 'viewport', '390', '844', '3')
-  for (const client of captured) shoot(client, `src/assets/shots/${client.slug}-phone.jpg`)
+  browser.run('set', 'viewport', '390', '844', '2')
+  for (const client of captured) shoot(client, `src/assets/pages/${client.slug}-phone.jpg`, '--full')
 } finally {
   browser.close()
 }
