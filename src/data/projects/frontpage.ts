@@ -8,7 +8,7 @@ export const frontpage: Project = {
   summary: 'RSS and Atom reader with search, a ranked daily digest and full keyboard control.',
   stack: ['Next.js 16', 'Prisma 7', 'Better Auth', 'Tailwind 4'],
   inProgress: false,
-  media: { image: 'work/frontpage.webp', alt: 'The frontpage reader view' },
+  media: { image: 'work/frontpage.webp', alt: 'The frontpage feed in dark mode, with categories on the left and today’s articles' },
   links: [
     { label: 'Live app', href: 'https://frontpage-delta.vercel.app', display: 'frontpage-delta.vercel.app' },
     { label: 'Source', href: 'https://github.com/elshanx/frontpage', display: 'github.com/elshanx/frontpage' },
