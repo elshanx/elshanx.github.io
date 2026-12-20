@@ -4,6 +4,7 @@ import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 
 const SPANS = ['wide', 'narrow', 'narrow', 'wide', 'full']
+const SIZES: Record<string, string> = { wide: '(min-width: 1024px) 56vw, 100vw', narrow: '(min-width: 1024px) 40vw, 100vw' }
 const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ?? 'full' }))
 ---
 
@@ -11,20 +12,18 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
   <h2 id="work-title" data-reveal>Client work</h2>
   <ul class="grid">
     {
-      cards.map(({ slug, name, summary, href, display, caseStudy, capture, span }) => (
-        <li class:list={['card', span, { bare: !capture }]} data-reveal>
-          {capture && (
+      cards.map(({ slug, name, summary, href, display, caseStudy, span }) => (
+        <li class:list={['card', span]} data-reveal>
             <a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <Picture
                 src={image(`pages/${slug}.jpg`)}
                 formats={['avif', 'webp']}
-                widths={[560, 840, 1120]}
-                sizes={span === 'wide' ? '(min-width: 1024px) 56vw, 100vw' : '(min-width: 1024px) 40vw, 100vw'}
+                widths={[560, 840, 1120, 1440]}
+                sizes={SIZES[span] ?? '100vw'}
                 loading="lazy"
                 alt=""
               />
             </a>
-          )}
           <div class="text">
             <h3>
               <a href={href} target="_blank" rel="noopener">
@@ -106,29 +105,8 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     font-size: var(--small);
   }
 
-  .bare {
-    padding: clamp(32px, 5vw, 72px) var(--margin);
-    margin-inline: calc(-1 * var(--margin));
-    background: var(--surface);
-  }
-
-  .bare .text {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 16px clamp(40px, 6vw, 96px);
-    margin-top: 0;
-  }
-
-  .bare h3 {
-    grid-row: span 2;
-    font-size: clamp(2rem, 1rem + 5vw, 5.5rem);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-  }
-
   @media screen and (prefers-reduced-motion: no-preference) {
-    .card:has(.frame):hover .frame :global(img),
+    .card:hover .frame :global(img),
     .card:focus-within .frame :global(img) {
       transform: translateY(calc(-100% + 100cqh));
       transition-duration: 9s;
@@ -156,10 +134,6 @@ const cards = clients.map((client, index) => ({ ...client, span: SPANS[index] ??
     .wide,
     .narrow {
       grid-column: 1 / -1;
-    }
-
-    .bare .text {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

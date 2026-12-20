@@ -27,6 +27,8 @@ export interface Tool {
   href: string
   summary: string
   stack: string
+  image: string
+  alt: string
 }
 
 export interface ClientSite {

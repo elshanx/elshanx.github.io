@@ -44,8 +44,11 @@ const github = site.links.find(({ label }) => label === 'GitHub')
   </div>
   <ul class="tools">
     {
-      tools.map(({ name, href, summary, stack }) => (
+      tools.map(({ name, href, summary, stack, image: picture, alt }) => (
         <li data-reveal>
+          <a class="shot" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <Picture src={image(picture)} formats={['avif', 'webp']} widths={[560, 1120]} sizes="(min-width: 768px) 44vw, 100vw" alt={alt} />
+          </a>
           <h3>
             <a href={href} target="_blank" rel="noopener">
               {name}
@@ -115,7 +118,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 24px;
-    margin-top: 56px;
+    margin-top: clamp(48px, 5vw, 72px);
     list-style: none;
   }
 
@@ -123,8 +126,14 @@ const github = site.links.find(({ label }) => label === 'GitHub')
     display: grid;
     align-content: start;
     gap: 10px;
-    padding: clamp(24px, 3vw, 40px);
-    background: var(--surface);
+  }
+
+  .tools .shot {
+    margin-bottom: 6px;
+  }
+
+  .tools .shot :global(img) {
+    object-position: center;
   }
 
   h3 {
