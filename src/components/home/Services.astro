@@ -4,7 +4,8 @@ import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 import { services } from '../../data/services.ts'
 
-const phones = clients.filter(({ capture }) => capture)
+const PHONES = ['fll', 'winechain', 'dayaq', 'time-academy']
+const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug === slug) ?? [])
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
