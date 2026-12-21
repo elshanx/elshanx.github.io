@@ -8,7 +8,7 @@ interface Props {
   project: Project
 }
 
-const { slug, title, summary, period, role, stack, inProgress, media, links } = Astro.props.project
+const { title, summary, period, role, stack, inProgress, media, links } = Astro.props.project
 const poster = media.video ? await webp(media.image) : undefined
 const facts = [
   { label: 'Period', value: period },
@@ -21,7 +21,7 @@ const facts = [
 <header class="section head">
   <h1 class="display"><RisingWords text={title} /></h1>
   <div class="intro">
-    <figure class:list={['media', { clip: media.video }]} style={`view-transition-name: work-${slug}; view-transition-class: morph`}>
+    <figure class:list={['media', { clip: media.video }]}>
       {
         media.video ? (
           <video data-clip controls muted loop playsinline preload="none" poster={poster} aria-label={media.alt}>
