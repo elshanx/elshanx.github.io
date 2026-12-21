@@ -221,14 +221,3 @@ main > .section + .section {
 .row:hover .muted {
   color: var(--hover-muted);
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-turning] *,
-  :root[data-turning] {
-    transition:
-      background-color 700ms var(--ease),
-      color 700ms var(--ease),
-      border-color 700ms var(--ease),
-      outline-color 700ms var(--ease) !important;
-  }
-}
