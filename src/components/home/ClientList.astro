@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+import { clients } from '../../data/clients.ts'
+---
+
+<ul class="list">
+  {
+    clients.map(({ slug, name, summary, href, display, caseStudy }) => (
+      <li class="row" data-reveal>
+        <a class="thumb" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <Picture src={image(`pages/${slug}.jpg`)} formats={['avif', 'webp']} widths={[240, 480]} sizes="160px" loading="lazy" alt="" />
+        </a>
+        <h3>
+          <a href={href} target="_blank" rel="noopener">
+            {name}
+          </a>
+        </h3>
+        <p class="summary">{summary}</p>
+        <p class="links">
+          <span class="domain muted">{display}</span>
+          {caseStudy && (
+            <a class="link" href={`/work/${caseStudy}/`}>
+              Case study
+            </a>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .list {
+    display: grid;
+    margin-top: clamp(40px, 4vw, 64px);
+    list-style: none;
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr);
+    gap: 8px clamp(24px, 3vw, 48px);
+    align-items: center;
+  }
+
+  .thumb {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1);
+    transition:
+      filter 500ms var(--ease),
+      scale 700ms var(--ease);
+  }
+
+  .row:hover .thumb :global(img) {
+    filter: none;
+    scale: 1.06;
+  }
+
+  .summary {
+    max-width: 46ch;
+    font-size: var(--text);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .links {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    font-size: var(--small);
+  }
+
+  @media (max-width: 1023px) {
+    .list li {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px 20px;
+      align-items: start;
+    }
+
+    .thumb {
+      grid-row: span 3;
+    }
+
+    .links {
+      display: flex;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .domain {
+      display: none;
+    }
+  }
+</style>

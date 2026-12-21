@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets'
 import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
+import ClientList from './ClientList.astro'
 
 const TOP_ROW = ['dayaq', 'time-academy', 'diksiya', 'winechain', 'dayaq', 'fll']
 const BOTTOM_ROW = ['fll', 'winechain', 'dayaq', 'time-academy', 'diksiya', 'manual-terapiya']
@@ -33,28 +34,7 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
       ))
     }
   </div>
-  <ul class="list">
-    {
-      clients.map(({ name, summary, href, display, caseStudy }) => (
-        <li class="row" data-reveal>
-          <h3>
-            <a href={href} target="_blank" rel="noopener">
-              {name}
-            </a>
-          </h3>
-          <p class="summary">{summary}</p>
-          <p class="links">
-            <span class="domain muted">{display}</span>
-            {caseStudy && (
-              <a class="link" href={`/work/${caseStudy}/`}>
-                Case study
-              </a>
-            )}
-          </p>
-        </li>
-      ))
-    }
-  </ul>
+  <ClientList />
 </section>
 
 <script>
@@ -92,61 +72,12 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
     border-radius: var(--radius);
   }
 
-  .list {
-    display: grid;
-    margin-top: clamp(40px, 4vw, 64px);
-    list-style: none;
-  }
-
-  .list li {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
-    gap: 8px clamp(24px, 3vw, 48px);
-    align-items: baseline;
-  }
-
-  .summary {
-    font-size: var(--statement);
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-  }
-
-  h3 {
-    font-size: var(--heading);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
-  .links {
-    display: grid;
-    justify-items: start;
-    gap: 6px;
-    font-size: var(--small);
-  }
-
   @media (max-width: 1023px) {
     .wall {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .column:nth-child(n + 4) {
-      display: none;
-    }
-
-    .list li {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-    }
-
-    .links {
-      display: flex;
-      gap: 24px;
-      grid-row: 2;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .domain {
       display: none;
     }
   }
