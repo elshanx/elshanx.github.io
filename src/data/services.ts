@@ -2,23 +2,23 @@ import type { Service } from '../lib/types.ts'
 
 export const services: Service[] = [
   {
-    name: 'Business websites',
-    note: 'in Azerbaijani, Russian and English',
-    detail: 'A site your customers find on Google and use on their phones, with calls and WhatsApp in one tap.',
+    name: 'Micro frontends and architecture',
+    note: 'Module Federation · 80+ repos',
+    detail: 'I moved monolithic bank apps to micro frontends: 2 host apps and 75+ remotes that share dependencies without version conflicts.',
   },
   {
-    name: 'Web apps and admin panels',
-    note: 'Next.js, Angular',
-    detail: 'Admin panels your team uses to publish news, prices and vacancies without calling a developer.',
+    name: 'Design systems and UI libraries',
+    note: 'React, Storybook · 20+ developers',
+    detail: 'I architected a typed component library, documented in Storybook, that every front-end developer on the platform builds with.',
   },
   {
-    name: 'Speed and SEO fixes',
-    note: 'for sites you have',
-    detail: 'I find what makes your site slow or hard to find on Google, then fix it.',
+    name: 'Complex web apps',
+    note: 'Angular, React · 30+ modules',
+    detail: 'Payment monitoring, compliance reports with rules-based validation and multi-step onboarding, used daily by thousands of bank employees.',
   },
   {
-    name: 'Care after launch',
-    note: 'monthly',
-    detail: 'Small changes, updates and checks every month, so the site keeps working.',
+    name: 'Performance and testing',
+    note: 'Jest, Testing Library · 80%+ coverage',
+    detail: 'Unit and integration tests in every repo, code review and team standards, and fixes for what makes a site slow or hard to find on Google.',
   },
 ]

@@ -61,9 +61,18 @@ const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug ===
   .stack li {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 8px clamp(24px, 3vw, 48px);
-    align-items: baseline;
-    padding-block: clamp(14px, 1.6vw, 24px);
+    gap: 12px clamp(24px, 3vw, 48px);
+    align-items: start;
+    padding-block: clamp(24px, 2.4vw, 36px);
+    border-top: var(--rule);
+  }
+
+  .stack li:last-child {
+    border-bottom: var(--rule);
+  }
+
+  .side {
+    padding-top: 0.5em;
   }
 
   .name {
