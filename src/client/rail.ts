@@ -1,6 +1,8 @@
-import { scroll } from 'motion'
+import { animate, scroll } from 'motion'
 
-const GROW_FROM = 0.8
+type ScrollOptions = NonNullable<Parameters<typeof scroll>[1]>
+
+const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1]
 
 function bind(pin: HTMLElement): void {
   const rail = pin.querySelector<HTMLElement>('.rail')
@@ -23,9 +25,11 @@ function bind(pin: HTMLElement): void {
     },
     { target: pin, offset: ['start start', 'end end'] },
   )
-  scroll((progress: number) => cards[0].style.setProperty('--grow', String(GROW_FROM + progress * (1 - GROW_FROM))), {
-    target: pin,
-    offset: ['start end', 'start start'],
+  const entry: ScrollOptions = { target: pin, offset: ['start end', 'start start'] }
+  const [first] = cards
+  scroll(animate(first, { clipPath: ['inset(14% 10% round 2px)', 'inset(0% 0% round 2px)'] }, { ease: EASE }), entry)
+  first.querySelectorAll<HTMLElement>(':scope > *').forEach((part, index) => {
+    scroll(animate(part, { y: [64 + index * 32, 0], opacity: [0, 1] }, { ease: EASE }), entry)
   })
 }
 
