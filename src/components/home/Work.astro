@@ -15,6 +15,7 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
     {
       columns.map((pages) => (
         <div class="column">
+          <div class="track">
           {pages.map(({ slug, href }) => (
             <a href={href} target="_blank" rel="noopener" tabindex="-1">
               <Picture
@@ -27,6 +28,7 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
               />
             </a>
           ))}
+          </div>
         </div>
       ))
     }
@@ -70,6 +72,11 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
   }
 
   .column {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .track {
     display: grid;
     align-content: start;
     gap: clamp(8px, 0.8vw, 12px);

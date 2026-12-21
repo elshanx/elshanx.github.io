@@ -93,6 +93,12 @@ const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug ===
     overflow: hidden;
   }
 
+  .wall li {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .wall a,
   .wall :global(img) {
     display: block;
     width: 100%;

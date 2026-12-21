@@ -7,10 +7,11 @@ function bind(wall: HTMLElement) {
   const travel = SPEED * (wall.clientHeight + innerHeight)
 
   columns.forEach((column, index) => {
-    const room = Math.max(0, column.scrollHeight - wall.clientHeight)
+    const track = column.firstElementChild as HTMLElement
+    const room = Math.max(0, track.offsetHeight - column.clientHeight)
     const distance = Math.min(travel, room)
     const path = index % 2 === 0 ? [0, -distance] : [-distance, 0]
-    scroll(animate(column, { y: path }, { ease: 'linear' }), { target: wall, offset: ['start end', 'end start'] })
+    scroll(animate(track, { y: path }, { ease: 'linear' }), { target: wall, offset: ['start end', 'end start'] })
   })
 }
 
