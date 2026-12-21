@@ -110,10 +110,16 @@ p {
   color: var(--accent-ink);
 }
 
-:is(.row:hover, .btn, button) ::selection,
+:is(.row:hover, .btn, button, .rail > .card:nth-child(odd)) ::selection,
 :is(.row:hover, .btn, button)::selection {
   background: var(--accent-ink);
   color: var(--accent);
+}
+
+.rail > .card:nth-child(odd) :is(.btn, button) ::selection,
+.rail > .card:nth-child(odd) :is(.btn, button)::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .muted {
