@@ -8,11 +8,11 @@ import RisingWords from './RisingWords.astro'
   <h1 id="hero-name" class="name display">
     <RisingWords text={site.headline} />
   </h1>
-  <p class="intro">{site.intro}</p>
   <p class="act">
     <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
     <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
   </p>
+  <p class="intro">{site.intro}</p>
 </section>
 
 <style>
