@@ -10,9 +10,9 @@ export const jobs: Job[] = [
     company: 'PASHA Bank',
     role: 'Software Engineer',
     place: 'Baku, Azerbaijan',
-    years: '2023 to now',
     dates: 'December 2023 – present',
     summary: 'I lead the front-end of the onboarding app for business clients. The platform has 80+ front-end repos: 2 host apps and 75+ micro frontends. I built a component library that 20+ developers use.',
+    stack: ['React', 'TypeScript', 'Module Federation', 'Storybook', 'Jest'],
     highlights: [
       "Led front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online.",
       "Migrated monolithic front-end apps to Micro Frontends with Webpack 5 Module Federation, and worked in most of the platform's 80+ repositories (2 host apps, 75+ MFEs) that share dependencies without version conflicts.",
@@ -26,9 +26,9 @@ export const jobs: Job[] = [
     company: 'AccessBank',
     role: 'Software Engineer',
     place: 'Baku, Azerbaijan',
-    years: '2021 to 2023',
     dates: 'December 2021 – December 2023',
     summary: 'An operations platform with 30+ modules: payment monitoring, cards, terminals and compliance reports.',
+    stack: ['Angular', 'TypeScript', 'SignalR', 'i18n'],
     highlights: [
       "Developed the bank's internal operations platform in Angular and TypeScript. It has 30+ modules for payments, compliance, lending and back office, and thousands of employees use it daily.",
       'Built monitoring tools for interbank payments through AZIPS, SWIFT and the low-value clearing system (XÖHKS), with live status counters, exception queues, postponed payment handling, PDF payment documents and Excel export.',
@@ -44,9 +44,9 @@ export const jobs: Job[] = [
     company: 'Zazmic',
     role: 'Front-End Engineer (Contract)',
     place: 'Remote',
-    years: '2022 to 2023, remote',
     dates: 'November 2022 – March 2023',
     summary: 'A wine NFT marketplace with 40+ pages and card checkout.',
+    stack: ['React', 'Web3.js', 'Socket.IO', 'Redux-Saga'],
     highlights: [
       'Developed the React front-end of Winechain, a wine NFT marketplace (40+ pages), and its admin panel, in a multinational team.',
       'Built Web3 buy and sell flows with Web3.js and smart contracts (USDC allowance and NFT approval checks), Magic wallets and Ramp card top-ups.',
@@ -60,9 +60,9 @@ export const jobs: Job[] = [
     company: 'Baku Creative Projects',
     role: 'Front-End Developer',
     place: 'Baku, Azerbaijan',
-    years: '2020 to 2021',
     dates: 'November 2020 – August 2021',
     summary: 'Responsive websites and SEO.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'SEO'],
     highlights: ['Built responsive websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
   },
 ]

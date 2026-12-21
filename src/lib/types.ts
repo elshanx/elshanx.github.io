@@ -43,10 +43,10 @@ export interface Job {
   company: string
   role: string
   place: string
-  years: string
   dates: string
   summary: string
   highlights: string[]
+  stack: string[]
 }
 
 export interface Service {
