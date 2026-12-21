@@ -135,11 +135,18 @@ p {
   white-space: nowrap;
 }
 
-.skip-link {
+.skips {
   position: absolute;
   z-index: 10;
   left: var(--edge);
   top: 12px;
+}
+
+.skips .skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
   padding: 12px 18px;
   background: var(--accent);
   color: var(--accent-ink);
@@ -147,7 +154,7 @@ p {
   transform: translateY(-200%);
 }
 
-.skip-link:focus-visible {
+.skips .skip-link:focus-visible {
   transform: none;
 }
 
