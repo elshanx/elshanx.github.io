@@ -12,6 +12,7 @@ export const jobs: Job[] = [
     place: 'Baku, Azerbaijan',
     dates: 'December 2023 – present',
     summary: 'I lead the front-end of the onboarding app for business clients. The platform has 80+ front-end repos: 2 host apps and 75+ micro frontends. I built a component library that 20+ developers use.',
+    figure: { value: '80+', label: 'front-end repos' },
     stack: ['React', 'TypeScript', 'Module Federation', 'Storybook', 'Jest'],
     highlights: [
       "Led front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online.",
@@ -28,6 +29,7 @@ export const jobs: Job[] = [
     place: 'Baku, Azerbaijan',
     dates: 'December 2021 – December 2023',
     summary: 'An operations platform with 30+ modules: payment monitoring, cards, terminals and compliance reports.',
+    figure: { value: '30+', label: 'modules' },
     stack: ['Angular', 'TypeScript', 'SignalR', 'i18n'],
     highlights: [
       "Developed the bank's internal operations platform in Angular and TypeScript. It has 30+ modules for payments, compliance, lending and back office, and thousands of employees use it daily.",
@@ -46,6 +48,7 @@ export const jobs: Job[] = [
     place: 'Remote',
     dates: 'November 2022 – March 2023',
     summary: 'A wine NFT marketplace with 40+ pages and card checkout.',
+    figure: { value: '40+', label: 'pages' },
     stack: ['React', 'Web3.js', 'Socket.IO', 'Redux-Saga'],
     highlights: [
       'Developed the React front-end of Winechain, a wine NFT marketplace (40+ pages), and its admin panel, in a multinational team.',
@@ -62,6 +65,7 @@ export const jobs: Job[] = [
     place: 'Baku, Azerbaijan',
     dates: 'November 2020 – August 2021',
     summary: 'Responsive websites and SEO.',
+    figure: { value: '1st', label: 'front-end job' },
     stack: ['HTML5', 'CSS3', 'JavaScript', 'SEO'],
     highlights: ['Built responsive websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
   },

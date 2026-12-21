@@ -1,35 +1,19 @@
 ---
-import { dotPattern } from '../../lib/dots.ts'
-
 interface Props {
+  figure: { value: string; label: string }
   range: string
   title: string
   role: string
   summary: string
 }
 
-const { range, title, role, summary } = Astro.props
-const COLS = 12
-const ROWS = 20
-const CELL = 10
-const dots = dotPattern(title, COLS, ROWS)
+const { figure, range, title, role, summary } = Astro.props
 ---
 
 <li class="card">
   <div class="art" aria-hidden="true">
-    <svg class="dots" viewBox={`0 0 ${COLS * CELL} ${ROWS * CELL}`} preserveAspectRatio="xMinYMax meet">
-      {
-        dots.map(({ col, row, kind }) => (
-          <circle
-            class={kind}
-            cx={col * CELL + CELL / 2}
-            cy={row * CELL + CELL / 2}
-            r={CELL * 0.26}
-            style={`--d: ${(ROWS - 1 - row) * 22 + col * 8}ms`}
-          />
-        ))
-      }
-    </svg>
+    <p class="figure">{figure.value}</p>
+    <p class="label">{figure.label}</p>
   </div>
   <div class="copy">
     <p class="range">{range}</p>
@@ -65,40 +49,39 @@ const dots = dotPattern(title, COLS, ROWS)
 
   .art {
     display: grid;
-    align-items: end;
+    align-content: end;
     min-height: 0;
     container-type: size;
   }
 
-  .dots {
-    width: 100%;
-    height: 100%;
+  .figure {
+    font-family: var(--mono);
+    font-size: min(40cqh, 60cqw);
+    font-weight: 500;
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px currentColor;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 900ms var(--ease);
   }
 
-  circle {
+  .label {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: var(--small);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     opacity: 0;
-    transform: scale(0.4);
-    transform-box: fill-box;
-    transform-origin: center;
-    transition:
-      opacity 500ms var(--ease) var(--d),
-      transform 700ms var(--ease) var(--d);
+    transition: opacity 600ms var(--ease) 300ms;
   }
 
-  .fill {
-    fill: currentColor;
+  .card[data-on] .figure {
+    clip-path: inset(0 0 -0.1em 0);
   }
 
-  .ring {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .card[data-on] circle {
+  .card[data-on] .label {
     opacity: 1;
-    transform: none;
   }
 
   .copy {
@@ -155,9 +138,10 @@ const dots = dotPattern(title, COLS, ROWS)
       filter: none;
     }
 
-    circle {
+    .figure,
+    .label {
+      clip-path: none;
       opacity: 1;
-      transform: none;
       transition: none;
     }
   }

@@ -52,6 +52,7 @@ export interface Job {
   place: string
   dates: string
   summary: string
+  figure: { value: string; label: string }
   highlights: string[]
   stack: string[]
 }
