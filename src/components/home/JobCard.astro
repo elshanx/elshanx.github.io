@@ -11,17 +11,15 @@ const { start, range } = jobYears(dates)
 ---
 
 <li class="card">
-  <div class="art" aria-hidden="true">
-    <p class="year">{start}</p>
-  </div>
-  <div class="copy">
+  <div class="head">
     <p class="range">{range}</p>
     <h3>{company}</h3>
     <p class="role">{role} · {place}</p>
     <p class="summary">{summary}</p>
-    <ul class="points">{highlights.slice(0, 2).map((item) => <li>{item}</li>)}</ul>
     <ul class="tags">{stack.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="art" aria-hidden="true"><p class="year">{start}</p></div>
   </div>
+  <ul class="points">{highlights.map((item) => <li>{item}</li>)}</ul>
 </li>
 
 <style>
@@ -29,10 +27,10 @@ const { start, range } = jobYears(dates)
     --focus: 1;
     flex: 0 0 var(--card);
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-    gap: clamp(24px, 3vw, 48px);
-    height: min(82vh, 680px);
-    padding: clamp(24px, 3vw, 40px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 4vw, 64px);
+    height: min(92vh, 760px);
+    padding: clamp(28px, 3vw, 44px);
     background: var(--ink);
     color: var(--bg);
     transform: scale(calc(0.9 + var(--focus) * 0.1));
@@ -42,37 +40,11 @@ const { start, range } = jobYears(dates)
   .card:nth-child(even) {
     background: var(--surface);
     color: var(--ink);
-    outline: 2px dotted #333;
+    outline: var(--rule);
     outline-offset: -2px;
   }
 
-  .art {
-    display: grid;
-    align-items: end;
-    min-height: 0;
-    container-type: size;
-  }
-
-  .year {
-    padding: 0.15em;
-    font-family: var(--mono);
-    font-size: min(38cqh, 110cqw);
-    font-weight: 500;
-    line-height: 0.8;
-    letter-spacing: -0.08em;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 2px currentColor;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 900ms var(--ease);
-  }
-
-  .card[data-on] .year {
-    clip-path: inset(0);
-  }
-
-  .copy {
+  .head {
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -103,26 +75,15 @@ const { start, range } = jobYears(dates)
 
   .summary {
     margin-top: 16px;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-    line-height: 1.35;
-  }
-
-  .points {
-    display: grid;
-    gap: 10px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 2px dotted currentColor;
-    font-size: var(--small);
-    opacity: 0.75;
+    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+    line-height: 1.4;
   }
 
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: auto;
-    padding-top: 20px;
+    margin-top: 20px;
   }
 
   .tags li {
@@ -133,14 +94,60 @@ const { start, range } = jobYears(dates)
     box-shadow: inset 0 0 0 2px currentColor;
   }
 
-  @media (max-width: 767px) {
+  .art {
+    flex: 1;
+    display: grid;
+    align-items: end;
+    min-height: 0;
+    margin-top: 16px;
+    container-type: size;
+  }
+
+  .year {
+    padding: 0.1em 0.15em 0 0;
+    font-family: var(--mono);
+    font-size: min(44cqw, 105cqh);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px currentColor;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 900ms var(--ease);
+  }
+
+  .card[data-on] .year {
+    clip-path: inset(0);
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    min-height: 0;
+    font-size: clamp(0.875rem, 0.78rem + 0.15vw, 0.9375rem);
+    line-height: 1.45;
+  }
+
+  .points li {
+    padding-block: clamp(7px, 1.5vh, 12px);
+    border-top: 2px dotted currentColor;
+  }
+
+  .points li:last-child {
+    border-bottom: 2px dotted currentColor;
+  }
+
+  @media (max-width: 1023px) {
     .card {
+      flex: none;
       grid-template-columns: minmax(0, 1fr);
       height: auto;
+      transform: none;
+      filter: none;
     }
 
-    .art,
-    .points {
+    .art {
       display: none;
     }
   }

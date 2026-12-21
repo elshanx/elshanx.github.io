@@ -20,7 +20,7 @@ import { jobs } from '../../data/experience.ts'
 
 <style>
   .pin {
-    --card: min(78vw, 1040px);
+    --card: min(90vw, 1240px);
     height: calc(var(--n) * 75vh);
     margin: clamp(40px, 4vw, 64px) calc(-1 * var(--margin)) 0;
     overflow-x: clip;
@@ -45,13 +45,22 @@ import { jobs } from '../../data/experience.ts'
     will-change: transform;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .pin {
-      --card: 84vw;
+      height: auto;
+      margin-inline: 0;
+    }
+
+    .stage {
+      position: static;
+      width: auto;
+      height: auto;
     }
 
     .rail {
-      gap: 12px;
+      flex-direction: column;
+      gap: 16px;
+      transform: none !important;
     }
   }
 
