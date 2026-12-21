@@ -1,36 +1,52 @@
-import { animate, scroll } from 'motion'
+import { cubicBezier, scroll } from 'motion'
 
-type ScrollOptions = NonNullable<Parameters<typeof scroll>[1]>
-
-const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1]
+const ease = cubicBezier(0.65, 0, 0.35, 1)
+const clamp = (value: number): number => Math.min(1, Math.max(0, value))
 
 function bind(pin: HTMLElement): void {
   const rail = pin.querySelector<HTMLElement>('.rail')
+  const sheet = pin.querySelector<HTMLElement>('.sheet')
   const cards = [...pin.querySelectorAll<HTMLElement>('.rail > li')]
-  if (!rail || cards.length === 0) return
+  if (!rail || !sheet || cards.length === 0) return
+  const [first, ...rest] = cards
   let distance = 0
+  let inset = { x: 0, y: 0 }
   const measure = (): void => {
     distance = cards[cards.length - 1].offsetLeft
+    inset = { x: (sheet.offsetWidth - first.offsetWidth) / 2, y: (sheet.offsetHeight - first.offsetHeight) / 2 }
   }
   measure()
   addEventListener('resize', measure)
+
+  const shrink = (progress: number): void => {
+    const amount = ease(progress)
+    sheet.style.visibility = progress < 1 ? 'visible' : 'hidden'
+    sheet.style.clipPath = `inset(${amount * inset.y}px ${amount * inset.x}px round ${amount * 2}px)`
+    rest.forEach((card, index) => {
+      const arrive = ease(clamp(progress * 1.6 - 0.6 - index * 0.1))
+      card.style.translate = `${(1 - arrive) * 60}vw 0`
+      card.style.opacity = String(arrive)
+    })
+  }
+
+  const slide = (progress: number): void => {
+    rail.style.transform = `translateX(${-progress * distance}px)`
+    cards.forEach((card, index) => {
+      const focus = Math.max(0, 1 - Math.abs(progress * (cards.length - 1) - index))
+      card.style.setProperty('--focus', String(focus))
+      card.toggleAttribute('data-on', focus > 0.6)
+    })
+  }
+
   scroll(
     (progress: number) => {
-      rail.style.transform = `translateX(${-progress * distance}px)`
-      cards.forEach((card, index) => {
-        const focus = Math.max(0, 1 - Math.abs(progress * (cards.length - 1) - index))
-        card.style.setProperty('--focus', String(focus))
-        card.toggleAttribute('data-on', focus > 0.6)
-      })
+      const travel = pin.offsetHeight - innerHeight
+      const scrolled = progress * travel
+      shrink(clamp(scrolled / innerHeight))
+      slide(clamp((scrolled - innerHeight) / (travel - innerHeight)))
     },
     { target: pin, offset: ['start start', 'end end'] },
   )
-  const entry: ScrollOptions = { target: pin, offset: ['start end', 'start start'] }
-  const [first] = cards
-  scroll(animate(first, { clipPath: ['inset(14% 10% round 2px)', 'inset(0% 0% round 2px)'] }, { ease: EASE }), entry)
-  first.querySelectorAll<HTMLElement>(':scope > *').forEach((part, index) => {
-    scroll(animate(part, { y: [64 + index * 32, 0], opacity: [0, 1] }, { ease: EASE }), entry)
-  })
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
