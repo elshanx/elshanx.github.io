@@ -8,6 +8,12 @@ import '../styles/cv-print.css'
 ---
 
 <Base title="CV · Elshan Alkhabaz" description={cvSummary}>
+  <script is:inline>
+    if (sessionStorage.getItem('expand')) {
+      sessionStorage.removeItem('expand')
+      document.documentElement.setAttribute('data-still', '')
+    }
+  </script>
   <article class="section cv">
     <CvHeader />
     <section class="block" aria-labelledby="cv-experience">
@@ -56,11 +62,6 @@ import '../styles/cv-print.css'
 </Base>
 
 <style>
-  .cv {
-    max-width: calc(68rem + 2 * var(--margin));
-    margin-inline: auto;
-  }
-
   .side,
   .role,
   .muted {

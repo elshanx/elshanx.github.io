@@ -1,5 +1,7 @@
 ---
 import RailCard from './RailCard.astro'
+import CvHeader from '../cv/CvHeader.astro'
+import Nav from '../Nav.astro'
 import Tags from '../Tags.astro'
 import { cvHeadline, cvSummary, jobs } from '../../data/experience.ts'
 import { jobYears } from '../../lib/job-dates.ts'
@@ -28,6 +30,10 @@ import { jobYears } from '../../lib/job-dates.ts'
       </ol>
     </div>
   </div>
+  <template id="cv-cover">
+    <Nav />
+    <div class="section cv"><CvHeader /></div>
+  </template>
 </section>
 
 <script>

@@ -38,6 +38,10 @@ button {
     animation: enter 700ms var(--ease) calc(160ms + var(--i, 0) * 70ms) backwards;
   }
 
+  [data-still] :is(.word > span, [data-enter]) {
+    animation: none;
+  }
+
   html.reveal-on [data-reveal]:not(.is-in) {
     opacity: 0;
     filter: blur(8px);

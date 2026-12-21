@@ -1,7 +1,7 @@
-import { animate } from 'motion'
+import { TOKENS } from './palette.ts'
 
-const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1]
-const PAGE = '#000000'
+const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)'
+const template = document.querySelector<HTMLTemplateElement>('#cv-cover')
 let cover: HTMLElement | undefined
 
 function insetOf(card: HTMLElement): string {
@@ -9,16 +9,35 @@ function insetOf(card: HTMLElement): string {
   return `inset(${top}px ${innerWidth - right}px ${innerHeight - bottom}px ${left}px round 2px)`
 }
 
+function build(card: HTMLElement): HTMLElement {
+  const sheet = document.createElement('div')
+  sheet.setAttribute('aria-hidden', 'true')
+  sheet.setAttribute('data-still', '')
+  TOKENS.forEach(([name, dark]) => sheet.style.setProperty(name, dark))
+  sheet.style.cssText += `position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;color-scheme:dark;color:var(--ink);background:${getComputedStyle(card).backgroundColor}`
+  const content = document.createElement('div')
+  content.style.opacity = '0'
+  if (template) content.append(template.content.cloneNode(true))
+  sheet.append(content)
+  return sheet
+}
+
 async function expand(event: MouseEvent, link: HTMLAnchorElement): Promise<void> {
   const card = link.closest<HTMLElement>('.card')
   if (!card || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
   event.preventDefault()
-  cover = document.createElement('div')
-  cover.style.cssText = `position:fixed;inset:0;z-index:100;background:${getComputedStyle(card).backgroundColor}`
+  const from = getComputedStyle(card).backgroundColor
+  cover = build(card)
   cover.style.clipPath = insetOf(card)
   document.body.append(cover)
-  const from = getComputedStyle(card).backgroundColor
-  await animate(cover, { clipPath: [insetOf(card), 'inset(0px 0px 0px 0px round 0px)'], backgroundColor: [from, PAGE] }, { duration: 0.8, ease: EASE })
+  const content = cover.firstElementChild as HTMLElement
+  const motions = [
+    cover.animate({ clipPath: [insetOf(card), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 800, easing: EASE, fill: 'forwards' }),
+    cover.animate({ backgroundColor: [from, '#000000'] }, { duration: 450, easing: EASE, fill: 'forwards' }),
+    content.animate({ opacity: [0, 1] }, { duration: 400, delay: 450, easing: EASE, fill: 'forwards' }),
+  ]
+  await Promise.all(motions.map(({ finished }) => finished))
+  sessionStorage.setItem('expand', '1')
   location.assign(link.href)
 }
 

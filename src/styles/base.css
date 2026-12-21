@@ -142,7 +142,12 @@ p {
   top: 12px;
 }
 
-.skips .skip-link {
+.skips .cv {
+  max-width: calc(68rem + 2 * var(--margin));
+  margin-inline: auto;
+}
+
+.skip-link {
   position: absolute;
   left: 0;
   top: 0;
