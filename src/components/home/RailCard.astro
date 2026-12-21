@@ -5,13 +5,12 @@ interface Props {
   title: string
   role: string
   summary: string
-  morph?: string
 }
 
-const { mark, range, title, role, summary, morph } = Astro.props
+const { mark, range, title, role, summary } = Astro.props
 ---
 
-<li class="card" style={morph && `view-transition-name: ${morph}; view-transition-class: morph`}>
+<li class="card">
   <div class="art" aria-hidden="true">
     <p class="year">{mark}</p>
   </div>

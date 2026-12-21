@@ -23,7 +23,7 @@ function bind(pin: HTMLElement): void {
     sheet.style.visibility = progress < 1 ? 'visible' : 'hidden'
     sheet.style.clipPath = `inset(${amount * inset.y}px ${amount * inset.x}px round ${amount * 2}px)`
     rest.forEach((card, index) => {
-      const arrive = ease(clamp(progress * 1.6 - 0.6 - index * 0.1))
+      const arrive = ease(clamp((progress - 0.5 - index * 0.05) / 0.25))
       card.style.translate = `${(1 - arrive) * 60}vw 0`
       card.style.opacity = String(arrive)
     })
