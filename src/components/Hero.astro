@@ -17,8 +17,15 @@ import RisingWords from './RisingWords.astro'
 
 <style>
   .hero {
-    min-height: 100svh;
-    padding: clamp(48px, 8vw, 128px) var(--edge) 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: calc(100svh - 9.5rem);
+    padding: clamp(48px, 8vw, 128px) var(--edge) clamp(32px, 4vw, 64px);
+  }
+
+  .hero > * {
+    flex-shrink: 0;
   }
 
   .name {
