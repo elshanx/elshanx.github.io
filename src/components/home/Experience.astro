@@ -1,17 +1,31 @@
 ---
-import MoreRow from '../MoreRow.astro'
-import JobCard from './JobCard.astro'
-import { jobs } from '../../data/experience.ts'
+import RailCard from './RailCard.astro'
+import { cvHeadline, cvSummary, jobs } from '../../data/experience.ts'
+import { jobYears } from '../../lib/job-dates.ts'
 ---
 
 <section id="experience" class="section" aria-labelledby="experience-title">
   <h2 id="experience-title" data-reveal>Six years of front-end, five in banking</h2>
-  <div class="pin" data-rail style={`--n: ${jobs.length}`}>
+  <div class="pin" data-rail style={`--n: ${jobs.length + 1}`}>
     <div class="stage">
-      <ol class="rail">{jobs.map((job) => <JobCard job={job} />)}</ol>
+      <ol class="rail">
+        {
+          jobs.map(({ company, role, place, dates, summary, highlights, stack }) => (
+            <RailCard mark={jobYears(dates).start} range={jobYears(dates).range} title={company} role={`${role} · ${place}`} summary={summary}>
+              <ul class="points">{highlights.slice(0, 2).map((item) => <li>{item}</li>)}</ul>
+              <ul class="tags">{stack.map((tag) => <li>{tag}</li>)}</ul>
+            </RailCard>
+          ))
+        }
+        <RailCard mark="CV" range="PDF · 1 page" title="Full résumé" role={cvHeadline} summary={cvSummary}>
+          <p class="links">
+            <a class="btn" href="/cv/">Read résumé</a>
+            <a class="btn" href="/cv.pdf" download>Download PDF</a>
+          </p>
+        </RailCard>
+      </ol>
     </div>
   </div>
-  <MoreRow href="/cv/" label="Full résumé" />
 </section>
 
 <script>
@@ -20,7 +34,7 @@ import { jobs } from '../../data/experience.ts'
 
 <style>
   .pin {
-    --card: min(90vw, 1240px);
+    --card: min(78vw, 1040px);
     height: calc(var(--n) * 75vh);
     margin: clamp(40px, 4vw, 64px) calc(-1 * var(--margin)) 0;
     overflow-x: clip;
@@ -45,22 +59,13 @@ import { jobs } from '../../data/experience.ts'
     will-change: transform;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 767px) {
     .pin {
-      height: auto;
-      margin-inline: 0;
-    }
-
-    .stage {
-      position: static;
-      width: auto;
-      height: auto;
+      --card: 84vw;
     }
 
     .rail {
-      flex-direction: column;
-      gap: 16px;
-      transform: none !important;
+      gap: 12px;
     }
   }
 
