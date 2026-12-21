@@ -1,5 +1,6 @@
 ---
 import RailCard from './RailCard.astro'
+import Tags from '../Tags.astro'
 import { cvHeadline, cvSummary, jobs } from '../../data/experience.ts'
 import { jobYears } from '../../lib/job-dates.ts'
 ---
@@ -13,7 +14,7 @@ import { jobYears } from '../../lib/job-dates.ts'
           jobs.map(({ company, role, place, dates, summary, highlights, stack }) => (
             <RailCard mark={jobYears(dates).start} range={jobYears(dates).range} title={company} role={`${role} · ${place}`} summary={summary}>
               <ul class="points">{highlights.slice(0, 2).map((item) => <li>{item}</li>)}</ul>
-              <ul class="tags">{stack.map((tag) => <li>{tag}</li>)}</ul>
+              <div class="stack"><Tags items={stack} /></div>
             </RailCard>
           ))
         }
@@ -43,20 +44,9 @@ import { jobYears } from '../../lib/job-dates.ts'
     opacity: 0.75;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .stack {
     margin-top: auto;
     padding-top: 20px;
-  }
-
-  .tags li {
-    padding: 6px 10px;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    box-shadow: inset 0 0 0 2px currentColor;
   }
 
   .links {

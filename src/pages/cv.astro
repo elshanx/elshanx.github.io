@@ -2,6 +2,7 @@
 import { cvSummary, jobs, skills } from '../data/experience.ts'
 import Base from '../layouts/Base.astro'
 import CvHeader from '../components/cv/CvHeader.astro'
+import Tags from '../components/Tags.astro'
 import { petProjects } from '../lib/projects.ts'
 import '../styles/cv-print.css'
 ---
@@ -49,7 +50,7 @@ import '../styles/cv-print.css'
     </section>
     <section class="block" aria-labelledby="cv-skills">
       <h2 id="cv-skills" data-reveal>Skills</h2>
-      <p class="entry" data-reveal><span class="side"></span><span>{skills.join(', ')}</span></p>
+      <div class="entry" data-reveal><span class="side"></span><Tags items={skills} /></div>
     </section>
   </article>
 </Base>
