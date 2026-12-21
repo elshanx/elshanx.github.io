@@ -1,4 +1,4 @@
-const mine: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro frontends', 'Module Federation', 'Storybook', 'AZIPS', 'SWIFT', 'Web3 checkout']
+const mine: string[] = ['Angular', 'React', 'TypeScript', 'RxJS', 'Micro frontends', 'Module Federation', 'Storybook', 'Web3']
 
 const fullStack: string[] = [
   'JavaScript', 'Node.js', 'Next.js', 'Astro', 'HTML', 'CSS', 'Tailwind CSS', 'Sass',
