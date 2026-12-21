@@ -43,4 +43,4 @@ function paint(progress: number): void {
   themeColor?.setAttribute('content', light ? '#ffffff' : '#000000')
 }
 
-if (pin) scroll(paint, { target: pin, offset: ['end end', 'end 20%'] })
+if (pin) scroll(paint, { target: pin, offset: ['end end', 'end -50%'] })
