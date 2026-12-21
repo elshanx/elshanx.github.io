@@ -5,6 +5,17 @@ import Nav from '../Nav.astro'
 import Tags from '../Tags.astro'
 import { cvHeadline, cvSummary, jobs } from '../../data/experience.ts'
 import { jobYears } from '../../lib/job-dates.ts'
+import { poseRail } from '../../client/rail-pose.ts'
+
+const railScript = `(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  var __name = (target) => target
+  const pose = ${poseRail}
+  const run = () => document.querySelectorAll('[data-rail]').forEach(pose)
+  run()
+  addEventListener('scroll', run, { passive: true })
+  addEventListener('resize', run)
+})()`
 ---
 
 <section id="experience" class="section" aria-labelledby="experience-title">
@@ -30,6 +41,7 @@ import { jobYears } from '../../lib/job-dates.ts'
       </ol>
     </div>
   </div>
+  <script is:inline set:html={railScript} />
   <template id="cv-cover">
     <Nav />
     <CvBody />
@@ -37,7 +49,6 @@ import { jobYears } from '../../lib/job-dates.ts'
 </section>
 
 <script>
-  import '../../client/rail.ts'
   import '../../client/invert.ts'
   import '../../client/expand.ts'
 </script>
