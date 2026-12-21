@@ -12,10 +12,14 @@ const profiles = site.links
   .filter(({ label }) => label !== 'Email')
   .map(({ href, label }) => ({ href, label, external: true }))
 const links = [...writing, ...profiles]
+const [first, last] = site.fullName.toLowerCase().split(' ')
+const suffix = site.handle.slice(first.length)
 ---
 
 <header class="bar" lang={Astro.props.lang}>
-  <a class="mark" href="/">{site.handle}</a>
+  <a class="mark" href="/" aria-label={`${site.fullName}, home`}>
+    {first}<span class="swap out" aria-hidden="true"><span>{suffix}</span></span><span class="swap in" aria-hidden="true"><span>&nbsp;{last}</span></span>
+  </a>
   <nav aria-label="Main">
     <ul>
       {
@@ -47,6 +51,38 @@ const links = [...writing, ...profiles]
     font-weight: 500;
     font-size: 1.125rem;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .swap {
+    display: inline-grid;
+    vertical-align: bottom;
+    transition:
+      grid-template-columns 500ms var(--ease),
+      opacity 400ms var(--ease);
+  }
+
+  .swap > span {
+    overflow: hidden;
+  }
+
+  .out {
+    grid-template-columns: 1fr;
+  }
+
+  .in {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .mark:is(:hover, :focus-visible) .out {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .mark:is(:hover, :focus-visible) .in {
+    grid-template-columns: 1fr;
+    opacity: 1;
   }
 
   ul {
