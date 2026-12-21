@@ -1,14 +1,29 @@
 ---
-import { freeTime } from '../../data/hobbies.ts'
+import { freeTime, hobbies } from '../../data/hobbies.ts'
 ---
 
 <section id="free-time" class="section free" aria-labelledby="free-title">
-  <h2 id="free-title" data-reveal>In my free time</h2>
-  <p data-reveal>{freeTime}</p>
+  <div class="intro">
+    <h2 id="free-title" data-reveal>In my free time</h2>
+    <p data-reveal>{freeTime}</p>
+  </div>
+  <ul class="words" aria-label="Hobbies" data-reveal>
+    {
+      hobbies.map(({ name, often }) => (
+        <li class:list={{ often }} aria-label={name}>
+          {[...name].map((letter, index) => (
+            <span aria-hidden="true" style={`--i: ${index}`}>
+              {letter === ' ' ? '\u00a0' : letter}
+            </span>
+          ))}
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
 <style>
-  .free {
+  .intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 24px clamp(40px, 6vw, 96px);
@@ -16,14 +31,63 @@ import { freeTime } from '../../data/hobbies.ts'
   }
 
   p {
-    max-width: 34ch;
+    max-width: 44ch;
     font-size: var(--statement);
     line-height: 1.3;
     letter-spacing: -0.015em;
   }
 
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 0.5em;
+    margin-top: clamp(48px, 6vw, 96px);
+    font-family: var(--mono);
+    font-size: clamp(2.25rem, 1rem + 4.6vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+  }
+
+  li {
+    display: inline-flex;
+    color: #666;
+    transition: color 280ms var(--ease);
+  }
+
+  li.often {
+    color: var(--ink);
+  }
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.5em;
+    color: #666;
+  }
+
+  li:hover {
+    color: var(--ink);
+  }
+
+  span {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    li:hover span {
+      animation: strum 520ms var(--ease) calc(var(--i) * 28ms);
+    }
+  }
+
+  @keyframes strum {
+    40% {
+      transform: translateY(-0.14em);
+    }
+  }
+
   @media (max-width: 767px) {
-    .free {
+    .intro {
       grid-template-columns: minmax(0, 1fr);
     }
   }
