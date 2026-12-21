@@ -8,6 +8,15 @@ import { jobYears } from '../../lib/job-dates.ts'
 import { poseRail } from '../../client/rail-pose.ts'
 
 const railScript = `(() => {
+  const key = 'scroll:' + location.pathname
+  const saved = Number(sessionStorage.getItem(key))
+  const restore = () => scrollTo(0, saved)
+  history.scrollRestoration = 'manual'
+  addEventListener('pagehide', () => sessionStorage.setItem(key, String(scrollY)))
+  if (saved && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'navigate') {
+    restore()
+    addEventListener('DOMContentLoaded', restore, { once: true })
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   var __name = (target) => target
   const pose = ${poseRail}
