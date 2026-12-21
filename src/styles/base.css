@@ -201,7 +201,7 @@ a.link::after {
 
 
 .section {
-  padding: var(--section) var(--margin) 0;
+  padding: var(--section) var(--edge) 0;
 }
 
 main > .section + .section {
@@ -211,8 +211,8 @@ main > .section + .section {
 }
 
 .row {
-  margin-inline: calc(-1 * var(--margin));
-  padding: 28px var(--margin);
+  margin-inline: calc(-1 * var(--edge));
+  padding: 28px var(--edge);
   border-top: var(--rule);
   transition:
     background-color 280ms var(--ease),

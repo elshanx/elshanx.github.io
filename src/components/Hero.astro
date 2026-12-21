@@ -18,7 +18,7 @@ import RisingWords from './RisingWords.astro'
 <style>
   .hero {
     min-height: 100svh;
-    padding: clamp(48px, 8vw, 128px) var(--margin) 0;
+    padding: clamp(48px, 8vw, 128px) var(--edge) 0;
   }
 
   .name {
@@ -26,7 +26,7 @@ import RisingWords from './RisingWords.astro'
     font-family: var(--mono);
     font-weight: 500;
     letter-spacing: -0.06em;
-    font-size: calc((100vw - 2 * var(--margin)) / 10);
+    font-size: calc((100vw - 2 * var(--edge)) / 10);
   }
 
   .intro {
@@ -49,7 +49,7 @@ import RisingWords from './RisingWords.astro'
   @media (max-width: 767px) {
     .name {
       margin-top: 0.2em;
-      font-size: calc((100vw - 2 * var(--margin)) / 4.25);
+      font-size: calc((100vw - 2 * var(--edge)) / 4.25);
     }
 
     .intro {
