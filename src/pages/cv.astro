@@ -4,6 +4,7 @@ import { site } from '../data/site.ts'
 import RisingWords from '../components/RisingWords.astro'
 import Base from '../layouts/Base.astro'
 import { telHref } from '../lib/contact.ts'
+import { sideProjects } from '../lib/projects.ts'
 import '../styles/cv-print.css'
 
 const bare = (href: string): string => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -47,6 +48,20 @@ const contacts: { text: string; href?: string }[] = [
                 <li>{highlight}</li>
               ))}
             </ul>
+          </section>
+        ))
+      }
+    </section>
+    <section class="block" aria-labelledby="cv-side">
+      <h2 id="cv-side" data-reveal>Side projects</h2>
+      {
+        sideProjects().map(({ name, href, summary, stack }) => (
+          <section class="job" data-reveal>
+            <h3>
+              <a href={href}>{name}</a>
+            </h3>
+            <p class="when">{stack}</p>
+            <p class="note">{summary}</p>
           </section>
         ))
       }
@@ -133,6 +148,11 @@ const contacts: { text: string; href?: string }[] = [
 
   li::marker {
     color: var(--muted);
+  }
+
+  .note {
+    max-width: 62ch;
+    margin-top: 10px;
   }
 
   .block > p {
