@@ -7,6 +7,8 @@
   --accent-ink: #000;
   --accent-hover: #d4d4d4;
   --accent-press: #a8a8a8;
+  --disabled: #1f1f1f;
+  --hover-muted: #555;
   --font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --rule: 2px dotted #333;
@@ -20,4 +22,19 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radius: 2px;
   --radius-control: 2px;
+}
+
+:root[data-light] {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f2f2f2;
+  --ink: #000;
+  --muted: #6b6b6b;
+  --accent: #000;
+  --accent-ink: #fff;
+  --accent-hover: #2b2b2b;
+  --accent-press: #555;
+  --disabled: #e6e6e6;
+  --hover-muted: #9a9a9a;
+  --rule: 2px dotted #c4c4c4;
 }
