@@ -50,7 +50,7 @@ import '../styles/cv-print.css'
     </section>
     <section class="block" aria-labelledby="cv-skills">
       <h2 id="cv-skills" data-reveal>Skills</h2>
-      <div class="entry" data-reveal><span class="side"></span><Tags items={skills} /></div>
+      <div class="entry" data-reveal><div class="skills"><Tags items={skills} /></div></div>
     </section>
   </article>
 </Base>
@@ -119,6 +119,10 @@ import '../styles/cv-print.css'
     color: var(--muted);
   }
 
+  .skills {
+    grid-column: 2;
+  }
+
   .pet {
     margin-top: 20px;
   }
@@ -129,13 +133,13 @@ import '../styles/cv-print.css'
     text-transform: none;
   }
 
-  @media (max-width: 767px) {
+  @media screen and (max-width: 767px) {
     .entry {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .side:empty {
-      display: none;
+    .skills {
+      grid-column: auto;
     }
   }
 </style>

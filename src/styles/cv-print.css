@@ -87,6 +87,11 @@
     margin-top: 4pt !important;
   }
 
+  html .cv .tags li {
+    padding: 2pt 4pt !important;
+    font-size: 7pt !important;
+  }
+
   html .cv h2 {
     break-after: avoid;
   }
