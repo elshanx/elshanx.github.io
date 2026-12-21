@@ -55,12 +55,6 @@ button {
       transform 900ms var(--ease);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
-
-  :is(html, div)[data-still] [data-reveal]:not(.is-in) {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
 }
 
 @keyframes rise {

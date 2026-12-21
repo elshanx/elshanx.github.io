@@ -19,6 +19,7 @@ function build(card: HTMLElement): HTMLElement {
   content.style.opacity = '0'
   if (template) content.append(template.content.cloneNode(true))
   content.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'))
+  content.querySelectorAll<HTMLElement>('.bar, .cv > :not(.top)').forEach(({ style }) => (style.visibility = 'hidden'))
   sheet.append(content)
   return sheet
 }
