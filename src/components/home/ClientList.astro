@@ -1,16 +1,11 @@
 ---
-import { Picture } from 'astro:assets'
-import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
 ---
 
 <ul class="list">
   {
-    clients.map(({ slug, name, summary, href, display, caseStudy }) => (
+    clients.map(({ name, summary, href, display, caseStudy }) => (
       <li class="row" data-reveal>
-        <a class="thumb" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <Picture src={image(`pages/${slug}.jpg`)} formats={['avif', 'webp']} widths={[240, 480]} sizes="160px" loading="lazy" alt="" />
-        </a>
         <h3>
           <a href={href} target="_blank" rel="noopener">
             {name}
@@ -39,34 +34,9 @@ import { clients } from '../../data/clients.ts'
 
   .list li {
     display: grid;
-    grid-template-columns: 160px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
     gap: 8px clamp(24px, 3vw, 48px);
     align-items: center;
-  }
-
-  .thumb {
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-
-  .thumb :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    filter: grayscale(1);
-    transition:
-      filter 500ms var(--ease),
-      scale 700ms var(--ease);
-  }
-
-  .row:hover .thumb :global(img) {
-    filter: none;
-    scale: 1.06;
   }
 
   .summary {
@@ -90,13 +60,8 @@ import { clients } from '../../data/clients.ts'
 
   @media (max-width: 1023px) {
     .list li {
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: 12px 20px;
-      align-items: start;
-    }
-
-    .thumb {
-      grid-row: span 3;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
 
     .links {
