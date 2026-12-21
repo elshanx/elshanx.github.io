@@ -47,30 +47,38 @@
     text-wrap: wrap;
   }
 
-  html .cv .contacts,
-  html .cv .summary {
-    margin-top: 8pt;
+  html .cv .contacts {
+    margin-top: 2pt;
   }
 
   html .cv .contacts {
     gap: 2pt 12pt;
   }
 
-  html .cv .summary,
-  html .cv .block > p {
-    max-width: none !important;
+  html .cv .entry {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 2pt 12pt;
+    margin-top: 8pt;
   }
 
-  html .cv .block > p {
-    margin-top: 6pt !important;
+  html .cv .entry > :last-child {
+    max-width: none;
+  }
+
+  html .cv .pet {
+    margin-top: 3pt;
+  }
+
+  html .cv .job h3 {
+    font-size: 11pt !important;
+  }
+
+  html .cv .role {
+    margin-top: 0;
   }
 
   html .cv .block {
     margin-top: 12pt;
-  }
-
-  html .cv .job {
-    margin-top: 8pt;
   }
 
   html .cv .job ul {

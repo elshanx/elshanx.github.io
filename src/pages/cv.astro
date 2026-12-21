@@ -1,53 +1,33 @@
 ---
-import { cvHeadline, cvSummary, jobs, skills } from '../data/experience.ts'
-import { site } from '../data/site.ts'
-import RisingWords from '../components/RisingWords.astro'
+import { cvSummary, jobs, skills } from '../data/experience.ts'
 import Base from '../layouts/Base.astro'
-import { telHref } from '../lib/contact.ts'
+import CvHeader from '../components/cv/CvHeader.astro'
 import { petProjects } from '../lib/projects.ts'
 import '../styles/cv-print.css'
-
-const bare = (href: string): string => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
-const profiles = ['LinkedIn', 'GitHub', 'Telegram'].flatMap((label) =>
-  site.links.filter((link) => link.label === label).map(({ href }) => ({ text: bare(href), href })),
-)
-const contacts: { text: string; href?: string }[] = [
-  { text: `${site.city}, ${site.country}` },
-  { text: site.phone.display, href: telHref(site.phone.digits) },
-  { text: site.email, href: `mailto:${site.email}` },
-  ...profiles,
-]
 ---
 
 <Base title="CV · Elshan Alkhabaz" description={cvSummary}>
   <article class="section cv">
-    <header class="top">
-      <div>
-        <h1 class="display"><RisingWords text={site.fullName} /></h1>
-        <p class="headline" data-enter style="--i: 1">{cvHeadline}</p>
-      </div>
-      <a class="btn download" href="/cv.pdf" download="Elshan_Alkhabaz_CV.pdf">Download CV</a>
-    </header>
-    <ul class="contacts" data-enter style="--i: 2">
-      {contacts.map(({ text, href }) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}
-    </ul>
-    <p class="summary" data-enter style="--i: 3">{cvSummary}</p>
+    <CvHeader />
     <section class="block" aria-labelledby="cv-experience">
       <h2 id="cv-experience" data-reveal>Experience</h2>
       {
         jobs.map(({ company, role, place, dates, highlights }) => (
-          <section class="job" data-reveal>
-            <h3>
-              {role}, {company}
-            </h3>
-            <p class="when">
-              {dates} · {place}
+          <section class="entry job" data-reveal>
+            <p class="side">
+              {dates}
+              <br />
+              {place}
             </p>
-            <ul>
-              {highlights.map((highlight) => (
-                <li>{highlight}</li>
-              ))}
-            </ul>
+            <div>
+              <h3>{company}</h3>
+              <p class="role">{role}</p>
+              <ul>
+                {highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            </div>
           </section>
         ))
       }
@@ -56,92 +36,80 @@ const contacts: { text: string; href?: string }[] = [
       <h2 id="cv-pet" data-reveal>Pet projects</h2>
       {
         petProjects().map(({ name, href, summary, stack }) => (
-          <section class="job" data-reveal>
-            <h3>
+          <section class="entry pet" data-reveal>
+            <h3 class="side">
               <a href={href}>{name}</a>
             </h3>
-            <p class="when">{stack}</p>
-            <p class="note">{summary}</p>
+            <p>
+              {summary} <span class="muted">{stack}</span>
+            </p>
           </section>
         ))
       }
     </section>
     <section class="block" aria-labelledby="cv-skills">
       <h2 id="cv-skills" data-reveal>Skills</h2>
-      <p data-reveal>{skills.join(', ')}</p>
+      <p class="entry" data-reveal><span class="side"></span><span>{skills.join(', ')}</span></p>
     </section>
   </article>
 </Base>
 
 <style>
   .cv {
-    max-width: calc(52rem + 2 * var(--margin));
+    max-width: calc(68rem + 2 * var(--margin));
     margin-inline: auto;
   }
 
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 40px;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .headline {
-    margin-top: 10px;
-    text-wrap: balance;
-    font-size: var(--statement);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  .contacts,
-  .when {
+  .side,
+  .role,
+  .muted {
     color: var(--muted);
     font-size: var(--small);
   }
 
-  .contacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin-top: 24px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .contacts a:hover {
-    color: var(--ink);
-  }
-
-  .summary {
-    max-width: 62ch;
-    margin-top: 24px;
-  }
-
   .block {
-    margin-top: 72px;
+    margin-top: clamp(72px, 8vw, 120px);
   }
 
-  .job {
+  h2 {
+    font-size: var(--statement);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 8px clamp(24px, 4vw, 64px);
     margin-top: 40px;
     break-inside: avoid;
   }
 
-  h3 {
-    font-size: var(--text);
-    font-weight: 500;
+  .entry > :last-child {
+    max-width: 66ch;
   }
 
-  .when {
-    margin-top: 4px;
+  .side {
+    padding-top: 0.35em;
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+
+  .job h3 {
+    font-family: var(--mono);
+    font-size: var(--heading);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .role {
+    margin-top: 6px;
   }
 
   .job ul {
     display: grid;
-    gap: 8px;
-    max-width: 62ch;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 18px;
     padding-left: 1.1em;
     list-style: disc;
   }
@@ -150,13 +118,23 @@ const contacts: { text: string; href?: string }[] = [
     color: var(--muted);
   }
 
-  .note {
-    max-width: 62ch;
-    margin-top: 10px;
+  .pet {
+    margin-top: 20px;
   }
 
-  .block > p {
-    max-width: 62ch;
-    margin-top: 20px;
+  .pet .side {
+    color: var(--ink);
+    font-size: var(--text);
+    text-transform: none;
+  }
+
+  @media (max-width: 767px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side:empty {
+      display: none;
+    }
   }
 </style>
