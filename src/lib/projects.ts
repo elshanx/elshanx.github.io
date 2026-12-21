@@ -1,12 +1,6 @@
-import { projects, tools } from '../data/projects.ts'
-import type { Project } from './types.ts'
+import { projects, repos, tools } from '../data/projects.ts'
+import type { PetProject, Project } from './types.ts'
 
-interface SideProject {
-  name: string
-  href: string
-  summary: string
-  stack: string
-}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug)
@@ -21,7 +15,7 @@ export function nextProject(slug: string): Project {
   return projects[(index + 1) % projects.length]
 }
 
-export function sideProjects(): SideProject[] {
+export function petProjects(): PetProject[] {
   const own = ['qaqash', 'frontpage'].flatMap((slug) => getProject(slug) ?? [])
   return [
     ...own.map(({ title, summary, stack, links }) => ({
@@ -31,5 +25,6 @@ export function sideProjects(): SideProject[] {
       stack: stack.join(', '),
     })),
     ...tools.map(({ name, href, summary, stack }) => ({ name, href, summary, stack })),
+    ...repos,
   ]
 }

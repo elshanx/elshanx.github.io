@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { deepEqual, equal } from 'node:assert/strict'
-import { getProject, nextProject, projectSlugs, sideProjects } from './projects.ts'
+import { getProject, nextProject, projectSlugs, petProjects } from './projects.ts'
 
 test('getProject finds by slug', () => {
   equal(getProject('frontpage')?.title, 'frontpage')
@@ -22,14 +22,17 @@ test('projectSlugs keeps content order', () => {
   deepEqual(projectSlugs(), ['dayaq', 'frontpage', 'qaqash'])
 })
 
-test('side projects link to their source code', () => {
+test('pet projects link to their source code', () => {
   deepEqual(
-    sideProjects().map(({ name, href }) => [name, href]),
+    petProjects().map(({ name, href }) => [name, href]),
     [
       ['qaqash', 'https://github.com/elshanx/qaqash'],
       ['frontpage', 'https://github.com/elshanx/frontpage'],
       ['devports', 'https://github.com/elshanx/devports'],
       ['devclean', 'https://github.com/elshanx/devclean'],
+      ['az-jobs-mcp', 'https://github.com/elshanx/az-jobs-mcp'],
+      ['chronosphere', 'https://github.com/elshanx/chronosphere'],
+      ['portfolio', 'https://github.com/elshanx/portfolio'],
     ],
   )
 })

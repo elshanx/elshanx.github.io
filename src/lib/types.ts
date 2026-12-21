@@ -20,6 +20,13 @@ export interface Site {
   recommendationsUrl: string
 }
 
+export interface PetProject {
+  name: string
+  href: string
+  summary: string
+  stack: string
+}
+
 export interface Tool {
   name: string
   href: string

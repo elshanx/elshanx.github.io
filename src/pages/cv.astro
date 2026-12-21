@@ -4,7 +4,7 @@ import { site } from '../data/site.ts'
 import RisingWords from '../components/RisingWords.astro'
 import Base from '../layouts/Base.astro'
 import { telHref } from '../lib/contact.ts'
-import { sideProjects } from '../lib/projects.ts'
+import { petProjects } from '../lib/projects.ts'
 import '../styles/cv-print.css'
 
 const bare = (href: string): string => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -52,10 +52,10 @@ const contacts: { text: string; href?: string }[] = [
         ))
       }
     </section>
-    <section class="block" aria-labelledby="cv-side">
-      <h2 id="cv-side" data-reveal>Side projects</h2>
+    <section class="block" aria-labelledby="cv-pet">
+      <h2 id="cv-pet" data-reveal>Pet projects</h2>
       {
-        sideProjects().map(({ name, href, summary, stack }) => (
+        petProjects().map(({ name, href, summary, stack }) => (
           <section class="job" data-reveal>
             <h3>
               <a href={href}>{name}</a>
