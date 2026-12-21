@@ -6,16 +6,18 @@ import Tags from '../Tags.astro'
 import { cvHeadline, cvSummary, jobs } from '../../data/experience.ts'
 import { jobYears } from '../../lib/job-dates.ts'
 import { poseRail } from '../../client/rail-pose.ts'
+import { RESTORING, SCROLL_KEY } from '../../lib/restore.ts'
 
 const railScript = `(() => {
-  const key = 'scroll:' + location.pathname
+  const key = '${SCROLL_KEY}' + location.pathname
   const saved = Number(sessionStorage.getItem(key))
-  const restore = () => scrollTo(0, saved)
+  const show = () => document.documentElement.style.removeProperty('visibility')
   history.scrollRestoration = 'manual'
   addEventListener('pagehide', () => sessionStorage.setItem(key, String(scrollY)))
-  if (saved && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'navigate') {
-    restore()
-    addEventListener('DOMContentLoaded', restore, { once: true })
+  if (${RESTORING}) {
+    scrollTo(0, saved)
+    if (Math.abs(scrollY - saved) < 2) show()
+    else addEventListener('DOMContentLoaded', () => (scrollTo(0, saved), show()), { once: true })
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   var __name = (target) => target
