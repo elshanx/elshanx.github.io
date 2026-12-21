@@ -2,23 +2,33 @@
 import { Picture } from 'astro:assets'
 import { image } from '../../assets/images.ts'
 import { clients } from '../../data/clients.ts'
-import ClientList from './ClientList.astro'
 
 const TOP_ROW = ['dayaq', 'time-academy', 'diksiya', 'winechain', 'dayaq', 'fll']
 const BOTTOM_ROW = ['fll', 'winechain', 'dayaq', 'time-academy', 'diksiya', 'manual-terapiya']
 const bySlug = new Map(clients.map((client) => [client.slug, client]))
+const seen = new Set<string>()
+const isFirst = (slug: string): boolean => !seen.has(slug) && Boolean(seen.add(slug))
 const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((key) => bySlug.get(key) ?? []))
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
-  <h2 id="work-title" data-reveal>Sites I shipped for clients</h2>
-  <div class="wall" aria-hidden="true" data-drift style={`--count: ${columns.length}`}>
+  <h2 id="work-title" data-reveal>Things I've built</h2>
+  <div class="wall" data-drift style={`--count: ${columns.length}`}>
     {
       columns.map((pages) => (
         <div class="column">
           <div class="track">
-          {pages.map(({ slug, href }) => (
-            <a href={href} target="_blank" rel="noopener" tabindex="-1">
+          {pages.map(({ slug, name, href, caseStudy }) => {
+            const first = isFirst(slug)
+            return (
+            <a
+              href={caseStudy ? `/work/${caseStudy}/` : href}
+              target={caseStudy ? undefined : '_blank'}
+              rel={caseStudy ? undefined : 'noopener'}
+              aria-label={first ? name : undefined}
+              aria-hidden={first ? undefined : 'true'}
+              tabindex={first ? undefined : -1}
+            >
               <Picture
                 src={image(`pages/${slug}.jpg`)}
                 formats={['avif', 'webp']}
@@ -28,13 +38,13 @@ const columns = TOP_ROW.map((slug, index) => [slug, BOTTOM_ROW[index]].flatMap((
                 alt=""
               />
             </a>
-          ))}
+            )
+          })}
           </div>
         </div>
       ))
     }
   </div>
-  <ClientList />
 </section>
 
 <script>
