@@ -9,8 +9,9 @@ function bind(wall: HTMLElement) {
   columns.forEach((column, index) => {
     const track = column.firstElementChild as HTMLElement
     const room = Math.max(0, track.offsetHeight - column.clientHeight)
-    const distance = Math.min(travel, room)
-    const path = index % 2 === 0 ? [0, -distance] : [-distance, 0]
+    const rising = index % 2 === 1
+    const distance = rising ? room : Math.min(travel, room)
+    const path = rising ? [-distance, 0] : [0, -distance]
     scroll(animate(track, { y: path }, { ease: 'linear' }), { target: wall, offset: ['start end', 'end start'] })
   })
 }
