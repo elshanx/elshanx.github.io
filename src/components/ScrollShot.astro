@@ -7,12 +7,13 @@ interface Props {
   href: string
   sizes: string
   height: string
+  morph?: string
 }
 
-const { src, href, sizes, height } = Astro.props
+const { src, href, sizes, height, morph } = Astro.props
 ---
 
-<a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style={`--frame-height: ${height}`}>
+<a class="frame" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style={`--frame-height: ${height}${morph ? `; view-transition-name: ${morph}; view-transition-class: morph` : ''}`}>
   <Picture src={image(src)} formats={['avif', 'webp']} widths={[560, 840, 1120, 1440]} sizes={sizes} loading="lazy" alt="" />
 </a>
 
