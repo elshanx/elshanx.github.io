@@ -13,7 +13,8 @@
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --rule-color: #333;
   --rule: 2px dotted var(--rule-color);
-  --margin: clamp(20px, 2.25vw, 32px);
+  --content: 1440px;
+  --margin: max(clamp(20px, 2.25vw, 32px), (100vw - var(--content)) / 2);
   --section: clamp(112px, 13vw, 200px);
   --text: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
   --small: 1rem;
