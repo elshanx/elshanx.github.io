@@ -1,6 +1,7 @@
 import { animate } from 'motion'
 
 const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1]
+const PAGE = '#000000'
 let cover: HTMLElement | undefined
 
 function insetOf(card: HTMLElement): string {
@@ -16,7 +17,8 @@ async function expand(event: MouseEvent, link: HTMLAnchorElement): Promise<void>
   cover.style.cssText = `position:fixed;inset:0;z-index:100;background:${getComputedStyle(card).backgroundColor}`
   cover.style.clipPath = insetOf(card)
   document.body.append(cover)
-  await animate(cover, { clipPath: [insetOf(card), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 0.8, ease: EASE })
+  const from = getComputedStyle(card).backgroundColor
+  await animate(cover, { clipPath: [insetOf(card), 'inset(0px 0px 0px 0px round 0px)'], backgroundColor: [from, PAGE] }, { duration: 0.8, ease: EASE })
   location.assign(link.href)
 }
 
