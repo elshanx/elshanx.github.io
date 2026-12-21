@@ -13,13 +13,13 @@ import { jobYears } from '../../lib/job-dates.ts'
       <ol class="rail">
         {
           jobs.map(({ company, role, place, dates, summary, highlights, stack }) => (
-            <RailCard mark={jobYears(dates).start} range={jobYears(dates).range} title={company} role={`${role} · ${place}`} summary={summary}>
+            <RailCard range={jobYears(dates).range} title={company} role={`${role} · ${place}`} summary={summary}>
               <ul class="points">{highlights.slice(0, 2).map((item) => <li>{item}</li>)}</ul>
               <div class="stack"><Tags items={stack} /></div>
             </RailCard>
           ))
         }
-        <RailCard mark="CV" range="PDF · 1 page" title="Full résumé" role={cvHeadline} summary={cvSummary}>
+        <RailCard range="PDF · 1 page" title="Full résumé" role={cvHeadline} summary={cvSummary}>
           <p class="links">
             <a class="btn" href="/cv/" data-expand>Read résumé</a>
             <a class="btn" href="/cv.pdf" download="Elshan_Alkhabaz_CV.pdf">Download PDF</a>

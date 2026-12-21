@@ -1,18 +1,35 @@
 ---
+import { dotPattern } from '../../lib/dots.ts'
+
 interface Props {
-  mark: string
   range: string
   title: string
   role: string
   summary: string
 }
 
-const { mark, range, title, role, summary } = Astro.props
+const { range, title, role, summary } = Astro.props
+const COLS = 12
+const ROWS = 20
+const CELL = 10
+const dots = dotPattern(title, COLS, ROWS)
 ---
 
 <li class="card">
   <div class="art" aria-hidden="true">
-    <p class="year">{mark}</p>
+    <svg class="dots" viewBox={`0 0 ${COLS * CELL} ${ROWS * CELL}`} preserveAspectRatio="xMinYMax meet">
+      {
+        dots.map(({ col, row, kind }) => (
+          <circle
+            class={kind}
+            cx={col * CELL + CELL / 2}
+            cy={row * CELL + CELL / 2}
+            r={CELL * 0.26}
+            style={`--d: ${(ROWS - 1 - row) * 22 + col * 8}ms`}
+          />
+        ))
+      }
+    </svg>
   </div>
   <div class="copy">
     <p class="range">{range}</p>
@@ -53,23 +70,35 @@ const { mark, range, title, role, summary } = Astro.props
     container-type: size;
   }
 
-  .year {
-    padding: 0.15em;
-    font-family: var(--mono);
-    font-size: min(38cqh, 110cqw);
-    font-weight: 500;
-    line-height: 0.8;
-    letter-spacing: -0.08em;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 2px currentColor;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 900ms var(--ease);
+  .dots {
+    width: 100%;
+    height: 100%;
   }
 
-  .card[data-on] .year {
-    clip-path: inset(0);
+  circle {
+    opacity: 0;
+    transform: scale(0.4);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 500ms var(--ease) var(--d),
+      transform 700ms var(--ease) var(--d);
+  }
+
+  .fill {
+    fill: currentColor;
+  }
+
+  .ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .card[data-on] circle {
+    opacity: 1;
+    transform: none;
   }
 
   .copy {
@@ -126,8 +155,9 @@ const { mark, range, title, role, summary } = Astro.props
       filter: none;
     }
 
-    .year {
-      clip-path: none;
+    circle {
+      opacity: 1;
+      transform: none;
       transition: none;
     }
   }
