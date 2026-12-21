@@ -20,9 +20,10 @@ interface Props {
   ogImage?: ImageMetadata
   ogType?: 'website' | 'article'
   schema?: Record<string, unknown>
+  skips?: { href: string; label: string }[]
 }
 
-const { title, description, lang = 'en', alternates = [], ogImage = image('og/home.png'), ogType = 'website', schema } = Astro.props
+const { title, description, lang = 'en', alternates = [], ogImage = image('og/home.png'), ogType = 'website', schema, skips = [] } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImageUrl = new URL(await cardImage(ogImage), Astro.site).href
 const chromeLang = lang === 'en' ? undefined : 'en'
@@ -53,7 +54,9 @@ const chromeLang = lang === 'en' ? undefined : 'en'
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="skips" aria-label="Skip links">
+      {[{ href: '#main', label: 'Skip to content' }, ...skips].map(({ href, label }) => <a class="skip-link" href={href}>{label}</a>)}
+    </nav>
     <Nav lang={chromeLang} />
     <main id="main"><slot /></main>
     <Footer lang={chromeLang} />

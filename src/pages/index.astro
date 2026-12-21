@@ -14,12 +14,21 @@ import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
 import { homeSchema } from '../lib/schema.ts'
 import { requireSite } from '../lib/site-url.ts'
+
+const skips = [
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Client work' },
+  { href: '#own-work', label: 'Things I build for myself' },
+  { href: '#contact', label: 'Contact' },
+  { href: '/cv/', label: 'Résumé' },
+]
 ---
 
 <Base
   title="Elshan Alkhabaz, senior software engineer in Baku"
   description="Senior Software Engineer in Baku. Web engineering & banking payments. Call or WhatsApp +994 51 798 67 71."
   schema={homeSchema(site, requireSite(Astro.site).origin)}
+  skips={skips}
 >
   <Hero />
   <Stats />

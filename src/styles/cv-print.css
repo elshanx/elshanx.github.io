@@ -26,7 +26,7 @@
 
   body > header,
   body > footer,
-  .skip-link,
+  .skips,
   html .cv .download {
     display: none !important;
   }
