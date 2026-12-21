@@ -1,5 +1,7 @@
 import { scroll } from 'motion'
 
+const GROW_FROM = 0.8
+
 function bind(pin: HTMLElement): void {
   const rail = pin.querySelector<HTMLElement>('.rail')
   const cards = [...pin.querySelectorAll<HTMLElement>('.rail > li')]
@@ -21,6 +23,10 @@ function bind(pin: HTMLElement): void {
     },
     { target: pin, offset: ['start start', 'end end'] },
   )
+  scroll((progress: number) => cards[0].style.setProperty('--grow', String(GROW_FROM + progress * (1 - GROW_FROM))), {
+    target: pin,
+    offset: ['start end', 'start start'],
+  })
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
