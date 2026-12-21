@@ -1,1 +1,1 @@
-export const freeTime = 'Outside work, I play video games and chess, pick up the guitar and keep up with tech news.'
+export const freeTime = "Outside of work, I’m usually playing guitar, getting into a game of chess, or reading. I also spend a fair amount of time gaming, catching up on movies and shows, and watching way too much tech content."
