@@ -1,11 +1,5 @@
 ---
-import { Picture } from 'astro:assets'
-import { image } from '../../assets/images.ts'
-import { clients } from '../../data/clients.ts'
 import { services } from '../../data/services.ts'
-
-const PHONES = ['fll', 'winechain', 'dayaq', 'time-academy']
-const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug === slug) ?? [])
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
@@ -23,38 +17,12 @@ const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug ===
       ))
     }
   </ul>
-  <ul class="wall" aria-hidden="true" data-drift>
-    {
-      phones.map(({ slug, href }) => (
-        <li>
-          <a href={href} target="_blank" rel="noopener" tabindex="-1">
-            <Picture
-              src={image(`pages/${slug}-phone.jpg`)}
-              formats={['avif', 'webp']}
-              widths={[400, 780]}
-              sizes="(min-width: 768px) 25vw, 50vw"
-              loading="lazy"
-              alt=""
-            />
-          </a>
-        </li>
-      ))
-    }
-  </ul>
 </section>
 
-<script>
-  import '../../client/drift.ts'
-</script>
-
 <style>
-  .stack,
-  .wall {
+  .stack {
     display: grid;
     list-style: none;
-  }
-
-  .stack {
     margin-top: clamp(24px, 3vw, 40px);
   }
 
@@ -94,27 +62,6 @@ const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug ===
     margin-top: 8px;
   }
 
-  .wall {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(8px, 1vw, 14px);
-    height: clamp(560px, 64vw, 920px);
-    margin: clamp(56px, 6vw, 96px) calc(-1 * var(--edge)) 0;
-    overflow: hidden;
-  }
-
-  .wall li {
-    overflow: hidden;
-    border-radius: var(--radius);
-  }
-
-  .wall a,
-  .wall :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-  }
-
   @media (hover: hover) {
     .stack:hover .name {
       color: var(--muted);
@@ -131,14 +78,4 @@ const phones = PHONES.flatMap((slug) => clients.find((client) => client.slug ===
     }
   }
 
-  @media (max-width: 767px) {
-    .wall {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      height: 640px;
-    }
-
-    .wall li:nth-child(n + 3) {
-      display: none;
-    }
-  }
 </style>
