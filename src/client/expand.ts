@@ -35,7 +35,10 @@ async function expand(event: MouseEvent, link: HTMLAnchorElement): Promise<void>
   const motions = [
     cover.animate({ clipPath: [insetOf(card), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 800, easing: EASE, fill: 'forwards' }),
     cover.animate({ backgroundColor: [from, '#000000'] }, { duration: 300, easing: EASE, fill: 'forwards' }),
-    content.animate({ opacity: [0, 1] }, { duration: 300, delay: 80, easing: EASE, fill: 'forwards' }),
+    content.animate(
+      { opacity: [0, 1], translate: ['0 24px', '0 0'] },
+      { duration: 650, delay: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+    ),
   ]
   await Promise.all(motions.map(({ finished }) => finished))
   sessionStorage.setItem('expand', '1')
