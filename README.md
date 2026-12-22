@@ -1,6 +1,4 @@
-<a href="https://elshanx.github.io">
-  <img src="docs/readme/site.webp" alt="A scroll through the site: the words Better call Elshan, the work timeline, the wall of websites, the blog and the front-end processor">
-</a>
+https://github.com/user-attachments/assets/41ccc2bd-66e7-46c3-b950-42025572a289
 
 # elshanx.github.io
 
