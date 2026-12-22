@@ -1,0 +1,35 @@
+---
+import RisingWords from '../components/RisingWords.astro'
+import { site } from '../data/site.ts'
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="Privacy · Elshan Alkhabaz" description="What this site counts, where it goes, and how to unsubscribe from the newsletter." reading>
+  <section class="section privacy">
+    <h1><RisingWords text="Privacy" /></h1>
+    <p>I count visits, clicks, scrolling and how long people spend on a page, so I know which posts are worth writing. PostHog does the counting, on servers in the EU. It sets no cookies, and I can't tell who you are.</p>
+    <p>If you read a post to the end, your browser remembers it, so I can offer the newsletter once and then leave you alone. That list stays in your browser.</p>
+    <p>If you subscribe, Buttondown keeps your email address and sends you the posts. Every email has an unsubscribe link.</p>
+    <p>Questions, or want something deleted: <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+</Base>
+
+<style>
+  .privacy {
+    max-width: calc(44rem + 2 * var(--margin));
+    margin-inline: auto;
+    padding-bottom: 120px;
+  }
+
+  h1 {
+    font-size: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin-top: 24px;
+    font-size: var(--text);
+    line-height: 1.6;
+  }
+</style>

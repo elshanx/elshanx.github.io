@@ -3,11 +3,13 @@ import { getCollection } from 'astro:content'
 import { image } from '../../assets/images.ts'
 import PostList from '../../components/PostList.astro'
 import RisingWords from '../../components/RisingWords.astro'
+import SubscribeLine from '../../components/SubscribeLine.astro'
 import Trace from '../../components/Trace.astro'
 import Base from '../../layouts/Base.astro'
 import { blogSchema, withBreadcrumbs } from '../../lib/page-schema.ts'
 import { originalsNewestFirst, postVersion, visiblePosts } from '../../lib/posts.ts'
 import { requireSite } from '../../lib/site-url.ts'
+import { newsletter } from '../../data/accounts.ts'
 import { site } from '../../data/site.ts'
 
 const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
@@ -30,6 +32,7 @@ const schema = withBreadcrumbs(blogSchema(site, origin, description, entries), [
       <header class="head">
         <h1 class="display"><RisingWords text={site.blogTitle} /></h1>
         <p class="lede" data-enter style="--i: 1">Front-end, AI tools, and honest reports from things that I broke.</p>
+        {(newsletter.username || import.meta.env.DEV) && <SubscribeLine />}
       </header>
       <div class="list">
         <PostList posts={posts} heading="h2" onFirstScreen />

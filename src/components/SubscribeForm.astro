@@ -1,0 +1,83 @@
+---
+import { newsletter } from '../data/accounts.ts'
+
+interface Props {
+  place: 'blog' | 'invite'
+}
+
+const { place } = Astro.props
+const id = `email-${place}`
+---
+
+<form action={`https://buttondown.com/api/emails/embed-subscribe/${newsletter.username}`} method="post" target="_blank" data-subscribe={place}>
+  <label for={id}>Get new posts by email.</label>
+  <div class="field">
+    <input id={id} type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+    <input type="hidden" name="embed" value="1" />
+    <button type="submit">Subscribe</button>
+  </div>
+</form>
+<p class="note" role="status">One email each Sunday. Unsubscribe any time.</p>
+
+<script>
+  import '../client/subscribe.ts'
+</script>
+
+<style>
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rule-color);
+    transition: border-color 240ms var(--ease);
+  }
+
+  .field:focus-within {
+    border-color: var(--ink);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    caret-color: var(--accent);
+    font: inherit;
+    font-size: var(--text);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
+  }
+
+  .note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>

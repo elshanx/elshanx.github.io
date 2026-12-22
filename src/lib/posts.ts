@@ -52,7 +52,10 @@ export function versionsOf<T extends PostEntry>(entries: T[], slug: string): T[]
   return entries.filter((entry) => parts(entry.id).slug === slug).sort((a, b) => rank(a) - rank(b))
 }
 
+export function readingSeconds(body: string): number {
+  return (body.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE) * 60
+}
+
 export function readingMinutes(body: string): number {
-  const words = body.split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
+  return Math.max(1, Math.ceil(readingSeconds(body) / 60))
 }

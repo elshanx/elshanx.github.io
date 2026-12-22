@@ -1,0 +1,42 @@
+---
+import SubscribeForm from './SubscribeForm.astro'
+---
+
+<details>
+  <summary>New posts on Sundays. <span>Get them by email</span></summary>
+  <SubscribeForm place="blog" />
+</details>
+
+<style>
+  details {
+    max-width: 26rem;
+    margin-top: 28px;
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: 10px;
+    color: var(--muted);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary span {
+    border-bottom: 2px solid var(--muted);
+    color: var(--ink);
+    font-weight: 500;
+    transition: border-color 240ms var(--ease);
+  }
+
+  summary:hover span {
+    border-color: var(--ink);
+  }
+
+  details[open] summary {
+    display: none;
+  }
+</style>

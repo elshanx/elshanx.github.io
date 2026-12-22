@@ -56,7 +56,10 @@ function bind(frame: HTMLElement): void {
     requestAnimationFrame(() => update())
   }
 
-  new ResizeObserver(draw).observe(frame)
+  const resized = new ResizeObserver(draw)
+  resized.observe(frame)
+  const start = frame.querySelector(frame.dataset.from ?? '')
+  if (start) resized.observe(start)
   addEventListener('scroll', () => update(), { passive: true })
 }
 

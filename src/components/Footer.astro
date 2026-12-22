@@ -8,7 +8,11 @@ interface Props {
 }
 
 const profiles = site.links.filter(({ label }) => label !== 'Email')
-const pages = [{ label: 'Résumé', href: '/cv/' }, ...(published.length > 0 ? [{ label: 'RSS', href: '/rss.xml' }] : [])]
+const pages = [
+  { label: 'Résumé', href: '/cv/' },
+  ...(published.length > 0 ? [{ label: 'RSS', href: '/rss.xml' }] : []),
+  { label: 'Privacy', href: '/privacy/' },
+]
 ---
 
 <footer class="foot closing" lang={Astro.props.lang}>
