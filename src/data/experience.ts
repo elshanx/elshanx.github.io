@@ -11,7 +11,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     place: 'Baku, Azerbaijan',
     dates: 'December 2023 – present',
-    summary: 'I led the front-end of the onboarding app for business clients. The platform has 80+ front-end repos: 2 host apps and 75+ micro frontends. I built a component library that 20+ developers use.',
+    summary: 'I led the front-end of the onboarding app for business clients. The platform has 80+ front-end repos: 2 host apps and 75+ micro frontends. I built a component library that 20+ engineers use.',
     figure: { value: '80+', label: 'front-end repos' },
     stack: ['React', 'TypeScript', 'Module Federation', 'Storybook', 'Jest'],
     highlights: [

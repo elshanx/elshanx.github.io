@@ -23,14 +23,10 @@ const pages = [{ label: 'Résumé', href: '/cv/' }, ...(published.length > 0 ? [
   </div>
   <div class="end">
     <p>{site.fullName}, {new Date().getFullYear()}</p>
-    <p>{site.city}, {site.country} <time data-zone="Asia/Baku"></time></p>
+    <p>{site.city}, {site.country}</p>
     <a href="#top">Back to top</a>
   </div>
 </footer>
-
-<script>
-  import '../client/local-time.ts'
-</script>
 
 <style>
   .foot {
@@ -72,12 +68,6 @@ const pages = [{ label: 'Résumé', href: '/cv/' }, ...(published.length > 0 ? [
   .end a {
     justify-self: end;
     color: var(--ink);
-  }
-
-  time {
-    margin-left: 0.5em;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 767px) {

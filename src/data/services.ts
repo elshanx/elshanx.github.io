@@ -10,9 +10,9 @@ export const services: Service[] = [
   },
   {
     name: 'Design systems',
-    problem: 'Front-end developers needed the same parts.',
+    problem: 'Front-end engineers needed the same parts.',
     work: 'I architected a typed React component library and documented it in Storybook.',
-    result: 'One library for 20+ developers',
+    result: 'One library for 20+ engineers',
     company: 'PASHA Bank',
   },
   {
