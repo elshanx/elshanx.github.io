@@ -17,8 +17,8 @@ export function paintTone(pin: HTMLElement, tokens: Token[]): void {
     const mixed = channels(dark).map((from, index) => Math.round(from + (to[index] - from) * amount))
     root.style.setProperty(name, `rgb(${mixed.join(' ')})`)
   })
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.style.getPropertyValue('--bg'))
   const isLight = progress > 0.5
   if (root.hasAttribute('data-light') === isLight) return
   root.toggleAttribute('data-light', isLight)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ffffff' : '#000000')
 }

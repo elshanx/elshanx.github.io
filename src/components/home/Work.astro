@@ -87,6 +87,12 @@ const link = (href: string, caseStudy?: string): { href: string; target?: string
     gap: clamp(8px, 0.8vw, 12px);
   }
 
+  @media (hover: none), (max-width: 767px) {
+    .column:nth-child(even) .track {
+      margin-top: -36px;
+    }
+  }
+
   .wall :global(img) {
     display: block;
     width: 100%;
