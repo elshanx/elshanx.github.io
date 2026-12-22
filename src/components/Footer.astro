@@ -1,57 +1,120 @@
 ---
+import OutLink from './OutLink.astro'
 import { published } from './published.ts'
 import { site } from '../data/site.ts'
+import { telHref } from '../lib/contact.ts'
 
 interface Props {
   lang?: string
 }
 
-const rss = published.length > 0 ? [{ label: 'RSS', href: '/rss.xml', display: 'RSS' }] : []
-const elsewhere = [...site.links.filter(({ label }) => label !== 'Email'), ...rss]
+const profiles = site.links.filter(({ label }) => label !== 'Email')
+const pages = [{ label: 'Résumé', href: '/cv/' }, ...(published.length > 0 ? [{ label: 'RSS', href: '/rss.xml' }] : [])]
+const digits = site.phone.display.split(' ')
+const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
 ---
 
-<footer class="foot" lang={Astro.props.lang}>
-  <p>{site.role} in {site.city}</p>
-  <nav aria-label="Elsewhere">
-    <ul>{elsewhere.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
-  </nav>
-  <p class="year">{new Date().getFullYear()}</p>
+<footer class="foot closing" lang={Astro.props.lang}>
+  <div class="ways" data-reveal>
+    <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <nav aria-label="Elsewhere">
+      <ul>
+        {profiles.map(({ label, href }) => <li><OutLink href={href} label={label} /></li>)}
+        {pages.map(({ label, href }) => <li><a class="link" href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <a class="number" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`} data-done="Calling…" data-reveal>
+    <span data-label><span>{lines[0]}</span> <span>{lines[1]}</span></span>
+  </a>
+  <div class="end">
+    <p>{site.fullName}, {new Date().getFullYear()}</p>
+    <p>{site.city}, {site.country} <time data-zone="Asia/Baku"></time></p>
+    <a href="#top">Back to top</a>
+  </div>
 </footer>
+
+<script>
+  import '../client/local-time.ts'
+</script>
 
 <style>
   .foot {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    margin-top: -1px;
+    padding: clamp(72px, 8vw, 128px) var(--edge) 28px;
+    overflow: hidden;
+  }
+
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 16px;
-    padding: clamp(56px, 6vw, 96px) var(--edge) 32px;
-    font-size: var(--small);
-    color: var(--muted);
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+
+  .mail {
+    font-size: var(--statement);
+    letter-spacing: -0.02em;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 16px clamp(16px, 2.2vw, 32px);
   }
 
-  a {
+  .number {
+    display: block;
+    margin-top: clamp(56px, 7vw, 112px);
+    font-family: var(--mono);
+    font-size: calc((100vw - 2 * var(--edge)) / 9.3);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+
+  .end {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    gap: 12px 32px;
+    margin-top: clamp(48px, 6vw, 96px);
+    padding-top: 24px;
+    border-top: var(--rule);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+
+  .end a {
+    justify-self: end;
     color: var(--ink);
   }
 
-
-  .year {
-    text-align: right;
+  time {
+    margin-left: 0.5em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 639px) {
-    .foot {
+  @media (max-width: 767px) {
+    .number {
+      font-size: calc((100vw - 2 * var(--edge)) / 5);
+    }
+
+    .number [data-label] > span {
+      display: block;
+    }
+
+    .end {
       grid-template-columns: 1fr auto;
     }
 
-    nav {
-      grid-column: 1 / -1;
+    .end p:nth-child(2) {
       grid-row: 1;
+      grid-column: 1 / -1;
     }
   }
 </style>
