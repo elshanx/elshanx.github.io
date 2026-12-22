@@ -72,8 +72,13 @@ export const jobs: Job[] = [
 ]
 
 export const skills: string[] = [
-  'TypeScript', 'JavaScript', 'React', 'Redux Toolkit', 'Redux-Saga', 'Next.js', 'Angular', 'RxJS',
-  'Micro Frontends (Module Federation)', 'Webpack', 'Storybook', 'Web3.js', 'Socket.IO', 'SignalR', 'HTML5', 'CSS3',
-  'SCSS', 'Tailwind', 'Ant Design', 'Angular Material', 'Node.js', 'Express', 'NestJS', 'Prisma', 'PostgreSQL',
-  'MongoDB', 'Jest', 'React Testing Library', 'Git', 'Jira', 'Agile',
+  'TypeScript', 'JavaScript', 'React', 'React Hooks', 'Next.js', 'Angular', 'RxJS', 'Astro', 'React Native',
+  'Redux', 'Redux Toolkit', 'Redux-Saga', 'Flux', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod', 'jQuery',
+  'Micro Frontends', 'Module Federation', 'Webpack', 'Vite', 'Storybook',
+  'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'Styled-components', 'Ant Design', 'Angular Material', 'Motion', 'Figma',
+  'Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets', 'Socket.IO', 'SignalR', 'Web3.js',
+  'PostgreSQL', 'Prisma', 'MongoDB', 'Mongoose', 'JWT', 'OAuth',
+  'Jest', 'React Testing Library', 'Vitest', 'Playwright', 'Unit testing',
+  'Git', 'GitHub', 'Bitbucket', 'GitHub Actions', 'CI/CD', 'Docker', 'Vercel', 'pnpm', 'Husky',
+  'Front-end development', 'Accessibility', 'Web performance', 'SEO', 'Internationalization (i18n)', 'Code review', 'Agile', 'Jira',
 ]
