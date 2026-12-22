@@ -1,4 +1,5 @@
 ---
+import OutLink from '../OutLink.astro'
 import { site } from '../../data/site.ts'
 import { testimonials } from '../../data/testimonials.ts'
 import { formatDate } from '../../lib/time.ts'
@@ -19,7 +20,10 @@ import { formatDate } from '../../lib/time.ts'
             </p>
           </blockquote>
           <details>
-            <summary>Read it in full</summary>
+            <summary>
+              <span class="sign" aria-hidden="true"></span>
+              Read it in full
+            </summary>
             <blockquote class="full" cite={site.recommendationsUrl}>
               {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
             </blockquote>
@@ -30,9 +34,9 @@ import { formatDate } from '../../lib/time.ts'
           <p>{title}</p>
           <p class="muted">{relation}</p>
           <p class="muted">{formatDate(new Date(date))}</p>
-          <a class="link" href={site.recommendationsUrl} target="_blank" rel="noopener" data-done="Opening…" aria-label={`Read ${name}'s recommendation on LinkedIn`}>
-            <span data-label>Read on LinkedIn</span>
-          </a>
+          <p class="source">
+            <OutLink href={site.recommendationsUrl} label="Read on LinkedIn" name={`Read ${name}'s recommendation on LinkedIn`} />
+          </p>
         </figcaption>
       </figure>
     ))
@@ -79,26 +83,69 @@ import { formatDate } from '../../lib/time.ts'
   }
 
   summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     width: fit-content;
     padding-block: 8px;
     cursor: pointer;
     font-weight: 500;
-    list-style: none;
   }
 
   summary::-webkit-details-marker {
     display: none;
   }
 
-  summary::before {
-    content: '+';
-    display: inline-block;
-    width: 1.25em;
-    font-family: var(--mono);
+  .sign {
+    position: relative;
+    width: 11px;
+    height: 11px;
   }
 
-  details[open] summary::before {
-    content: '−';
+  .sign::before,
+  .sign::after {
+    content: '';
+    position: absolute;
+    inset: 5px 0;
+    background: currentColor;
+  }
+
+  .sign::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .sign::after {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sign,
+    .sign::after {
+      transition: transform 480ms var(--ease);
+    }
+
+    details[open] .sign {
+      transform: rotate(180deg);
+    }
+
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 560ms var(--ease),
+        opacity 320ms var(--ease),
+        content-visibility 560ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
   }
 
   .full {
@@ -121,7 +168,7 @@ import { formatDate } from '../../lib/time.ts'
     letter-spacing: -0.02em;
   }
 
-  .link {
+  .source {
     margin-top: 16px;
   }
 

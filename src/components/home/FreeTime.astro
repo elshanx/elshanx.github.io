@@ -1,123 +1,56 @@
 ---
-import SectionHead from './SectionHead.astro'
-import { hobbies } from '../../data/hobbies.ts'
+import OutLink from '../OutLink.astro'
+import { hobbies, letterboxd } from '../../data/hobbies.ts'
 ---
 
-<section id="free-time" class="section" aria-labelledby="free-title" data-strings>
-  <SectionHead id="free-title" title="In my free time">
-    <button class="btn" type="button" data-strum data-done="Playing…"><span data-label>Strum it</span></button>
-  </SectionHead>
-  <ul>
-    {
-      hobbies.map(({ lead, name, end, note, hz, link }, index) => (
-        <li data-hz={hz} style={`--gauge: ${6 - index}`}>
-          <span class="lead">{lead}</span>{' '}
-          <span class="name">
-            {name}<span class="end">{end}</span>
-          </span>
-          <span class="tail">
-            {link && (
-              <a class="link" href={link.href} target="_blank" rel="noopener" data-done="Opening…">
-                <span data-label>{link.label}</span>
-              </a>
-            )}
-            <span class="note" aria-hidden="true">{note}</span>
-          </span>
-          <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 40Q50 40 100 40" vector-effect="non-scaling-stroke" />
-          </svg>
-        </li>
-      ))
-    }
-  </ul>
+<section id="free-time" class="section free" aria-labelledby="free-title">
+  <h2 id="free-title" data-reveal>In my free time</h2>
+  <div data-reveal>
+    <p class="text">
+      {
+        hobbies.map(({ lead, name, end }) => (
+          <>
+            {lead} <strong>{name}</strong>
+            {end}{' '}
+          </>
+        ))
+      }
+    </p>
+    <p class="films">
+      <OutLink href={letterboxd} label="My films on Letterboxd" />
+    </p>
+  </div>
 </section>
 
-<script>
-  import '../../client/strings.ts'
-</script>
-
 <style>
-  button {
-    border: 0;
-    cursor: pointer;
-  }
-
-  ul {
-    margin-top: clamp(24px, 3vw, 48px);
-  }
-
-  li {
-    position: relative;
+  .free {
     display: grid;
-    grid-template-columns: 26% minmax(0, 1fr) auto;
-    gap: 4px clamp(24px, 3vw, 48px);
-    align-items: baseline;
-    padding-block: clamp(28px, 3vw, 44px) clamp(12px, 1.2vw, 18px);
-    cursor: pointer;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 28px clamp(40px, 6vw, 96px);
+    align-items: start;
   }
 
-  .lead {
+  .text {
+    max-width: 34ch;
     color: var(--muted);
-    line-height: 1.3;
-  }
-
-  .name {
-    font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
+    font-size: clamp(1.625rem, 1.1rem + 1.7vw, 2.75rem);
     font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
   }
 
-  .end {
-    color: var(--muted);
+  strong {
+    color: var(--ink);
+    font-weight: 400;
   }
 
-  .tail {
-    display: flex;
-    align-items: baseline;
-    gap: 32px;
-  }
-
-  .note {
-    width: 1ch;
-    font-family: var(--mono);
-    color: var(--muted);
-  }
-
-  svg {
-    position: absolute;
-    left: calc(-1 * var(--edge));
-    bottom: -40px;
-    width: 100vw;
-    max-width: none;
-    height: 80px;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  path {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: calc(var(--gauge) * 0.8px + 0.4px);
+  .films {
+    margin-top: clamp(24px, 2.5vw, 36px);
   }
 
   @media (max-width: 767px) {
-    li {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .lead {
-      grid-column: 1 / -1;
-    }
-
-    .tail {
-      display: contents;
-    }
-
-    .tail .link {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      margin-block: 8px 6px;
+    .free {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

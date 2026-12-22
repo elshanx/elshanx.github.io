@@ -1,0 +1,51 @@
+---
+interface Props {
+  href: string
+  label: string
+  name?: string
+}
+
+const { href, label, name } = Astro.props
+---
+
+<a class="link out" href={href} target="_blank" rel="noopener" data-done="Opening…" aria-label={name}>
+  <span data-label>{label}</span>
+  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+    <path d="M2 10 10 2M3.5 2H10v6.5"></path>
+    <path class="next" d="M2 10 10 2M3.5 2H10v6.5"></path>
+  </svg>
+</a>
+
+<style>
+  .out {
+    white-space: nowrap;
+  }
+
+  svg {
+    display: inline-block;
+    margin-left: 6px;
+    overflow: hidden;
+  }
+
+  .next {
+    transform: translate(-13px, 13px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      transition: transform 420ms var(--ease);
+    }
+
+    .next {
+      transition-delay: 60ms;
+    }
+  }
+
+  .out:is(:hover, :focus-visible, [data-active]) path {
+    transform: translate(13px, -13px);
+  }
+
+  .out:is(:hover, :focus-visible, [data-active]) .next {
+    transform: none;
+  }
+</style>

@@ -76,9 +76,6 @@ export interface Hobby {
   lead: string
   name: string
   end: string
-  note: string
-  hz: number
-  link?: { label: string; href: string }
 }
 
 export interface CaseSection {

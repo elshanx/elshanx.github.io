@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
+import OutLink from '../OutLink.astro'
 import SectionHead from './SectionHead.astro'
 import ScrollShot from '../ScrollShot.astro'
 import { image, webp } from '../../assets/images.ts'
@@ -21,7 +22,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
 
 <section id="own-work" class="section" aria-labelledby="own-title">
   <SectionHead id="own-title" title="Things I build for myself">
-    {github && <a class="link" href={github.href} target="_blank" rel="noopener" data-done="Opening…"><span data-label>More on GitHub</span></a>}
+    {github && <OutLink href={github.href} label="More on GitHub" />}
   </SectionHead>
   <div class="grid">
     {

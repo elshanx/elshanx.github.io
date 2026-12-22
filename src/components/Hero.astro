@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site.ts'
 import { telHref, whatsappUrl } from '../lib/contact.ts'
+import OutLink from './OutLink.astro'
 import RisingWords from './RisingWords.astro'
 ---
 
@@ -10,7 +11,7 @@ import RisingWords from './RisingWords.astro'
   </h1>
   <p class="act">
     <a class="btn" href={telHref(site.phone.digits)} data-done="Calling…"><span data-label>Call {site.phone.display}</span></a>
-    <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener" data-done="Opening…"><span data-label>WhatsApp</span></a>
+    <OutLink href={whatsappUrl(site.phone.digits)} label="WhatsApp" />
   </p>
   <p class="intro">{site.intro}</p>
 </section>
