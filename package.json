@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "pages": "sh scripts/pages.sh",
     "check": "astro check",
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.ts\"",
