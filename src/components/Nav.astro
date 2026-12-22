@@ -18,7 +18,7 @@ const suffix = site.handle.slice(first.length)
 
 <header class="bar" lang={Astro.props.lang}>
   <a class="mark" href="/" aria-label={`${site.fullName}, home`}>
-    {first}<span class="swap out" aria-hidden="true"><span>{suffix}</span></span><span class="swap in" aria-hidden="true"><span>&nbsp;{last}</span></span>
+    {first}<span class="swap out" aria-hidden="true"><span data-text={suffix} /></span><span class="swap in" aria-hidden="true"><span data-text={`\u00a0${last}`} /></span>
   </a>
   <nav aria-label="Main">
     <ul>
@@ -52,6 +52,10 @@ const suffix = site.handle.slice(first.length)
     font-size: 1.125rem;
     letter-spacing: -0.02em;
     white-space: nowrap;
+  }
+
+  .swap > span::before {
+    content: attr(data-text);
   }
 
   .swap {
@@ -131,7 +135,11 @@ const suffix = site.handle.slice(first.length)
 
     ul {
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    nav a {
+      font-size: clamp(0.75rem, 3.7vw, var(--small));
     }
   }
 </style>

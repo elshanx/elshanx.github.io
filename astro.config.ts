@@ -5,6 +5,7 @@ import { siteUrl } from './src/lib/site-url.ts'
 
 export default defineConfig({
   site: siteUrl(process.env),
+  build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   integrations: [
     sitemap({

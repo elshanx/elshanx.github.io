@@ -1,0 +1,125 @@
+.prose :is(.flow, .roadmap) {
+  --pin: 14px;
+  margin: 2.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .flow ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose :is(.flow, .roadmap) li {
+  position: relative;
+  margin: 0;
+}
+
+.prose .flow li {
+  padding: 32px 20px 0 0;
+  line-height: 1.35;
+}
+
+.prose :is(.flow, .roadmap) li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pin);
+  height: var(--pin);
+  background: var(--ink);
+}
+
+.prose :is(.flow, .roadmap) li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--pin) / 2 - 1.5px);
+  left: var(--pin);
+  width: calc(100% - var(--pin));
+  height: 3px;
+  background: var(--ink);
+}
+
+.prose :is(.flow, .roadmap) :is(small, .when) {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.prose .flow figcaption {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.prose .roadmap li {
+  padding: 0 0 40px 44px;
+}
+
+.prose .roadmap li:last-child {
+  padding-bottom: 0;
+}
+
+.prose .roadmap li::before {
+  top: 0.4em;
+}
+
+.prose .roadmap li:not(:last-child)::after {
+  top: calc(0.4em + var(--pin));
+  left: calc(var(--pin) / 2 - 1.5px);
+  width: 3px;
+  height: calc(100% - var(--pin));
+}
+
+.prose .roadmap p {
+  margin: 0;
+}
+
+.prose .roadmap .stage {
+  font-size: var(--statement);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.prose .roadmap .stage + p {
+  margin-top: 8px;
+}
+
+.prose .roadmap li:is([data-state='now'], [data-state='next'])::before {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.prose .roadmap li[data-state='next']::before {
+  box-shadow: inset 0 0 0 3px var(--rule-color);
+}
+
+.prose .roadmap li:is([data-state='now'], [data-state='next'])::after {
+  background: var(--rule-color);
+}
+
+@media (max-width: 767px) {
+  .prose .flow ol {
+    grid-auto-flow: row;
+  }
+
+  .prose .flow li {
+    padding: 0 0 28px 36px;
+  }
+
+  .prose .flow li::before {
+    top: 0.3em;
+  }
+
+  .prose .flow li:not(:last-child)::after {
+    top: calc(0.3em + var(--pin));
+    left: calc(var(--pin) / 2 - 1.5px);
+    width: 3px;
+    height: calc(100% - var(--pin));
+  }
+}

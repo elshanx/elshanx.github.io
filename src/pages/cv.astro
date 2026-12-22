@@ -1,11 +1,16 @@
 ---
-import { cvSummary } from '../data/experience.ts'
+import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
+import { profileSchema, withBreadcrumbs } from '../lib/page-schema.ts'
+import { requireSite } from '../lib/site-url.ts'
 import CvBody from '../components/cv/CvBody.astro'
 import '../styles/cv-print.css'
+
+const { origin } = requireSite(Astro.site)
+const schema = withBreadcrumbs(profileSchema(site, origin), [{ name: 'CV', path: '/cv/' }], origin)
 ---
 
-<Base title="CV · Elshan Alkhabaz" description={cvSummary}>
+<Base title="CV · Elshan Alkhabaz, senior software engineer" description="CV of Elshan Alkhabaz, senior software engineer in Baku. Six years of front-end, five in banking, with React, Angular and TypeScript." schema={schema}>
   <script is:inline>
     if (sessionStorage.getItem('expand')) {
       sessionStorage.removeItem('expand')
