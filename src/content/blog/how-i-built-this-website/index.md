@@ -1,6 +1,6 @@
 ---
-title: "How I built this website: 133 commits and one dead horse"
-description: "A chess knight that lived for 66 minutes, a 3D laptop nobody will ever see, and a front-end processor that makes no sense. How this site was made."
+title: "How I built this website (and killed a horse)"
+description: "How my portfolio got made: the version that looked like someone else's site, the chess knight I replaced with a processor, and a bug that took four tries."
 date: 2026-12-22T09:02:00Z
 topic: Front-end
 tags: [Astro, portfolio website, Motion, TypeScript, Claude Code, web design]
@@ -8,59 +8,30 @@ lang: en
 draft: false
 ---
 
-At 00:55 on a Monday morning, I made the buttons on this site magnetic. They move a little toward your mouse. At 00:56 I decided that they moved too much. At 00:57 I decided it again.
+Late one night I decided the buttons on this site should be magnetic, so they'd lean a little toward your mouse. It was too much, so I turned it down, and then I turned it down again. They move two pixels now. I doubt anyone has noticed, but that's more or less how the whole site got made.
 
-They now move 2 pixels. Nobody has ever noticed. You can go and check, I will wait.
+## It almost looked like someone else's site
 
-This is how the whole site was made. It took one week and 133 commits, and 86 of those were on the same Monday.
+I started by collecting portfolios I liked and asking Claude for something calm in that direction. What came back was basically [Brittany Chiang's site](https://brittanychiang.com). If you've ever googled developer portfolios you've seen it, or one of the many copies of it. It's a great site, but it's hers, so I threw that version out.
 
-## The first version was somebody else's website
+What I went with was a black page with a few bright things on it. The plan even said there would be no light theme. Less than a week later I made the [home page](/) turn white halfway down, so don't trust my plans.
 
-I collected nine sites that I liked and asked for something calm. The first mockup was calm. It was also [Brittany Chiang's website](https://brittanychiang.com).
+## Claude wrote most of it
 
-If you have ever searched for "developer portfolio", you know it. It is so good that a large part of the internet is a copy of it. I did not want to be number forty thousand, so that mockup went in the bin.
-
-The second idea was a dark room with a few lit things in it. It had one strict rule in the plan: no light theme, the site is dark only.
-
-Scroll down the [home page](/) past my work history and it turns completely white. The rule lasted six days.
-
-## Who did the typing
-
-Claude wrote most of the code. I did the part where you say "no".
-
-It is a real job. I ask for three versions of a section, pick one, take a piece of another, and then remove half of what is left. Some things that you will never see:
-
-1. A 3D laptop in the first screen that you could turn with your mouse. It was removed after three days.
-2. A big photo of my face. It went ten minutes after the laptop.
-3. A page that opened by growing out of a card. I tried it on every project and removed it 18 minutes later. The [CV](/cv/) card still does it.
-
-If you want to know what I like, look at the site. If you want to know what I am like, look at the git log.
+I mostly asked for a few versions of something, picked one, and then asked for half of it to be taken out. A lot got taken out. There was a 3D laptop at the top that you could spin around with your mouse, and it lasted a few days. There was a big photo of me, which is also gone. For a while the project pages opened by growing out of their cards, and the only place that still happens is the card for [my CV](/cv/).
 
 ## The horse
 
-There was an empty space above the footer. I play chess, so a knight walked across it while you scrolled, square by square, all the way down.
+I play chess, so at some point there was a knight that jumped its way down the page as you scrolled, right above the footer. It was there for one evening before I asked for something else.
 
-It lived for 66 minutes.
+One of the other ideas had a bunch of wires going into a box, and to me it looked like a processor. So I asked what a processor made just for front-end would look like. It doesn't make any sense, and I knew that when I asked, but I liked it and it's what you'll see there now. Every tool gets its own small chip, and the big one has my name on it.
 
-It was pretty, and I asked for something else. One of the new ideas had a lot of wires going into a box. It looked like a processor. I wondered what a processor would look like if it was made only for front-end. This makes no sense, a processor does not care about your CSS. I wrote "it's absurd, but yeah, let's try it".
+## The bug that wouldn't go away
 
-It is there now. Fourteen small chips with names like React and TypeScript send power into one big chip with my name on it, and then into the footer. There is a test that checks that no two wires touch. I have shipped things with less testing than this drawing.
+If you reloaded the page while you were down at my work history, it flashed for a split second. We fixed it three times and it still flashed, so I put it in the backlog and moved on to other things. When I came back to it I gave Claude a few minutes and said we'd drop it if that didn't work. That was the time it worked.
 
-## The flash
+## What it runs on
 
-If you scrolled down and pressed reload, the work history blinked for a moment. You had to look for it. I looked for it a lot.
+It's built with [Astro](https://astro.build), which turns everything into plain HTML. [Motion](https://motion.dev) and [Lenis](https://github.com/darkroomengineering/lenis) handle the animations and the smooth scrolling. It's hosted on GitHub Pages, so it costs me nothing and there's no server to look after. The code is [on GitHub](https://github.com/elshanx/elshanx.github.io) if you want to look around.
 
-It took four fixes on two days. The first three were very logical and did not work. Before the last one I gave it a deadline: a few minutes, and if it still blinks, it goes to the backlog and we all move on with our lives.
-
-It stopped blinking. Nobody will ever thank me for this, because there is nothing to see.
-
-## The boring part, which is the good part
-
-- [Astro](https://astro.build) makes plain HTML files. There is no React here.
-- [Motion](https://motion.dev) and [Lenis](https://github.com/darkroomengineering/lenis) do the movement and the smooth scroll. The animations are small TypeScript files.
-- All the JavaScript on the site is about 45 KB compressed.
-- GitHub Pages hosts it for free. I have no server, so nothing can wake me up at night except the buttons.
-
-The [code is public](https://github.com/elshanx/elshanx.github.io), including all 133 commits. If you find the one from 00:57, please say nothing.
-
-I will write here on Sundays. Two more posts are up already: [the tools I use every day](/blog/tools-i-use-every-day/), one of which talks like an aircraft manual, and [how this site told AI agents that I have zero years of experience](/blog/blank-for-ai-agents/).
+I'm going to try to post here every Sunday. If you want something to read before that, I also wrote about [the tools I use every day](/blog/tools-i-use-every-day/) and about [the time this site told AI agents I have zero years of experience](/blog/blank-for-ai-agents/).

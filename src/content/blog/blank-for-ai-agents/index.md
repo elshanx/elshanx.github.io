@@ -1,6 +1,6 @@
 ---
 title: "My website told AI agents I have 0 years of experience"
-description: "My scroll animations started at opacity 0. People saw a nice fade. AI agents saw a black page and a row of zeros. Here is the CSS that fixed it."
+description: "My scroll animations started at opacity 0, so anything that didn't scroll saw a black page and a row of zeros. Here's the CSS that fixed it."
 date: 2026-12-22T09:00:00Z
 topic: Front-end
 tags: [AI agents, CSS animations, scroll-driven animations, IntersectionObserver, web accessibility, technical SEO]
@@ -8,25 +8,17 @@ lang: en
 draft: false
 ---
 
-I have six years of experience. My website told every robot that visited that I have zero.
+I have six years of experience, and for a while my website was telling AI agents that I have zero. It said so in huge numbers, too: zero years building for the web, zero years in banking.
 
-It said so in very large numbers. Zero years building for the web. Zero years in banking. 0+ modules, and I would like to point out the plus.
+If you were a person you'd never see it. As you scroll down, the sections fade in and the numbers count up from 0, which is a pretty normal effect. But some AI agents don't scroll. They open the page, take one big screenshot and leave, and in that screenshot I had a headline, a lot of black, and a row of zeros.
 
-People never saw this. When a person scrolls, my sections fade in and the numbers count up from 0. It is a nice effect. I was proud of it.
+## Why it happened
 
-But some AI agents do not scroll. They open the page, take one picture of all of it and leave. They got my headline, a long black void, and the zeros. As a portfolio it was a strong artistic statement.
+The text was always in the HTML, so a crawler that only reads the source was fine. The problem was anything that runs JavaScript like a browser but doesn't scroll like a person. To see what they see, I opened the page, didn't touch anything, and looked for elements that were nearly invisible. There were dozens.
 
-## The text was there the whole time
+Lighthouse didn't catch it either. It has a category for AI agents now, and I had 100 in it the whole time.
 
-A crawler that reads only the HTML had no problem. All the words were in the file. A script hid them later.
-
-The victims were in the middle: tools that run JavaScript like a browser and then do not scroll like a person. To check, I opened my page, kept my hands off the mouse, and listed every element that was close to invisible.
-
-Lighthouse did not warn me. It has a category for agents now, and it gave my void 100 out of 100.
-
-## How to hide a website from robots
-
-This is what I had. It is very common:
+This is roughly what I had, and I think most sites with scroll animations have something like it:
 
 ```css
 .reveal {
@@ -41,11 +33,11 @@ This is what I had. It is very common:
 }
 ```
 
-Read it as a contract. The text is invisible until further notice. If the script never sends the notice, that is your website now.
+The text stays hidden until a script says otherwise, so if the script never gets there, neither does the text.
 
-## How to stop
+## The fix
 
-Turn it around. The finished page is the normal state, and the effect exists only while it plays:
+I flipped it. The finished page is the default now, and the animation only exists while it's playing:
 
 ```css
 .reveal.is-in {
@@ -60,21 +52,21 @@ Turn it around. The finished page is the normal state, and the effect exists onl
 }
 ```
 
-An `IntersectionObserver` adds the class when a section touches the bottom edge of the screen. Until then the section sits below the screen, fully visible, with nobody looking at it. You see the same movement as before. The robot sees a page.
+An `IntersectionObserver` adds the class when a section reaches the bottom edge of the screen. Before that the section is just sitting there, visible, but you can't see it because you haven't scrolled to it yet. It looks the same as before if you're a person. The numbers work the same way: the real one is in the HTML, and the counting only starts when you get there.
 
-The numbers work the same way now. The real one is in the HTML, and the count from 0 starts only when you are there to enjoy it.
+## A few other things I ran into
 
-## Three more ways to disappear
+Images with `loading="lazy"` stay empty if nobody scrolls near them, so on bigger screens I now load the rest a second after the page is ready.
 
-1. Pictures with `loading="lazy"` stay empty until somebody scrolls near them. On wide screens I now load the rest one second after the page is done.
-2. CSS can do this without any JavaScript. `animation-timeline: view()` holds the first keyframe while the element is below the screen, so `opacity: 0` there gives you the same void, natively. [Firefox 159 added support](https://www.firefox.com/en-US/firefox/159.0/releasenotes/), it [works in all the major browsers now](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline), and I expect many beautiful black pages.
-3. Opacities multiply. I had a card at 0.3 with a label at 0.6 inside it. The label came out at 0.18. No line of CSS admitted to this.
+You can get the same problem with no JavaScript at all. With `animation-timeline: view()`, the first keyframe is held while the element is still below the screen, so starting from `opacity: 0` hides it. [Firefox supports it now too](https://www.firefox.com/en-US/firefox/159.0/releasenotes/), so I expect we'll see more of this.
 
-One part still needs a scroll. My work history moves sideways while you scroll down, so a robot meets my first job and has to read the HTML for the others. We are still negotiating.
+Also, opacity multiplies, which I somehow forgot. I had a faded label inside a faded card, and it came out almost invisible even though both values looked fine on their own.
 
-## Check if you exist
+I didn't fix everything. My work history moves sideways as you scroll, so a screenshot still only gets the first job, and the rest has to come from the HTML.
 
-Open your site, do not scroll, and paste this in the console:
+## Checking your own site
+
+Open your page, don't scroll, and paste this into the console:
 
 ```js
 [...document.querySelectorAll('main *')].filter(
@@ -82,6 +74,4 @@ Open your site, do not scroll, and paste this in the console:
 )
 ```
 
-An empty list means that robots can see you. Mine had 38 elements in it. Now it has five, and those are small lines that appear when you point at a hobby.
-
-I have experience again. All six years came back at once.
+If the list is empty you're fine. Mine still has a few things in it, but they're small notes that only show up when you hover over a hobby, and I can live with that.
