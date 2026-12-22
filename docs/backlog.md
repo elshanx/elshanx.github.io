@@ -1,3 +1,2 @@
 # Backlog
-
-- After analytics and the newsletter: apply the fixes from the SEO audit of 22 December 2026 (project lines and bio on the home page, JSON-LD, titles and descriptions, one public job title, CV entries, links to case studies, phone screenshot sizes, card-stack reflow).
+- Update the headline, summary and freelance entry in the Google Docs CV, then replace `public/cv.pdf`. Do not run `pnpm run cv`: it overwrites that file.
