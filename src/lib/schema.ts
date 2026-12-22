@@ -1,6 +1,6 @@
 import type { PostData, Site } from './types.ts'
 
-type Schema = Record<string, unknown>
+export type Schema = Record<string, unknown>
 
 const COUNTRY_CODE = 'AZ'
 
@@ -8,14 +8,23 @@ export function jsonLd(data: Schema): string {
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
 
-const personId = (origin: string): string => `${origin}/#person`
+export const personId = (origin: string): string => `${origin}/#person`
 
-export function homeSchema(site: Site, origin: string): Schema {
+export function homeSchema(site: Site, origin: string, image: string): Schema {
   const telephone = `+${site.phone.digits}`
   const address = { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: COUNTRY_CODE }
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        url: `${origin}/`,
+        name: site.fullName,
+        alternateName: site.handle,
+        inLanguage: 'en',
+        publisher: { '@id': personId(origin) },
+      },
       {
         '@type': 'Person',
         '@id': personId(origin),
@@ -24,6 +33,7 @@ export function homeSchema(site: Site, origin: string): Schema {
         telephone,
         email: site.email,
         url: `${origin}/`,
+        image,
         address,
         sameAs: site.links.map(({ href }) => href).filter((href) => href.startsWith('https://')),
       },
@@ -33,6 +43,7 @@ export function homeSchema(site: Site, origin: string): Schema {
         name: `${site.fullName}, ${site.role.toLowerCase()}`,
         description: site.intro,
         url: `${origin}/`,
+        image,
         telephone,
         email: site.email,
         address,
@@ -45,6 +56,7 @@ export function homeSchema(site: Site, origin: string): Schema {
 
 export function postSchema(post: PostData, url: string, site: Site, origin: string, image: string): Schema {
   const datePublished = post.date.toISOString()
+  const person = { '@type': 'Person', '@id': personId(origin), name: site.fullName, url: `${origin}/` }
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -56,6 +68,8 @@ export function postSchema(post: PostData, url: string, site: Site, origin: stri
     url,
     mainEntityOfPage: url,
     image,
-    author: { '@type': 'Person', '@id': personId(origin), name: site.fullName, url: `${origin}/` },
+    author: person,
+    publisher: person,
+    isPartOf: { '@id': `${origin}/blog/#blog` },
   }
 }

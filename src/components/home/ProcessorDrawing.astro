@@ -1,0 +1,116 @@
+---
+import { markings } from '../../data/processor.ts'
+import { CHIP_ON, processor } from '../../lib/processor.ts'
+import type { ChipLayout } from '../../lib/processor.ts'
+import { site } from '../../data/site.ts'
+
+interface Props {
+  layout: ChipLayout
+  textSize: number
+  nameSize: number
+  vertical?: boolean
+}
+
+const { layout, textSize, nameSize, vertical = false } = Astro.props
+const { width, height, chip, pinY } = layout
+const { inputs, outputs, legs } = processor(layout)
+const wires = [...inputs, ...outputs]
+const line = textSize * 1.55
+const pad = textSize * 1.7
+const lastLine = chip.y + chip.height - pad
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} data-processor>
+  {wires.map(({ path }) => <path class="track" d={path} />)}
+  {wires.map(({ path, start, end }) => <path class="wire" d={path} pathLength="1" data-start={start} data-end={end} />)}
+  {
+    inputs.map(({ tool, x, start }) => (
+      <g class="pin on" data-at={start}>
+        <rect x={x - 7} y={pinY - 7} width="14" height="14" />
+        {vertical ? (
+          <text transform={`translate(${x + 5} ${pinY - 18}) rotate(-90)`}>{tool}</text>
+        ) : (
+          <text x={x} y={pinY - 24} text-anchor="middle">{tool}</text>
+        )}
+      </g>
+    ))
+  }
+  <g class="chip on" data-at={CHIP_ON}>
+    {legs.map(({ x, y }) => <rect x={x} y={y} width="12" height="12" />)}
+    <rect x={chip.x} y={chip.y} width={chip.width} height={chip.height} rx="3" />
+    <circle cx={chip.x + chip.width - pad} cy={chip.y + pad} r={textSize * 0.42} />
+    <text class="name" x={chip.x + pad} y={lastLine - 3 * line} font-size={nameSize}>{site.handle}</text>
+    {markings.map((marking, index) => <text class="marking" x={chip.x + pad} y={lastLine - (2 - index) * line + 2} font-size={textSize}>{marking}</text>)}
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    --idle: color-mix(in srgb, var(--ink) 11%, var(--bg));
+  }
+
+  .track,
+  .wire {
+    fill: none;
+    stroke: var(--idle);
+    stroke-width: 3;
+  }
+
+  .wire {
+    stroke: #000;
+  }
+
+  .pin rect {
+    fill: var(--bg);
+    stroke: color-mix(in srgb, var(--ink) 20%, var(--bg));
+    stroke-width: 3;
+    transition:
+      fill 300ms,
+      stroke 300ms;
+  }
+
+  .pin text {
+    fill: var(--muted);
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    transition: fill 400ms;
+  }
+
+  .pin.on rect {
+    fill: #000;
+    stroke: #000;
+  }
+
+  .pin.on text {
+    fill: var(--ink);
+  }
+
+  .chip rect {
+    fill: var(--idle);
+    transition: fill 500ms;
+  }
+
+  .chip.on rect {
+    fill: #000;
+  }
+
+  .chip :is(circle, text) {
+    fill: #fff;
+  }
+
+  .name {
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+
+  .marking {
+    font-family: var(--mono);
+    letter-spacing: -0.02em;
+  }
+
+  .chip.on .marking {
+    fill: #a8a8a8;
+  }
+</style>

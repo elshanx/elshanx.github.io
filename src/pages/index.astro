@@ -1,9 +1,10 @@
 ---
+import { cardImage, image } from '../assets/images.ts'
 import Contact from '../components/home/Contact.astro'
 import Experience from '../components/home/Experience.astro'
 import FreeTime from '../components/home/FreeTime.astro'
-import KnightPath from '../components/home/KnightPath.astro'
 import OwnWork from '../components/home/OwnWork.astro'
+import Processor from '../components/home/Processor.astro'
 import Recommendations from '../components/home/Recommendations.astro'
 import Stats from '../components/home/Stats.astro'
 import Ticker from '../components/home/Ticker.astro'
@@ -16,6 +17,9 @@ import Base from '../layouts/Base.astro'
 import { homeSchema } from '../lib/schema.ts'
 import { requireSite } from '../lib/site-url.ts'
 
+const { origin } = requireSite(Astro.site)
+const card = new URL(await cardImage(image('og/home.png')), origin).href
+
 const skips = [
   { href: '#experience', label: 'Experience' },
   { href: '#work', label: 'Client work' },
@@ -27,8 +31,8 @@ const skips = [
 
 <Base
   title="Elshan Alkhabaz, senior software engineer in Baku"
-  description="Senior software engineer in Baku. I build micro frontends, design systems and web apps for banks, and websites for clients."
-  schema={homeSchema(site, requireSite(Astro.site).origin)}
+  description="Senior software engineer in Baku, Azerbaijan. I build systems that banks use every day: micro frontends, design systems and complex web apps."
+  schema={homeSchema(site, origin, card)}
   skips={skips}
 >
   <Hero />
@@ -41,6 +45,6 @@ const skips = [
   <OwnWork />
   <Writing />
   <FreeTime />
-  <KnightPath />
+  <Processor />
   <Contact />
 </Base>

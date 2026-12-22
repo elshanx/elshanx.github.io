@@ -1,9 +1,12 @@
 ---
-import { image } from '../../assets/images.ts'
+import { cardImage, image } from '../../assets/images.ts'
 import CaseIntro from '../../components/CaseIntro.astro'
 import { projects } from '../../data/projects.ts'
+import { site } from '../../data/site.ts'
 import Base from '../../layouts/Base.astro'
+import { projectSchema, withBreadcrumbs } from '../../lib/page-schema.ts'
 import { nextProject } from '../../lib/projects.ts'
+import { requireSite } from '../../lib/site-url.ts'
 import type { Project } from '../../lib/types.ts'
 
 export function getStaticPaths(): { params: { slug: string }; props: { project: Project } }[] {
@@ -17,9 +20,16 @@ interface Props {
 const { project } = Astro.props
 const { title, summary, media, sections } = project
 const next = nextProject(project.slug)
+const { origin } = requireSite(Astro.site)
+const card = image(media.video ? 'og/home.png' : media.image)
+const schema = withBreadcrumbs(
+  projectSchema(project, site, origin, new URL(await cardImage(card), origin).href),
+  [{ name: title, path: `/work/${project.slug}/` }],
+  origin,
+)
 ---
 
-<Base title={`${title} case study · Elshan Alkhabaz`} description={summary} ogImage={media.video ? undefined : image(media.image)}>
+<Base title={`${title} case study · Elshan Alkhabaz`} description={summary} ogImage={card} schema={schema}>
   <article>
     <CaseIntro project={project} />
     <div class="section parts">

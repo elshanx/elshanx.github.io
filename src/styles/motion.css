@@ -42,18 +42,8 @@ button {
     animation: none;
   }
 
-  html.reveal-on [data-reveal]:not(.is-in) {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(24px);
-  }
-
-  html.reveal-on [data-reveal].is-in {
-    transition:
-      opacity 900ms var(--ease),
-      filter 900ms var(--ease),
-      transform 900ms var(--ease);
-    transition-delay: calc(var(--i, 0) * 70ms);
+  [data-reveal].is-in {
+    animation: reveal 900ms var(--ease) calc(var(--i, 0) * 70ms) backwards;
   }
 }
 
@@ -65,7 +55,15 @@ button {
 
 @keyframes enter {
   from {
-    opacity: 0;
+    opacity: 0.3;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.3;
+    filter: blur(8px);
     transform: translateY(24px);
   }
 }

@@ -4,16 +4,26 @@ import { image } from '../../assets/images.ts'
 import PostList from '../../components/PostList.astro'
 import RisingWords from '../../components/RisingWords.astro'
 import Base from '../../layouts/Base.astro'
+import { blogSchema } from '../../lib/page-schema.ts'
 import { visiblePosts } from '../../lib/posts.ts'
+import { requireSite } from '../../lib/site-url.ts'
+import { site } from '../../data/site.ts'
 
 const posts = visiblePosts(await getCollection('blog'), import.meta.env.DEV)
+const description = 'Notes by Elshan Alkhabaz, senior software engineer in Baku, on front-end engineering, AI coding tools and what broke while I built things.'
 ---
 
-<Base title="Writing by Elshan Alkhabaz" ogImage={image('og/blog.png')} description="Posts by Elshan Alkhabaz, senior software engineer in Baku, on fast websites for businesses, SEO, and calls and WhatsApp in one tap.">
+<Base
+  title="Writing on front-end and AI tools · Elshan Alkhabaz"
+  description={description}
+  ogImage={image('og/blog.png')}
+  schema={blogSchema(site, requireSite(Astro.site).origin, description)}
+  noindex={posts.length === 0}
+>
   <section class="section blog">
     <header class="head">
       <h1 class="display"><RisingWords text="Writing" /></h1>
-      <p class="lede" data-enter style="--i: 1">Notes on fast websites for businesses, search, and calls and WhatsApp in one tap.</p>
+      <p class="lede" data-enter style="--i: 1">Notes on front-end engineering, AI coding tools and what broke while I built things.</p>
     </header>
     <div class="list">
       <PostList posts={posts} heading="h2" onFirstScreen />

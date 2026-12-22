@@ -7,7 +7,7 @@ import type { PostData } from './types.ts'
 type Node = Record<string, unknown>
 
 const origin = 'https://example.com'
-const graph = (): Node[] => homeSchema(site, origin)['@graph'] as Node[]
+const graph = (): Node[] => homeSchema(site, origin, `${origin}/og.jpg`)['@graph'] as Node[]
 const byType = (type: string): Node | undefined => graph().find((node) => node['@type'] === type)
 const post: PostData = {
   title: 'Bir sayt, üç dil',

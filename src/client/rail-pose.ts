@@ -33,7 +33,6 @@ export function poseRail(pin: HTMLElement): void {
   rest.forEach((card, index) => {
     const arrive = ease(clamp((shrink - 0.5 - index * 0.05) / 0.25))
     card.style.translate = `${(1 - arrive) * 60}vw 0`
-    card.style.opacity = String(arrive)
   })
   rail.style.transform = `translateX(${-slide * cards[cards.length - 1].offsetLeft}px)`
   cards.forEach((card, index) => {
