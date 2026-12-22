@@ -86,26 +86,6 @@ import { whatsappUrl } from '../../lib/contact.ts'
     font-size: var(--small);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .contact {
-        animation: open linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 75%;
-      }
-    }
-  }
-
-  @keyframes open {
-    from {
-      clip-path: inset(0 11vw 0 round 2px);
-    }
-
-    to {
-      clip-path: inset(0 0 0 round 0);
-    }
-  }
-
   @media (max-width: 767px) {
     .contact {
       grid-template-columns: minmax(0, 1fr);

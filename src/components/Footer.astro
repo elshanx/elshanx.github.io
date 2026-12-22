@@ -2,7 +2,6 @@
 import OutLink from './OutLink.astro'
 import { published } from './published.ts'
 import { site } from '../data/site.ts'
-import { telHref } from '../lib/contact.ts'
 
 interface Props {
   lang?: string
@@ -10,8 +9,6 @@ interface Props {
 
 const profiles = site.links.filter(({ label }) => label !== 'Email')
 const pages = [{ label: 'Résumé', href: '/cv/' }, ...(published.length > 0 ? [{ label: 'RSS', href: '/rss.xml' }] : [])]
-const digits = site.phone.display.split(' ')
-const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
 ---
 
 <footer class="foot closing" lang={Astro.props.lang}>
@@ -24,9 +21,6 @@ const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
       </ul>
     </nav>
   </div>
-  <a class="number" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`} data-done="Calling…" data-reveal>
-    <span data-label><span>{lines[0]}</span> <span>{lines[1]}</span></span>
-  </a>
   <div class="end">
     <p>{site.fullName}, {new Date().getFullYear()}</p>
     <p>{site.city}, {site.country} <time data-zone="Asia/Baku"></time></p>
@@ -42,7 +36,6 @@ const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
   .foot {
     margin-top: -1px;
     padding: clamp(72px, 8vw, 128px) var(--edge) 28px;
-    overflow: hidden;
   }
 
   .ways {
@@ -62,18 +55,6 @@ const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
     display: flex;
     flex-wrap: wrap;
     gap: 16px clamp(16px, 2.2vw, 32px);
-  }
-
-  .number {
-    display: block;
-    margin-top: clamp(56px, 7vw, 112px);
-    font-family: var(--mono);
-    font-size: calc((100vw - 2 * var(--edge)) / 9.3);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
   }
 
   .end {
@@ -100,14 +81,6 @@ const lines = [digits.slice(0, 2).join(' '), digits.slice(2).join(' ')]
   }
 
   @media (max-width: 767px) {
-    .number {
-      font-size: calc((100vw - 2 * var(--edge)) / 5);
-    }
-
-    .number [data-label] > span {
-      display: block;
-    }
-
     .end {
       grid-template-columns: 1fr auto;
     }
