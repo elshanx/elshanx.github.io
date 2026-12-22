@@ -63,7 +63,6 @@ const { figure, range, title, role, summary } = Astro.props
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 2px currentColor;
     clip-path: inset(100% 0 0 0);
-    transition: clip-path 900ms var(--ease);
   }
 
   .label {
@@ -73,6 +72,13 @@ const { figure, range, title, role, summary } = Astro.props
     text-transform: uppercase;
     letter-spacing: 0.02em;
     opacity: 0;
+  }
+
+  :global([data-settled]) .figure {
+    transition: clip-path 900ms var(--ease);
+  }
+
+  :global([data-settled]) .label {
     transition: opacity 600ms var(--ease) 300ms;
   }
 
@@ -142,6 +148,9 @@ const { figure, range, title, role, summary } = Astro.props
     .label {
       clip-path: none;
       opacity: 1;
+    }
+
+    :global([data-settled]) :is(.figure, .label) {
       transition: none;
     }
   }
