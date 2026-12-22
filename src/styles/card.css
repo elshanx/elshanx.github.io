@@ -47,10 +47,15 @@ body {
   color: #8a8a8a;
 }
 
+.blog .headline {
+  margin-top: 40px;
+  white-space: nowrap;
+}
+
 .title .headline {
   max-width: 1040px;
   font-family: var(--font);
-  font-size: 92px;
+  font-size: 88px;
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.04em;

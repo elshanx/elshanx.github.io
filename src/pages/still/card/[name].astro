@@ -3,6 +3,7 @@ import '@fontsource-variable/geist'
 import '../../../styles/tokens.css'
 import '../../../styles/card.css'
 import { image } from '../../../assets/images.ts'
+import CardWires from '../../../components/CardWires.astro'
 import { published } from '../../../components/published.ts'
 import ProcessorDrawing from '../../../components/home/ProcessorDrawing.astro'
 import { cards, postCard, postCardName } from '../../../data/cards.ts'
@@ -34,6 +35,7 @@ const { layout, headline, line, address, picture } = Astro.props
     <main class:list={['card', layout]}>
       {picture && <img src={image(picture).src} alt="" />}
       {layout === 'board' && <div class="drawing"><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>}
+      {(layout === 'blog' || layout === 'title') && <CardWires />}
       <p class="headline">{layout === 'board' ? headline.split(' ').map((word) => <span>{word}</span>) : headline}</p>
       <p class="line">
         {line}

@@ -1,0 +1,43 @@
+---
+import { box, route } from '../lib/route.ts'
+
+const COUNT = 9
+const GAP = 13
+const TOP = 352
+const LEFT = 64
+const RIGHT = 1136
+const wires = Array.from({ length: COUNT }, (_, index) => {
+  const y = TOP + index * GAP
+  const x = RIGHT - index * GAP * 3
+  return { path: route([[LEFT, y], [x, y], [x, 640]], 18), pin: box(LEFT - 4, y - 4, 8, 8), lit: index % 3 === 1 }
+})
+---
+
+<svg viewBox="0 0 1200 630" aria-hidden="true">
+  {wires.map(({ path, pin, lit }) => <g class:list={{ lit }}><path class="wire" d={path} /><path class="pin" d={pin} /></g>)}
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .wire {
+    fill: none;
+    stroke: #4a4a4a;
+    stroke-width: 2.5;
+  }
+
+  .pin {
+    fill: #4a4a4a;
+  }
+
+  .lit .wire {
+    stroke: #fff;
+  }
+
+  .lit .pin {
+    fill: #fff;
+  }
+</style>
