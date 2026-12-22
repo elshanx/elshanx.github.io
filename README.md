@@ -14,7 +14,7 @@ My portfolio: client websites, my own projects, work history and a blog. It is a
 
 ## Built with
 
-| | |
+| Tool | Used for |
 |---|---|
 | [Astro](https://astro.build) | Static pages, image optimization, sitemap and RSS |
 | [TypeScript](https://www.typescriptlang.org) | Strict types for the content and the browser scripts |
