@@ -32,7 +32,7 @@ test('pet projects link to their source code', () => {
       ['devclean', 'https://github.com/elshanx/devclean'],
       ['az-jobs-mcp', 'https://github.com/elshanx/az-jobs-mcp'],
       ['chronosphere', 'https://github.com/elshanx/chronosphere'],
-      ['portfolio', 'https://github.com/elshanx/portfolio'],
+      ['portfolio', 'https://github.com/elshanx/elshanx.github.io'],
     ],
   )
 })

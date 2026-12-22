@@ -39,7 +39,7 @@ export const repos: PetProject[] = [
   },
   {
     name: 'portfolio',
-    href: 'https://github.com/elshanx/portfolio',
+    href: 'https://github.com/elshanx/elshanx.github.io',
     summary: 'This website: a static site with scroll animations, a blog and this CV page.',
     stack: 'Astro, TypeScript, Motion',
   },
