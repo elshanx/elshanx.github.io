@@ -7,7 +7,7 @@ My portfolio: client websites, my own projects, work history and a blog. It is a
 **[Open the site](https://elshanx.github.io)** · [CV](https://elshanx.github.io/cv/) · [LinkedIn](https://www.linkedin.com/in/elshanx/)
 
 <a href="https://elshanx.github.io/#work">
-  <img src="docs/readme/work.jpg" alt="The client work wall: six columns of website screenshots, desktop and phone">
+  <img src="docs/readme/work.jpg" alt="The client work wall: five columns of website screenshots, desktop and phone">
 </a>
 
 ## Built with
