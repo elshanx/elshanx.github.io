@@ -6,7 +6,7 @@ import { homeSchema, jsonLd } from './schema.ts'
 type Node = Record<string, unknown>
 
 const origin = 'https://example.com'
-const graph = (): Node[] => homeSchema(site, origin, `${origin}/og.jpg`, ['React'])['@graph'] as Node[]
+const graph = (): Node[] => homeSchema(site, origin, { card: `${origin}/og.jpg`, portrait: `${origin}/me.jpg` }, ['React'])['@graph'] as Node[]
 const byType = (type: string): Node | undefined => graph().find((node) => node['@type'] === type)
 
 test('json-ld cannot close its script tag', () => {

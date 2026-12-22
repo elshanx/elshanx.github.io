@@ -1,5 +1,5 @@
 ---
-import { cardImage, image } from '../assets/images.ts'
+import { cardImage, image, webp } from '../assets/images.ts'
 import Contact from '../components/home/Contact.astro'
 import Experience from '../components/home/Experience.astro'
 import FreeTime from '../components/home/FreeTime.astro'
@@ -23,7 +23,8 @@ import { requireSite } from '../lib/site-url.ts'
 
 const { origin } = requireSite(Astro.site)
 const card = new URL(await cardImage(image('og/home.png')), origin).href
-const home = homeSchema(site, origin, card, skills)
+const portrait = new URL(await webp('portrait.jpg', 800), origin).href
+const home = homeSchema(site, origin, { card, portrait }, skills)
 const schema = { ...home, '@graph': [...(home['@graph'] as Schema[]), ...codeSchema([...tools, ...repos], site, origin)] }
 
 const skips = [

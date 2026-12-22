@@ -1,19 +1,26 @@
 ---
 import '@fontsource-variable/geist'
 import '../../../styles/tokens.css'
-import { Image } from 'astro:assets'
+import '../../../styles/card.css'
 import { image } from '../../../assets/images.ts'
-import { cards } from '../../../data/cards.ts'
+import { published } from '../../../components/published.ts'
+import ProcessorDrawing from '../../../components/home/ProcessorDrawing.astro'
+import { cards, postCard, postCardName } from '../../../data/cards.ts'
 import type { Card } from '../../../data/cards.ts'
+import { wideBoard } from '../../../data/processor.ts'
+import { postVersion } from '../../../lib/posts.ts'
 
 type Props = Card
 
 export function getStaticPaths(): { params: { name: string }; props: Props }[] {
   if (import.meta.env.PROD) return []
-  return Object.entries(cards).map(([name, props]) => ({ params: { name }, props }))
+  const posts = published
+    .filter((entry) => postVersion(entry).isOriginal)
+    .map((entry): [string, Card] => [postCardName(postVersion(entry).slug), postCard(entry.data.title)])
+  return [...Object.entries(cards), ...posts].map(([name, props]) => ({ params: { name }, props }))
 }
 
-const { headline, line, picture } = Astro.props
+const { layout, headline, line, address, picture } = Astro.props
 ---
 
 <!doctype html>
@@ -24,92 +31,14 @@ const { headline, line, picture } = Astro.props
     <title>Card: {Astro.params.name}</title>
   </head>
   <body>
-    <main class="card">
-      {
-        picture ? (
-          <img class="picture" src={image(picture).src} alt="" />
-        ) : (
-          <Image class="portrait" src={image('portrait.jpg')} width={630} height={630} densities={[1, 2]} alt="" loading="eager" />
-        )
-      }
-      <p class="headline">{headline.split(' ').map((word) => <span>{word}</span>)}</p>
+    <main class:list={['card', layout]}>
+      {picture && <img src={image(picture).src} alt="" />}
+      {layout === 'board' && <div class="drawing"><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>}
+      <p class="headline">{layout === 'board' ? headline.split(' ').map((word) => <span>{word}</span>) : headline}</p>
       <p class="line">
         {line}
-        <span>elshanx.github.io</span>
+        <span>{address}</span>
       </p>
     </main>
-    <style>
-      body {
-        width: 1200px;
-        height: 630px;
-        margin: 0;
-        overflow: hidden;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font);
-      }
-
-      .card {
-        position: relative;
-        height: 630px;
-        padding: 56px 60px 52px;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .picture {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 1200px;
-        height: 474px;
-        mask-image: linear-gradient(#000 45%, transparent 78%);
-      }
-
-      .card:has(.picture) {
-        justify-content: flex-end;
-        gap: 10px;
-      }
-
-      .portrait {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 630px;
-        height: 630px;
-        filter: grayscale(1) contrast(1.12) brightness(0.92);
-        mask-image: linear-gradient(90deg, transparent, #000 22%);
-      }
-
-      p {
-        position: relative;
-        margin: 0;
-      }
-
-      span {
-        display: block;
-      }
-
-      .headline {
-        font-family: var(--mono);
-        font-size: 112px;
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: -0.06em;
-      }
-
-      .line {
-        padding-left: 4px;
-        font-size: 34px;
-        line-height: 1.3;
-        letter-spacing: -0.02em;
-      }
-
-      .line span {
-        color: #8a8a8a;
-      }
-    </style>
   </body>
 </html>

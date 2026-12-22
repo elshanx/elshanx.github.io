@@ -14,7 +14,7 @@ export function author(site: Site, origin: string): Schema {
   return { '@type': 'Person', '@id': personId(origin), name: site.fullName, jobTitle: site.role, url: `${origin}/` }
 }
 
-export function homeSchema(site: Site, origin: string, image: string, knowsAbout: string[]): Schema {
+export function homeSchema(site: Site, origin: string, images: { card: string; portrait: string }, knowsAbout: string[]): Schema {
   const telephone = `+${site.phone.digits}`
   const address = { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: COUNTRY_CODE }
   return {
@@ -40,7 +40,7 @@ export function homeSchema(site: Site, origin: string, image: string, knowsAbout
         telephone,
         email: site.email,
         url: `${origin}/`,
-        image,
+        image: images.portrait,
         address,
         sameAs: site.links.map(({ href }) => href).filter((href) => href.startsWith('https://')),
       },
@@ -52,7 +52,7 @@ export function homeSchema(site: Site, origin: string, image: string, knowsAbout
         inLanguage: 'en',
         isPartOf: { '@id': `${origin}/#website` },
         mainEntity: { '@id': personId(origin) },
-        primaryImageOfPage: image,
+        primaryImageOfPage: images.card,
       },
     ],
   }

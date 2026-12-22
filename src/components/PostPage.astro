@@ -1,8 +1,9 @@
 ---
 import { render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
-import { cardImage, image } from '../assets/images.ts'
+import { cardImage, hasImage, image } from '../assets/images.ts'
 import { newsletter } from '../data/accounts.ts'
+import { postCardName } from '../data/cards.ts'
 import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
 import NextLink from './NextLink.astro'
@@ -31,7 +32,8 @@ const current = postVersion(entry)
 const next = nextPost(published, current.slug)
 const links = versions.map(postVersion)
 const absolute = (path: string): string => new URL(path, Astro.site).href
-const card = image('og/blog.png')
+const ownCard = `og/${postCardName(current.slug)}.png`
+const card = image(import.meta.env.DEV && !hasImage(ownCard) ? 'og/blog.png' : ownCard)
 const origin = requireSite(Astro.site).origin
 const posting = postSchema(
   { ...entry.data, lang: current.lang },
