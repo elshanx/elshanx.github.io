@@ -2,13 +2,13 @@ import { scroll } from 'motion'
 
 const clamp = (value: number): number => Math.max(0, Math.min(1, value))
 
-function bind(drawing: SVGSVGElement): void {
+function bind(drawing: HTMLElement | SVGSVGElement): void {
   const wires = [...drawing.querySelectorAll<SVGPathElement>('.wire')].map((wire) => ({
     wire,
     start: Number(wire.dataset.start),
     end: Number(wire.dataset.end),
   }))
-  const parts = [...drawing.querySelectorAll<SVGGElement>('[data-at]')].map((part) => ({ part, at: Number(part.dataset.at) }))
+  const parts = [...drawing.querySelectorAll<HTMLElement | SVGGElement>('[data-at]')].map((part) => ({ part, at: Number(part.dataset.at) }))
 
   const show = (progress: number): void => {
     wires.forEach(({ wire, start, end }) => {
@@ -25,5 +25,5 @@ function bind(drawing: SVGSVGElement): void {
 }
 
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  document.querySelectorAll<SVGSVGElement>('[data-processor]').forEach(bind)
+  document.querySelectorAll<HTMLElement | SVGSVGElement>('[data-processor]').forEach(bind)
 }

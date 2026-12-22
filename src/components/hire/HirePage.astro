@@ -1,0 +1,143 @@
+---
+import { image } from '../../assets/images.ts'
+import { site } from '../../data/site.ts'
+import Base from '../../layouts/Base.astro'
+import { telHref, whatsappUrl } from '../../lib/contact.ts'
+import { hireSchema } from '../../lib/hire-schema.ts'
+import { withBreadcrumbs } from '../../lib/page-schema.ts'
+import { requireSite } from '../../lib/site-url.ts'
+import type { HireCopy, PageLang } from '../../lib/types.ts'
+import Contact from '../home/Contact.astro'
+import SectionHead from '../home/SectionHead.astro'
+import RisingWords from '../RisingWords.astro'
+import Offers from './Offers.astro'
+import Steps from './Steps.astro'
+import Systems from './Systems.astro'
+
+interface Props {
+  copy: HireCopy
+  lang: PageLang
+}
+
+const { copy, lang } = Astro.props
+const { origin } = requireSite(Astro.site)
+const english = lang === 'en' ? copy.path : copy.other.path
+const alternates = [
+  { hreflang: lang, href: `${origin}${copy.path}` },
+  { hreflang: copy.other.lang, href: `${origin}${copy.other.path}` },
+  { hreflang: 'x-default', href: `${origin}${english}` },
+]
+const schema = withBreadcrumbs(hireSchema(copy, lang, site, origin), [{ name: copy.headline, path: copy.path }], origin)
+---
+
+<Base title={copy.title} description={copy.description} lang={lang} alternates={alternates} ogImage={image(`og/hire-${lang}.png`)} schema={schema}>
+  <section class="section hero">
+    <h1 class="display"><RisingWords text={copy.headline} /></h1>
+    <div class="under">
+      <p class="intro" data-enter style="--i: 1">{copy.intro}</p>
+      <div data-enter style="--i: 2">
+        <p class="act">
+          <a class="btn" href={whatsappUrl(site.phone.digits, copy.hello)} target="_blank" rel="noopener" data-done={copy.opening}><span data-label>{copy.write}</span></a>
+          <a class="link" href={telHref(site.phone.digits)} data-done={copy.calling}><span data-label>{copy.call} {site.phone.display}</span></a>
+        </p>
+        <p class="muted start">{copy.start}</p>
+        <p><a class="link" href={copy.other.path} hreflang={copy.other.lang} lang={copy.other.lang}>{copy.other.label}</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="examples">
+    <SectionHead id="examples" title={copy.systems.title} />
+    <Systems systems={copy.systems} opening={copy.opening} />
+  </section>
+  <section class="section" aria-labelledby="offers">
+    <SectionHead id="offers" title={copy.offersTitle} />
+    <Offers offers={copy.offers} ask={copy.ask} opening={copy.opening} />
+  </section>
+  <section class="section" aria-labelledby="steps">
+    <SectionHead id="steps" title={copy.stepsTitle} />
+    <Steps steps={copy.steps} />
+  </section>
+  <section class="section questions" aria-labelledby="questions">
+    <SectionHead id="questions" title={copy.questionsTitle} />
+    <dl>
+      {
+        copy.questions.map(({ question, answer }) => (
+          <div data-reveal>
+            <dt>{question}</dt>
+            <dd class="muted">{answer}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+  <Contact lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(72px, 9vw, 144px);
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+  }
+
+  .under,
+  .questions {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .under {
+    margin-top: clamp(48px, 6vw, 96px);
+  }
+
+  .questions {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .intro {
+    max-width: 38rem;
+    font-size: var(--statement);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .start {
+    margin-block: 20px;
+  }
+
+  dl {
+    display: grid;
+    gap: clamp(32px, 3.5vw, 48px);
+  }
+
+  dt {
+    font-size: var(--statement);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  dd {
+    max-width: 40rem;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 767px) {
+    .under,
+    .questions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

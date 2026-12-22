@@ -11,7 +11,7 @@ const writing = published.length > 0 ? [{ href: '/blog/', label: 'Blog', externa
 const profiles = site.links
   .filter(({ label }) => label !== 'Email')
   .map(({ href, label }) => ({ href, label, external: true }))
-const links = [...writing, ...profiles]
+const links = [{ href: '/hire/', label: 'Hire me', external: false }, ...writing, ...profiles]
 const [first, last] = site.fullName.toLowerCase().split(' ')
 const suffix = site.handle.slice(first.length)
 ---
@@ -122,10 +122,11 @@ const suffix = site.handle.slice(first.length)
     font-size: 1rem;
   }
 
-  @media (max-width: 639px) {
+  @media (max-width: 767px) {
     .bar {
       grid-template-columns: 1fr auto;
-      padding-block: 14px 8px;
+      row-gap: 6px;
+      padding-block: 14px 0;
     }
 
     nav {
@@ -138,7 +139,12 @@ const suffix = site.handle.slice(first.length)
       gap: 10px;
     }
 
+    li:last-child {
+      display: none;
+    }
+
     nav a {
+      padding-block: 10px;
       font-size: clamp(0.75rem, 3.7vw, var(--small));
     }
   }

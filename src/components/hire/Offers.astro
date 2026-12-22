@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+import { site } from '../../data/site.ts'
+import { whatsappUrl } from '../../lib/contact.ts'
+import type { Offer } from '../../lib/types.ts'
+import OutLink from '../OutLink.astro'
+
+interface Props {
+  offers: Offer[]
+  ask: string
+  opening: string
+}
+
+const { offers, ask, opening } = Astro.props
+---
+
+<ul class="offers">
+  {
+    offers.map(({ slug, name, text, proof, image: picture, alt, link, message }) => (
+      <li id={slug}>
+        <div class="words" data-reveal>
+          <h3>{name}</h3>
+          <p>{text}</p>
+          <p class="muted">{proof}</p>
+          <p class="ways">
+            <a class="btn" href={whatsappUrl(site.phone.digits, message)} target="_blank" rel="noopener" aria-label={`${ask}: ${name}`} data-done={opening}><span data-label>{ask}</span></a>
+            <OutLink href={link.href} label={link.label} done={opening} />
+          </p>
+        </div>
+        <Image class="picture" src={image(picture)} alt={alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 767px) 100vw, 58vw" />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .offers {
+    display: grid;
+    gap: clamp(88px, 10vw, 160px);
+    margin-top: clamp(48px, 6vw, 96px);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(40px, 6vw, 96px);
+    align-items: start;
+    scroll-margin-top: 24px;
+  }
+
+  .words {
+    position: sticky;
+    top: 40px;
+    max-width: 30rem;
+  }
+
+  h3 {
+    font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .words p {
+    margin-top: 20px;
+  }
+
+  .words .ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 32px;
+  }
+
+  .picture {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  @media (max-width: 767px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .words {
+      position: static;
+    }
+  }
+</style>

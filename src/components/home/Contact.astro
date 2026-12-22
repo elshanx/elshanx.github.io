@@ -1,19 +1,27 @@
 ---
 import SendButton from './SendButton.astro'
-import { messageIdeas } from '../../data/message-ideas.ts'
+import { contact } from '../../data/contact.ts'
 import { site } from '../../data/site.ts'
 import { whatsappUrl } from '../../lib/contact.ts'
+import type { PageLang } from '../../lib/types.ts'
+
+interface Props {
+  lang?: PageLang
+}
+
+const { lang = 'en' } = Astro.props
+const { title, label, note, send, ideas } = contact[lang]
 ---
 
 <section id="contact" class="section contact closing" aria-labelledby="contact-title">
-  <h2 id="contact-title" data-reveal>Have a project in mind?</h2>
+  <h2 id="contact-title" data-reveal>{title}</h2>
   <form data-reveal action={whatsappUrl(site.phone.digits)} method="get" target="_blank" data-whatsapp-form>
-    <label for="wa-text">Write it here. It opens in WhatsApp.</label>
+    <label for="wa-text">{label}</label>
     <div class="field">
-      <input id="wa-text" type="text" maxlength="1000" autocomplete="off" placeholder={messageIdeas[0]} />
-      <SendButton />
+      <input id="wa-text" type="text" maxlength="1000" autocomplete="off" placeholder={ideas[0]} />
+      <SendButton label={send} />
     </div>
-    <p class="note muted">Nothing is stored on this site. Your message goes straight to my WhatsApp.</p>
+    <p class="note muted">{note}</p>
   </form>
 </section>
 

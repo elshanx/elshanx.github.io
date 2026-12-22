@@ -1,4 +1,4 @@
-import { messageIdeas } from '../data/message-ideas.ts'
+import { contact } from '../data/contact.ts'
 import { site } from '../data/site.ts'
 import { whatsappUrl } from '../lib/contact.ts'
 
@@ -36,7 +36,7 @@ async function typeIdea(input: HTMLInputElement, idea: string): Promise<void> {
 }
 
 async function rotateIdeas(input: HTMLInputElement): Promise<void> {
-  const ideas = shuffled(messageIdeas)
+  const ideas = shuffled(contact[document.documentElement.lang === 'az' ? 'az' : 'en'].ideas)
   for (let index = 1; ; index++) {
     await wait(HOLD_MS)
     if (input.value || document.activeElement === input) continue

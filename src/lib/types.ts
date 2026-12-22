@@ -1,4 +1,5 @@
 export type Lang = 'en' | 'az' | 'ru'
+export type PageLang = Exclude<Lang, 'ru'>
 
 export interface ExternalLink {
   label: string
@@ -69,6 +70,45 @@ export interface Service {
   work: string
   result: string
   company: string
+}
+
+export interface Offer {
+  slug: string
+  name: string
+  text: string
+  proof: string
+  image: string
+  alt: string
+  link: { label: string; href: string }
+  message: string
+}
+
+export interface SystemExample {
+  name: string
+  steps: [name: string, note: string][]
+}
+
+export interface HireCopy {
+  path: string
+  title: string
+  description: string
+  headline: string
+  intro: string
+  start: string
+  write: string
+  call: string
+  hello: string
+  opening: string
+  calling: string
+  other: { lang: PageLang; label: string; path: string }
+  offersTitle: string
+  ask: string
+  offers: Offer[]
+  systems: { title: string; text: string; examples: SystemExample[]; more: string; ask: string; message: string }
+  stepsTitle: string
+  steps: { name: string; text: string }[]
+  questionsTitle: string
+  questions: { question: string; answer: string }[]
 }
 
 export interface Testimonial {

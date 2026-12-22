@@ -216,3 +216,10 @@ main > .section + .section:not(.closing) {
   padding-top: calc(var(--section) / 2);
   border-top: var(--rule);
 }
+
+@media (max-width: 319px) {
+  .btn {
+    padding-inline: 14px;
+    white-space: normal;
+  }
+}
