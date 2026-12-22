@@ -51,7 +51,9 @@ const chromeLang = lang === 'en' ? undefined : 'en'
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
     <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Writing by Elshan Alkhabaz" href="/rss.xml" />
     {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
@@ -67,6 +69,7 @@ const chromeLang = lang === 'en' ? undefined : 'en'
       import '../client/reveal.ts'
       import '../client/smooth.ts'
       import '../client/springs.ts'
+      import '../client/done.ts'
     </script>
   </body>
 </html>

@@ -1,0 +1,50 @@
+<button type="submit" aria-label="Open in WhatsApp" data-done>
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path class="go" d="M3 10h13M11 5l5 5-5 5"></path>
+    <path class="sent" d="M3 10.5l5 5L17 5" pathLength="1"></path>
+  </svg>
+</button>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+
+  button svg {
+    transition: transform 240ms var(--ease);
+  }
+
+  button:hover svg {
+    transform: translateX(3px);
+  }
+
+  .go {
+    transition: opacity 160ms var(--ease);
+  }
+
+  .sent {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 360ms var(--ease);
+  }
+
+  button[data-active] svg {
+    transform: none;
+  }
+
+  button[data-active] .go {
+    opacity: 0;
+  }
+
+  button[data-active] .sent {
+    stroke-dashoffset: 0;
+  }
+</style>

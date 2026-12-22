@@ -17,10 +17,14 @@ export function poseRail(pin: HTMLElement): void {
     return curve(0, 1, (low + high) / 2)
   }
   const [first, ...rest] = cards
-  const travel = pin.offsetHeight - innerHeight
+  const view = sheet.offsetHeight
+  const travel = pin.offsetHeight - view
   const scrolled = clamp(-pin.getBoundingClientRect().top / travel) * travel
-  const shrink = clamp(scrolled / innerHeight)
-  const slide = clamp((scrolled - innerHeight) / (travel - innerHeight))
+  const shrink = clamp(scrolled / view)
+  const slide = clamp((scrolled - view) / (travel - view))
+  const pose = [shrink, slide, innerWidth, view].join(' ')
+  if (pin.dataset.pose === pose) return
+  pin.dataset.pose = pose
   const amount = ease(shrink)
   const insetX = (sheet.offsetWidth - first.offsetWidth) / 2
   const insetY = (sheet.offsetHeight - first.offsetHeight) / 2

@@ -18,6 +18,7 @@ export const testimonials: Testimonial[] = [
     title: 'Senior Software Engineer, FinTech',
     relation: 'Worked with Elshan on a different team',
     date: '2026-12-07',
+    pull: 'He is reliable, detail-oriented, and always willing to support his colleagues.',
     paragraphs: [
       'I had the pleasure of working with Elshan and can confidently say that he is a dedicated, hardworking, and highly responsible professional.',
       'Throughout our time working together, Elshan consistently demonstrated a strong work ethic, excellent teamwork skills, and a proactive approach to problem-solving. He is reliable, detail-oriented, and always willing to support his colleagues.',

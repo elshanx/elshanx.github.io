@@ -1,147 +1,154 @@
 ---
-import MoreRow from '../MoreRow.astro'
 import { site } from '../../data/site.ts'
 import { testimonials } from '../../data/testimonials.ts'
 import { formatDate } from '../../lib/time.ts'
-
-const initials = (name: string): string =>
-  name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
 ---
 
-<section id="recommendations" class="section recs" aria-labelledby="recs-title">
-  <div class="side">
-    <h2 id="recs-title" data-reveal>What colleagues say</h2>
-    <p class="count" data-reveal>
-      <span>{testimonials.length}</span>
-      <span class="muted">recommendations on LinkedIn, in their own words</span>
-    </p>
-  </div>
-  <div class="thread">
-    {
-      testimonials.map(({ name, title, relation, date, pull, paragraphs }) => (
-        <article data-reveal class="cm" aria-label={`Recommendation from ${name}`}>
-          <span class="disc" aria-hidden="true">
-            {initials(name)}
-          </span>
-          <p class="who">
-            {name} <span class="muted">· {title}</span>
-          </p>
-          {pull && <p class="pull">{pull}</p>}
-          <blockquote cite={site.recommendationsUrl}>
-            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+<section id="recommendations" class="section" aria-label="Recommendations from colleagues">
+  {
+    testimonials.map(({ name, title, relation, date, pull, paragraphs }) => (
+      <figure class="rec">
+        <div class="said">
+          <blockquote class="pull" cite={site.recommendationsUrl}>
+            <p>
+              {`“${pull}”`.split(' ').map((word) => (
+                <>
+                  <span class="lit">{word}</span>{' '}
+                </>
+              ))}
+            </p>
           </blockquote>
-          <p class="state muted">
-            {relation} · LinkedIn, {formatDate(new Date(date))}
-          </p>
-        </article>
-      ))
-    }
-  </div>
-  <div class="all">
-    <MoreRow href={site.recommendationsUrl} label="Read all on LinkedIn" external />
-  </div>
+          <details>
+            <summary>Read it in full</summary>
+            <blockquote class="full" cite={site.recommendationsUrl}>
+              {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </blockquote>
+          </details>
+        </div>
+        <figcaption data-reveal>
+          <p class="name">{name}</p>
+          <p>{title}</p>
+          <p class="muted">{relation}</p>
+          <p class="muted">{formatDate(new Date(date))}</p>
+          <a class="link" href={site.recommendationsUrl} target="_blank" rel="noopener" data-done="Opening…" aria-label={`Read ${name}'s recommendation on LinkedIn`}>
+            <span data-label>Read on LinkedIn</span>
+          </a>
+        </figcaption>
+      </figure>
+    ))
+  }
 </section>
 
 <style>
-  .recs {
+  .rec {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 40px clamp(40px, 6vw, 96px);
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    gap: 32px clamp(40px, 6vw, 96px);
     align-items: start;
   }
 
-  .side {
-    position: sticky;
-    top: clamp(24px, 4vw, 48px);
+  .rec + .rec {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    margin-top: clamp(96px, 11vw, 176px);
   }
 
-  .count {
-    display: grid;
-    gap: 8px;
-    margin-top: clamp(32px, 4vw, 64px);
-  }
-
-  .count span:first-child {
-    font-family: var(--mono);
-    font-size: clamp(5rem, 3rem + 6vw, 10rem);
-    font-weight: 500;
-    line-height: 0.9;
-    letter-spacing: -0.08em;
-  }
-
-  .count .muted {
-    max-width: 22ch;
-  }
-
-  .all {
-    grid-column: 1 / -1;
-  }
-
-  .thread {
-    display: grid;
-    gap: clamp(40px, 4vw, 56px);
-    max-width: 52rem;
-  }
-
-  .cm {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 16px;
-    align-items: center;
-  }
-
-  .cm > :not(.disc, .who) {
-    grid-column: 2;
-  }
-
-  .disc {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--surface);
-    font-size: var(--small);
-    font-weight: 500;
-  }
-
-  .who {
-    font-weight: 500;
-  }
-
-  .who span {
-    font-weight: 400;
+  .rec + .rec .said {
+    order: 1;
   }
 
   .pull {
-    margin-top: 16px;
+    font-size: clamp(2.25rem, 1rem + 4.2vw, 5rem);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-indent: -0.34em;
+    padding-left: 0.34em;
+  }
+
+  .pull p {
+    text-wrap: balance;
+  }
+
+  .lit {
+    white-space: nowrap;
+  }
+
+  details {
+    margin-top: clamp(24px, 2.5vw, 36px);
+    padding-left: calc(0.34 * clamp(2.25rem, 1rem + 4.2vw, 5rem));
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: '+';
+    display: inline-block;
+    width: 1.25em;
+    font-family: var(--mono);
+  }
+
+  details[open] summary::before {
+    content: '−';
+  }
+
+  .full {
+    display: grid;
+    gap: 12px;
+    max-width: 62ch;
+    padding-top: 12px;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: var(--rule);
+  }
+
+  .name {
     font-size: var(--statement);
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
 
-  blockquote {
-    display: grid;
-    gap: 12px;
-    max-width: 62ch;
-    margin-top: 20px;
+  .link {
+    margin-top: 16px;
   }
 
-  .state {
-    margin-top: 16px;
-    font-size: var(--small);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .lit {
+        animation: light linear both;
+        animation-timeline: view();
+        animation-range: entry 100% cover 42%;
+      }
+    }
+  }
+
+  @keyframes light {
+    from {
+      opacity: 0.22;
+    }
   }
 
   @media (max-width: 767px) {
-    .recs {
+    .rec,
+    .rec + .rec {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .side {
-      position: static;
+    .rec + .rec .said {
+      order: 0;
     }
   }
 </style>

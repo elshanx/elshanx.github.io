@@ -11,5 +11,4 @@ export const TOKENS: [string, string, string, Shift][] = [
   ['--accent-ink', '#000000', '#ffffff', 'flip'],
   ['--accent-hover', '#d4d4d4', '#2b2b2b', 'flip'],
   ['--accent-press', '#a8a8a8', '#555555', 'flip'],
-  ['--hover-muted', '#555555', '#9a9a9a', 'flip'],
 ]

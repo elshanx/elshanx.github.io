@@ -9,8 +9,8 @@ import RisingWords from './RisingWords.astro'
     <RisingWords text={site.headline} />
   </h1>
   <p class="act">
-    <a class="btn" href={telHref(site.phone.digits)}>Call {site.phone.display}</a>
-    <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href={telHref(site.phone.digits)} data-done="Calling…"><span data-label>Call {site.phone.display}</span></a>
+    <a class="link" href={whatsappUrl(site.phone.digits)} target="_blank" rel="noopener" data-done="Opening…"><span data-label>WhatsApp</span></a>
   </p>
   <p class="intro">{site.intro}</p>
 </section>

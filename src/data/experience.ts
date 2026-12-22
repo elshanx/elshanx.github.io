@@ -64,10 +64,10 @@ export const jobs: Job[] = [
     role: 'Front-End Developer',
     place: 'Baku, Azerbaijan',
     dates: 'November 2020 – August 2021',
-    summary: 'Responsive websites and SEO.',
-    figure: { value: '1st', label: 'front-end job' },
+    summary: 'Various responsive static websites, and SEO.',
+    figure: { value: '20+', label: 'static sites' },
     stack: ['HTML5', 'CSS3', 'JavaScript', 'SEO'],
-    highlights: ['Built responsive websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
+    highlights: ['Built 20+ responsive static websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
   },
 ]
 

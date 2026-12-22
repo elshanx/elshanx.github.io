@@ -12,7 +12,7 @@ import RisingWords from '../components/RisingWords.astro'
     <p class="ways">
       <a class="link" href="/" data-enter style="--i: 2">Home</a>
       <a class="link" href="/blog/" data-enter style="--i: 3">Writing</a>
-      <a class="btn" href={telHref(site.phone.digits)} data-enter style="--i: 4">Call {site.phone.display}</a>
+      <a class="btn" href={telHref(site.phone.digits)} data-enter style="--i: 4" data-done="Calling…"><span data-label>Call {site.phone.display}</span></a>
     </p>
   </section>
 </Base>

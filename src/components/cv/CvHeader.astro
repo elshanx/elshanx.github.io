@@ -18,7 +18,7 @@ const contacts: { text: string; href?: string }[] = [
 
 <header class="top">
   <h1><RisingWords text={site.fullName} /></h1>
-  <a class="btn download" href="/cv.pdf" download="Elshan_Alkhabaz_CV.pdf">Download CV</a>
+  <a class="btn download" href="/cv.pdf" download="Elshan_Alkhabaz_CV.pdf" data-done="Downloading…"><span data-label>Download CV</span></a>
   <p class="headline" data-enter style="--i: 1">{cvHeadline}</p>
   <ul class="contacts" data-enter style="--i: 2">
     {contacts.map(({ text, href }) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}

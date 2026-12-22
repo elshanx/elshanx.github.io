@@ -110,8 +110,8 @@ p {
   color: var(--accent-ink);
 }
 
-:is(.row:hover, .btn, button, .rail > .card:nth-child(odd)) ::selection,
-:is(.row:hover, .btn, button)::selection {
+:is(.btn, button, .rail > .card:nth-child(odd)) ::selection,
+:is(.btn, button)::selection {
   background: var(--accent-ink);
   color: var(--accent);
 }
@@ -180,7 +180,7 @@ p {
   background: var(--accent-hover);
 }
 
-:is(.btn, button):active {
+:is(.btn, button):is(:active, [data-active]) {
   background: var(--accent-press);
 }
 
@@ -215,22 +215,4 @@ main > .section + .section {
   margin-top: calc(var(--section) / 2);
   padding-top: calc(var(--section) / 2);
   border-top: var(--rule);
-}
-
-.row {
-  margin-inline: calc(-1 * var(--edge));
-  padding: 28px var(--edge);
-  border-top: var(--rule);
-  transition:
-    background-color 280ms var(--ease),
-    color 280ms var(--ease);
-}
-
-.row:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.row:hover .muted {
-  color: var(--hover-muted);
 }

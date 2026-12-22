@@ -34,7 +34,7 @@ const suffix = site.handle.slice(first.length)
       }
     </ul>
   </nav>
-  <a class="btn call" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`}>Call</a>
+  <a class="btn call" href={telHref(site.phone.digits)} aria-label={`Call ${site.phone.display}`} data-done="Calling…"><span data-label>Call</span></a>
 </header>
 
 <style>

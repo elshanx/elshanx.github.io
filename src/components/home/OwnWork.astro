@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
-import MoreRow from '../MoreRow.astro'
+import SectionHead from './SectionHead.astro'
 import ScrollShot from '../ScrollShot.astro'
 import { image, webp } from '../../assets/images.ts'
 import { tools } from '../../data/projects.ts'
@@ -20,7 +20,9 @@ const github = site.links.find(({ label }) => label === 'GitHub')
 ---
 
 <section id="own-work" class="section" aria-labelledby="own-title">
-  <h2 id="own-title" data-reveal>Things I build for myself</h2>
+  <SectionHead id="own-title" title="Things I build for myself">
+    {github && <a class="link" href={github.href} target="_blank" rel="noopener" data-done="Opening…"><span data-label>More on GitHub</span></a>}
+  </SectionHead>
   <div class="grid">
     {
       shown.map(({ slug, title, media, note, links }, index) => (
@@ -66,7 +68,6 @@ const github = site.links.find(({ label }) => label === 'GitHub')
       ))
     }
   </ul>
-  {github && <MoreRow href={github.href} label="More on GitHub" external />}
 </section>
 
 <script>

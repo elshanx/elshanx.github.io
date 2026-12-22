@@ -1,101 +1,123 @@
 ---
-import { freeTime, hobbies, letterboxd } from '../../data/hobbies.ts'
+import SectionHead from './SectionHead.astro'
+import { hobbies } from '../../data/hobbies.ts'
 ---
 
-<section id="free-time" class="section free" aria-labelledby="free-title">
-  <div class="intro">
-    <h2 id="free-title" data-reveal>In my free time</h2>
-    <div data-reveal>
-      <p>{freeTime}</p>
-      <a class="link films" href={letterboxd} target="_blank" rel="noopener">Films I've watched, on Letterboxd</a>
-    </div>
-  </div>
-  <ul class="words" aria-label="Hobbies" data-reveal>
+<section id="free-time" class="section" aria-labelledby="free-title" data-strings>
+  <SectionHead id="free-title" title="In my free time">
+    <button class="btn" type="button" data-strum data-done="Playing…"><span data-label>Strum it</span></button>
+  </SectionHead>
+  <ul>
     {
-      hobbies.map(({ name, often }) => (
-        <li class:list={{ often }} aria-label={name}>
-          {[...name].map((letter, index) => (
-            <span aria-hidden="true" style={`--i: ${index}`}>
-              {letter === ' ' ? '\u00a0' : letter}
-            </span>
-          ))}
+      hobbies.map(({ lead, name, end, note, hz, link }, index) => (
+        <li data-hz={hz} style={`--gauge: ${6 - index}`}>
+          <span class="lead">{lead}</span>{' '}
+          <span class="name">
+            {name}<span class="end">{end}</span>
+          </span>
+          <span class="tail">
+            {link && (
+              <a class="link" href={link.href} target="_blank" rel="noopener" data-done="Opening…">
+                <span data-label>{link.label}</span>
+              </a>
+            )}
+            <span class="note" aria-hidden="true">{note}</span>
+          </span>
+          <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 40Q50 40 100 40" vector-effect="non-scaling-stroke" />
+          </svg>
         </li>
       ))
     }
   </ul>
 </section>
 
+<script>
+  import '../../client/strings.ts'
+</script>
+
 <style>
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 24px clamp(40px, 6vw, 96px);
-    align-items: baseline;
+  button {
+    border: 0;
+    cursor: pointer;
   }
 
-  p {
-    max-width: 44ch;
-    font-size: var(--statement);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-
-  .films {
-    margin-top: 24px;
-  }
-
-  .words {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1em 0.5em;
-    margin-top: clamp(48px, 6vw, 96px);
-    font-family: var(--mono);
-    font-size: clamp(2.25rem, 1rem + 4.6vw, 6.5rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.06em;
-    text-transform: uppercase;
+  ul {
+    margin-top: clamp(24px, 3vw, 48px);
   }
 
   li {
-    display: inline-flex;
-    color: #666;
-    transition: color 280ms var(--ease);
+    position: relative;
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr) auto;
+    gap: 4px clamp(24px, 3vw, 48px);
+    align-items: baseline;
+    padding-block: clamp(28px, 3vw, 44px) clamp(12px, 1.2vw, 18px);
+    cursor: pointer;
   }
 
-  li.often {
-    color: var(--ink);
+  .lead {
+    color: var(--muted);
+    line-height: 1.3;
   }
 
-  li:not(:last-child)::after {
-    content: '/';
-    margin-left: 0.5em;
-    color: #666;
+  .name {
+    font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 
-  li:hover {
-    color: var(--ink);
+  .end {
+    color: var(--muted);
   }
 
-  span {
-    display: inline-block;
+  .tail {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    li:hover span {
-      animation: strum 520ms var(--ease) calc(var(--i) * 28ms);
-    }
+  .note {
+    width: 1ch;
+    font-family: var(--mono);
+    color: var(--muted);
   }
 
-  @keyframes strum {
-    40% {
-      transform: translateY(-0.14em);
-    }
+  svg {
+    position: absolute;
+    left: calc(-1 * var(--edge));
+    bottom: -40px;
+    width: 100vw;
+    max-width: none;
+    height: 80px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: calc(var(--gauge) * 0.8px + 0.4px);
   }
 
   @media (max-width: 767px) {
-    .intro {
-      grid-template-columns: minmax(0, 1fr);
+    li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .lead {
+      grid-column: 1 / -1;
+    }
+
+    .tail {
+      display: contents;
+    }
+
+    .tail .link {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin-block: 8px 6px;
     }
   }
 </style>
