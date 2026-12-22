@@ -59,8 +59,10 @@ export interface Job {
 
 export interface Service {
   name: string
-  note: string
-  detail: string
+  problem: string
+  work: string
+  result: string
+  company: string
 }
 
 export interface Testimonial {

@@ -40,9 +40,9 @@ test('two recommendations of three paragraphs, each pull quote taken from the te
   ok(testimonials.every(({ pull, paragraphs }) => paragraphs.some((paragraph) => paragraph.includes(pull))))
 })
 
-test('four services, each with a sentence', () => {
-  equal(services.length, 4)
-  ok(services.every(({ detail }) => detail.length > 20))
+test('every service names a company from the experience list', () => {
+  const companies = jobs.map(({ company }) => company)
+  ok(services.every(({ company }) => companies.includes(company)))
 })
 
 test('case studies keep their order, only qaqash is in progress, DAYAQ links dayag.az', () => {
