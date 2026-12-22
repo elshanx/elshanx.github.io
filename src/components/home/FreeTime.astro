@@ -3,54 +3,47 @@ import OutLink from '../OutLink.astro'
 import { hobbies, letterboxd } from '../../data/hobbies.ts'
 ---
 
-<section id="free-time" class="section free" aria-labelledby="free-title">
+<section id="free-time" class="section" aria-labelledby="free-title">
   <h2 id="free-title" data-reveal>In my free time</h2>
-  <div data-reveal>
-    <p class="text">
-      {
-        hobbies.map(({ lead, name, end }) => (
-          <>
-            {lead} <strong>{name}</strong>
-            {end}{' '}
-          </>
-        ))
-      }
-    </p>
-    <p class="films">
-      <OutLink href={letterboxd} label="My films on Letterboxd" />
-    </p>
+  <p class="hobbies" data-reveal>
+    {hobbies.map((hobby) => <><span>{hobby}</span>{' '}</>)}
+  </p>
+  <div class="under" data-reveal>
+    <p class="muted">I also watch way too much tech content.</p>
+    <OutLink href={letterboxd} label="My films on Letterboxd" />
   </div>
 </section>
 
 <style>
-  .free {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-    gap: 28px clamp(40px, 6vw, 96px);
-    align-items: start;
-  }
-
-  .text {
-    max-width: 34ch;
-    color: var(--muted);
-    font-size: clamp(1.625rem, 1.1rem + 1.7vw, 2.75rem);
+  .hobbies {
+    margin-top: clamp(28px, 3.5vw, 52px);
+    font-size: clamp(2.875rem, 9.2vw, 8.25rem);
     font-weight: 300;
-    line-height: 1.22;
-    letter-spacing: -0.03em;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-wrap: wrap;
   }
 
-  strong {
-    color: var(--ink);
-    font-weight: 400;
+  span {
+    transition: color 300ms var(--ease);
   }
 
-  .films {
-    margin-top: clamp(24px, 2.5vw, 36px);
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 48px;
+    margin-top: clamp(28px, 3vw, 44px);
   }
 
-  @media (max-width: 767px) {
-    .free {
-      grid-template-columns: minmax(0, 1fr);
+  @media (hover: hover) {
+    .hobbies:hover span {
+      color: color-mix(in srgb, var(--ink) 25%, var(--bg));
+    }
+
+    .hobbies span:hover {
+      color: var(--ink);
     }
   }
 </style>

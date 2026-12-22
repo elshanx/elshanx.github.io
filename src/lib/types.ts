@@ -74,12 +74,6 @@ export interface Testimonial {
   paragraphs: string[]
 }
 
-export interface Hobby {
-  lead: string
-  name: string
-  end: string
-}
-
 export interface CaseSection {
   heading: string
   paragraphs: string[]
