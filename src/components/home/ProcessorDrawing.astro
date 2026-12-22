@@ -1,46 +1,65 @@
 ---
 import { markings } from '../../data/processor.ts'
 import { CHIP_ON, processor } from '../../lib/processor.ts'
-import type { ChipLayout } from '../../lib/processor.ts'
+import type { BoardLayout } from '../../lib/processor.ts'
+import { box } from '../../lib/route.ts'
 import { site } from '../../data/site.ts'
 
 interface Props {
-  layout: ChipLayout
+  layout: BoardLayout
   textSize: number
   nameSize: number
-  vertical?: boolean
 }
 
-const { layout, textSize, nameSize, vertical = false } = Astro.props
-const { width, height, chip, pinY } = layout
-const { inputs, outputs, legs } = processor(layout)
-const wires = [...inputs, ...outputs]
-const line = textSize * 1.55
+const { layout, textSize, nameSize } = Astro.props
+const { width, height, chip, capacitors, holes } = layout
+const { modules, wires, legs, fingers } = processor(layout)
+const inset = textSize
 const pad = textSize * 1.7
-const lastLine = chip.y + chip.height - pad
+const line = textSize * 1.35
+const lastLine = chip.y + chip.height - pad * 1.2
+const cell = textSize * 0.34
+const code = [...Array(36).keys()]
+  .map((index) => [Math.floor(index / 6), index % 6])
+  .filter(([column, row]) => (column * 5 + row * 3) % 4 !== 1)
+  .map(([column, row]) => box(chip.x + chip.width - pad - inset / 2 - (6 - column) * cell, chip.y + pad + inset / 2 + row * cell, cell * 0.9, cell * 0.9))
+  .join('')
 ---
 
 <svg viewBox={`0 0 ${width} ${height}`} data-processor>
-  {wires.map(({ path }) => <path class="track" d={path} />)}
-  {wires.map(({ path, start, end }) => <path class="wire" d={path} pathLength="1" data-start={start} data-end={end} />)}
+  <path class="track" d={wires.map(({ path }) => path).join('')} />
+  {wires.map(({ path, start, end }) => <path class="wire" d={path} pathLength="1" data-start={start.toFixed(3)} data-end={end.toFixed(3)} />)}
+  <path d={fingers} />
   {
-    inputs.map(({ tool, x, start }) => (
-      <g class="pin on" data-at={start}>
-        <rect x={x - 7} y={pinY - 7} width="14" height="14" />
-        {vertical ? (
-          <text transform={`translate(${x + 5} ${pinY - 18}) rotate(-90)`}>{tool}</text>
-        ) : (
-          <text x={x} y={pinY - 24} text-anchor="middle">{tool}</text>
-        )}
+    holes.map(([x, y]) => (
+      <g class="hole">
+        <circle cx={x} cy={y} r={textSize} />
+        <circle class="inner" cx={x} cy={y} r={textSize / 2} />
       </g>
     ))
   }
-  <g class="chip on" data-at={CHIP_ON}>
-    {legs.map(({ x, y }) => <rect x={x} y={y} width="12" height="12" />)}
-    <rect x={chip.x} y={chip.y} width={chip.width} height={chip.height} rx="3" />
-    <circle cx={chip.x + chip.width - pad} cy={chip.y + pad} r={textSize * 0.42} />
-    <text class="name" x={chip.x + pad} y={lastLine - 3 * line} font-size={nameSize}>{site.handle}</text>
-    {markings.map((marking, index) => <text class="marking" x={chip.x + pad} y={lastLine - (2 - index) * line + 2} font-size={textSize}>{marking}</text>)}
+  <g class="part on" data-at={CHIP_ON}>
+    <path class="ceramic" d={capacitors.map(([x, y]) => box(x, y, 18, 10)).join('')} />
+    <path d={capacitors.map(([x, y]) => box(x, y, 5, 10) + box(x + 13, y, 5, 10)).join('')} />
+  </g>
+  {
+    modules.map(({ tool, x, y, width: moduleWidth, height: moduleHeight, legs: moduleLegs, at }) => (
+      <g class="part on" data-at={at.toFixed(3)}>
+        <path d={moduleLegs} />
+        <rect x={x} y={y} width={moduleWidth} height={moduleHeight} rx="2" />
+        <circle class="mark" cx={x + textSize * 0.55} cy={y + textSize * 0.55} r={textSize * 0.16} />
+        <text x={x + moduleWidth / 2} y={y + moduleHeight / 2 + textSize * 0.36} font-size={textSize} text-anchor="middle">{tool}</text>
+      </g>
+    ))
+  }
+  <g class="part on" data-at={CHIP_ON}>
+    <path d={legs} />
+    <rect x={chip.x} y={chip.y} width={chip.width} height={chip.height} rx="4" />
+    <rect class="lid" x={chip.x + inset} y={chip.y + inset} width={chip.width - 2 * inset} height={chip.height - 2 * inset} rx={inset * 0.85} />
+    <path class="mark" d={`M${chip.x + 4} ${chip.y + inset * 1.4}V${chip.y + 4}H${chip.x + inset * 1.4}Z`} />
+    <path class="code" d={code} />
+    <text class="name" x={chip.x + pad} y={lastLine - 3.3 * line} font-size={nameSize}>{site.handle}</text>
+    {markings.map((marking, index) => <text class="marking" x={chip.x + pad} y={lastLine - (2 - index) * line} font-size={textSize * 0.9}>{marking}</text>)}
   </g>
 </svg>
 
@@ -48,56 +67,55 @@ const lastLine = chip.y + chip.height - pad
   svg {
     display: block;
     width: 100%;
-    --idle: color-mix(in srgb, var(--ink) 11%, var(--bg));
   }
 
   .track,
   .wire {
     fill: none;
-    stroke: var(--idle);
-    stroke-width: 3;
+    stroke: color-mix(in srgb, var(--ink) 11%, var(--bg));
+    stroke-width: 1.8;
   }
 
   .wire {
     stroke: #000;
   }
 
-  .pin rect {
-    fill: var(--bg);
-    stroke: color-mix(in srgb, var(--ink) 20%, var(--bg));
-    stroke-width: 3;
-    transition:
-      fill 300ms,
-      stroke 300ms;
-  }
-
-  .pin text {
-    fill: var(--muted);
-    font-size: 17px;
-    letter-spacing: -0.01em;
-    transition: fill 400ms;
-  }
-
-  .pin.on rect {
-    fill: #000;
+  .hole circle {
+    fill: none;
     stroke: #000;
+    stroke-width: 5;
   }
 
-  .pin.on text {
-    fill: var(--ink);
+  .hole .inner {
+    stroke: #bdbdbd;
+    stroke-width: 2;
   }
 
-  .chip rect {
-    fill: var(--idle);
-    transition: fill 500ms;
+  .part {
+    opacity: 0.16;
+    transition: opacity 600ms var(--ease);
   }
 
-  .chip.on rect {
-    fill: #000;
+  .part.on {
+    opacity: 1;
   }
 
-  .chip :is(circle, text) {
+  .part :is(text, .mark) {
     fill: #fff;
+  }
+
+  .ceramic {
+    fill: #bdbdbd;
+  }
+
+  .lid {
+    fill: #161616;
+    stroke: #3a3a3a;
+    stroke-width: 1.5;
+  }
+
+  .part .code {
+    fill: #cfcfcf;
   }
 
   .name {
@@ -105,12 +123,9 @@ const lastLine = chip.y + chip.height - pad
     letter-spacing: -0.05em;
   }
 
-  .marking {
+  .part .marking {
+    fill: #a8a8a8;
     font-family: var(--mono);
     letter-spacing: -0.02em;
-  }
-
-  .chip.on .marking {
-    fill: #a8a8a8;
   }
 </style>

@@ -1,11 +1,11 @@
 ---
 import ProcessorDrawing from './ProcessorDrawing.astro'
-import { narrowChip, wideChip } from '../../data/processor.ts'
+import { narrowBoard, wideBoard } from '../../data/processor.ts'
 ---
 
 <div class="processor" aria-hidden="true">
-  <div class="wide"><ProcessorDrawing layout={wideChip} textSize={17} nameSize={54} /></div>
-  <div class="narrow"><ProcessorDrawing layout={narrowChip} textSize={13} nameSize={34} vertical /></div>
+  <div class="wide"><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>
+  <div class="narrow"><ProcessorDrawing layout={narrowBoard} textSize={12} nameSize={36} /></div>
 </div>
 
 <script>
