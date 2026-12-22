@@ -101,3 +101,11 @@ export interface PostData {
   lang: Lang
   draft: boolean
 }
+
+export interface Hobby {
+  before?: string
+  name: string
+  after?: string
+  now?: string
+  href?: string
+}
