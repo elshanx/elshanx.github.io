@@ -8,3 +8,5 @@ export const hobbies: { name: string; often: boolean }[] = [
   { name: 'Movies & shows', often: false },
   { name: 'Tech content', often: false },
 ]
+
+export const letterboxd = 'https://letterboxd.com/elshanx/'
