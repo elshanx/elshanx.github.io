@@ -26,6 +26,17 @@
   --radius-control: 2px;
 }
 
+:root[data-reading] {
+  --bg: #161616;
+  --surface: #202020;
+  --ink: #dedede;
+  --muted: #9a9a9a;
+  --accent: #dedede;
+  --accent-ink: #161616;
+  --accent-hover: #c4c4c4;
+  --rule-color: #444;
+}
+
 :root[data-light] {
   color-scheme: light;
 }

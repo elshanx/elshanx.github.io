@@ -9,6 +9,7 @@ export async function GET({ site }: APIContext): Promise<Response> {
   const posts = originalsNewestFirst(visiblePosts(await getCollection('blog'), import.meta.env.DEV))
   return rss({
     title: profile.blogTitle,
+    xmlns: { dc: 'http://purl.org/dc/elements/1.1/' },
     description: 'Posts by Elshan Alkhabaz, senior software engineer in Baku.',
     site: requireSite(site),
     items: posts.map((post) => ({
@@ -16,6 +17,7 @@ export async function GET({ site }: APIContext): Promise<Response> {
       description: post.data.description,
       pubDate: post.data.date,
       link: postVersion(post).path,
+      customData: `<dc:creator>${profile.fullName}</dc:creator>`,
     })),
   })
 }

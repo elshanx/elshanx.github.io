@@ -1,0 +1,68 @@
+---
+interface Props {
+  from: string
+  beside: string
+  stops: string
+}
+
+const { from, beside, stops } = Astro.props
+---
+
+<div class="traced" data-from={from} data-beside={beside} data-stops={stops}>
+  <svg data-trace aria-hidden="true"></svg>
+  <slot />
+</div>
+
+<script>
+  import '../client/trace.ts'
+</script>
+
+<style>
+  .traced {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 160px;
+  }
+
+  svg {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  svg :global(:is(.track, .wire)) {
+    fill: none;
+    stroke: color-mix(in srgb, var(--ink) 10%, var(--bg));
+    stroke-width: 2;
+  }
+
+  svg :global(.wire) {
+    stroke: color-mix(in srgb, var(--ink) 50%, var(--bg));
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 900ms var(--ease);
+  }
+
+  svg :global(.pin) {
+    fill: var(--bg);
+    stroke: color-mix(in srgb, var(--ink) 22%, var(--bg));
+    stroke-width: 2;
+    transition:
+      fill 500ms var(--ease) 200ms,
+      stroke 500ms var(--ease) 200ms;
+  }
+
+  svg :global(.pin.on) {
+    fill: var(--ink);
+    stroke: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg :global(:is(.wire, .pin)) {
+      transition: none;
+    }
+  }
+</style>

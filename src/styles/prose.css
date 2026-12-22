@@ -36,6 +36,13 @@
   text-underline-offset: 0.3em;
 }
 
+.prose a:not(.btn) {
+  display: inline;
+}
+
+.prose a:not(.btn)::after {
+  content: none;
+}
 
 .prose strong {
   font-weight: 600;

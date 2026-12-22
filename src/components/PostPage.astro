@@ -5,6 +5,7 @@ import { cardImage, image } from '../assets/images.ts'
 import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
 import RisingWords from './RisingWords.astro'
+import Trace from './Trace.astro'
 import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
 import { withBreadcrumbs } from '../lib/page-schema.ts'
 import { postSchema } from '../lib/post-schema.ts'
@@ -48,35 +49,40 @@ const alternates =
   alternates={alternates}
   ogImage={card}
   ogType="article"
+  reading
   schema={schema}
   article={{ published: date, modified: entry.data.updated ?? date, topic, tags: entry.data.tags }}
 >
-  <article class="section post">
-    <h1><RisingWords text={title} /></h1>
-    <p class="meta muted" lang="en">{formatDate(date)} · {topic} · {readingMinutes(entry.body ?? '')} min read</p>
-    {
-      links.length > 1 && (
-        <nav class="meta langs" aria-label="Languages" lang="en">
-          Read in
-          {links.map(({ lang, path }) =>
-            path === current.path ? (
-              <span aria-current="page" lang={lang}>
-                {LANG_NAMES[lang]}
-              </span>
-            ) : (
-              <a class="link" href={path} lang={lang} hreflang={lang}>
-                {LANG_NAMES[lang]}
-              </a>
-            ),
-          )}
-        </nav>
-      )
-    }
-    <div class="prose">
-      <Content />
-    </div>
-    <a class="link back" href="/blog/" lang="en">All posts</a>
-  </article>
+  <Trace from="h1" beside=".prose" stops=".prose h2">
+    <article class="section post">
+      <h1><RisingWords text={title} /></h1>
+      <p class="meta muted" lang="en">
+        By <a class="author" href="/" rel="author">{site.fullName}</a> · <time datetime={date.toISOString()}>{formatDate(date)}</time> · {topic} · {readingMinutes(entry.body ?? '')} min read
+      </p>
+      {
+        links.length > 1 && (
+          <nav class="meta langs" aria-label="Languages" lang="en">
+            Read in
+            {links.map(({ lang, path }) =>
+              path === current.path ? (
+                <span aria-current="page" lang={lang}>
+                  {LANG_NAMES[lang]}
+                </span>
+              ) : (
+                <a class="link" href={path} lang={lang} hreflang={lang}>
+                  {LANG_NAMES[lang]}
+                </a>
+              ),
+            )}
+          </nav>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+      <a class="link back" href="/blog/" lang="en">All posts</a>
+    </article>
+  </Trace>
 </Base>
 
 <style>
@@ -94,6 +100,10 @@ const alternates =
   .meta {
     margin-top: 16px;
     font-size: var(--small);
+  }
+
+  .author {
+    color: var(--ink);
   }
 
   .langs {

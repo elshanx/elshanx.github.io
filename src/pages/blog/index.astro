@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import { image } from '../../assets/images.ts'
 import PostList from '../../components/PostList.astro'
 import RisingWords from '../../components/RisingWords.astro'
+import Trace from '../../components/Trace.astro'
 import Base from '../../layouts/Base.astro'
 import { blogSchema, withBreadcrumbs } from '../../lib/page-schema.ts'
 import { originalsNewestFirst, postVersion, visiblePosts } from '../../lib/posts.ts'
@@ -22,16 +23,19 @@ const schema = withBreadcrumbs(blogSchema(site, origin, description, entries), [
   ogImage={image('og/blog.png')}
   schema={schema}
   noindex={posts.length === 0}
+  reading
 >
-  <section class="section blog">
-    <header class="head">
-      <h1 class="display"><RisingWords text={site.blogTitle} /></h1>
-      <p class="lede" data-enter style="--i: 1">Front-end, AI tools, and honest reports from things that I broke.</p>
-    </header>
-    <div class="list">
-      <PostList posts={posts} heading="h2" onFirstScreen />
-    </div>
-  </section>
+  <Trace from=".head" beside=".list" stops=".posts > li">
+    <section class="section blog">
+      <header class="head">
+        <h1 class="display"><RisingWords text={site.blogTitle} /></h1>
+        <p class="lede" data-enter style="--i: 1">Front-end, AI tools, and honest reports from things that I broke.</p>
+      </header>
+      <div class="list">
+        <PostList posts={posts} heading="h2" onFirstScreen />
+      </div>
+    </section>
+  </Trace>
 </Base>
 
 <style>

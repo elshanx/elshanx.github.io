@@ -22,18 +22,19 @@ interface Props {
   ogType?: 'website' | 'article'
   schema?: Record<string, unknown>
   noindex?: boolean
+  reading?: boolean
   article?: { published: Date; modified: Date; topic: string; tags: string[] }
   skips?: { href: string; label: string }[]
 }
 
-const { title, description, lang = 'en', alternates = [], ogImage = image('og/home.png'), ogType = 'website', schema, noindex = false, article, skips = [] } = Astro.props
+const { title, description, lang = 'en', alternates = [], ogImage = image('og/home.png'), ogType = 'website', schema, noindex = false, reading = false, article, skips = [] } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImageUrl = new URL(await cardImage(ogImage), Astro.site).href
 const chromeLang = lang === 'en' ? undefined : 'en'
 ---
 
 <!doctype html>
-<html id="top" lang={lang}>
+<html id="top" lang={lang} data-reading={reading || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,7 +72,7 @@ const chromeLang = lang === 'en' ? undefined : 'en'
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={title} />
     {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={reading ? '#161616' : '#000000'} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
