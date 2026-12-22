@@ -12,7 +12,8 @@
     "test": "node --test \"src/**/*.test.ts\"",
     "capture": "node scripts/capture.ts",
     "stills": "node scripts/stills.ts",
-    "cv": "node scripts/cv-pdf.ts"
+    "cv": "node scripts/cv-pdf.ts",
+    "email": "node scripts/email.ts"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",
