@@ -22,7 +22,7 @@ interface Props {
   ogType?: 'website' | 'article'
   schema?: Record<string, unknown>
   noindex?: boolean
-  article?: { published: Date; modified: Date; topic: string }
+  article?: { published: Date; modified: Date; topic: string; tags: string[] }
   skips?: { href: string; label: string }[]
 }
 
@@ -61,16 +61,21 @@ const chromeLang = lang === 'en' ? undefined : 'en'
           <meta property="article:modified_time" content={article.modified.toISOString()} />
           <meta property="article:author" content={new URL('/', Astro.site).href} />
           <meta property="article:section" content={article.topic} />
+          {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
         </>
       )
     }
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
     {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="Writing by Elshan Alkhabaz" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Better read Elshan" href="/rss.xml" />
     {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
   </head>

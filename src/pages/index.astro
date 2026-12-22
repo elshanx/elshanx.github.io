@@ -12,13 +12,19 @@ import Services from '../components/home/Services.astro'
 import Work from '../components/home/Work.astro'
 import Writing from '../components/home/Writing.astro'
 import Hero from '../components/Hero.astro'
+import { repos, tools } from '../data/projects.ts'
 import { site } from '../data/site.ts'
+import { skills } from '../data/skills.ts'
 import Base from '../layouts/Base.astro'
+import { codeSchema } from '../lib/page-schema.ts'
 import { homeSchema } from '../lib/schema.ts'
+import type { Schema } from '../lib/schema.ts'
 import { requireSite } from '../lib/site-url.ts'
 
 const { origin } = requireSite(Astro.site)
 const card = new URL(await cardImage(image('og/home.png')), origin).href
+const home = homeSchema(site, origin, card, skills)
+const schema = { ...home, '@graph': [...(home['@graph'] as Schema[]), ...codeSchema([...tools, ...repos], site, origin)] }
 
 const skips = [
   { href: '#experience', label: 'Experience' },
@@ -32,7 +38,7 @@ const skips = [
 <Base
   title="Elshan Alkhabaz, senior software engineer in Baku"
   description="Senior software engineer in Baku, Azerbaijan. I build systems that banks use every day: micro frontends, design systems and complex web apps."
-  schema={homeSchema(site, origin, card)}
+  schema={schema}
   skips={skips}
 >
   <Hero />

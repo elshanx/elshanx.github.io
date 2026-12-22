@@ -7,6 +7,7 @@ export const site: Site = {
   handle: 'elshanx',
   fullName: 'Elshan Alkhabaz',
   headline: 'Better call Elshan',
+  blogTitle: 'Better read Elshan',
   role: 'Senior Software Engineer',
   intro: 'Senior Software Engineer in Baku. Web engineering & banking payments.',
   city: 'Baku',

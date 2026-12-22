@@ -1,5 +1,5 @@
-import type { Project, Site } from './types.ts'
-import { personId } from './schema.ts'
+import type { PetProject, Project, Site } from './types.ts'
+import { author } from './schema.ts'
 import type { Schema } from './schema.ts'
 
 export interface Crumb {
@@ -21,15 +21,39 @@ export function withBreadcrumbs(schema: Schema, crumbs: Crumb[], origin: string)
   return { '@context': context, '@graph': [node, trail] }
 }
 
-export function blogSchema(site: Site, origin: string, description: string): Schema {
+export interface BlogEntry {
+  title: string
+  path: string
+  date: Date
+}
+
+export function codeSchema(repos: Pick<PetProject, 'name' | 'href' | 'summary'>[], site: Site, origin: string): Schema[] {
+  return repos.map(({ name, href, summary }) => ({
+    '@type': 'SoftwareSourceCode',
+    name,
+    description: summary,
+    codeRepository: href,
+    author: author(site, origin),
+  }))
+}
+
+export function blogSchema(site: Site, origin: string, description: string, entries: BlogEntry[]): Schema {
   return {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${origin}/blog/#blog`,
-    name: `Writing by ${site.fullName}`,
+    name: site.blogTitle,
     description,
     url: `${origin}/blog/`,
-    author: { '@type': 'Person', '@id': personId(origin), name: site.fullName, url: `${origin}/` },
+    inLanguage: 'en',
+    author: author(site, origin),
+    blogPost: entries.map(({ title, path, date }) => ({
+      '@type': 'BlogPosting',
+      '@id': `${origin}${path}#post`,
+      headline: title,
+      url: `${origin}${path}`,
+      datePublished: date.toISOString(),
+    })),
   }
 }
 
@@ -41,7 +65,7 @@ export function projectSchema({ title, summary, slug }: Project, site: Site, ori
     description: summary,
     url: `${origin}/work/${slug}/`,
     image,
-    creator: { '@type': 'Person', '@id': personId(origin), name: site.fullName, url: `${origin}/` },
+    creator: author(site, origin),
   }
 }
 
@@ -50,6 +74,6 @@ export function profileSchema(site: Site, origin: string): Schema {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: `${origin}/cv/`,
-    mainEntity: { '@type': 'Person', '@id': personId(origin), name: site.fullName, jobTitle: site.role, url: `${origin}/` },
+    mainEntity: author(site, origin),
   }
 }

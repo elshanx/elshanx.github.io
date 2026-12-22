@@ -1,4 +1,4 @@
-import type { PostData, Site } from './types.ts'
+import type { Site } from './types.ts'
 
 export type Schema = Record<string, unknown>
 
@@ -10,7 +10,11 @@ export function jsonLd(data: Schema): string {
 
 export const personId = (origin: string): string => `${origin}/#person`
 
-export function homeSchema(site: Site, origin: string, image: string): Schema {
+export function author(site: Site, origin: string): Schema {
+  return { '@type': 'Person', '@id': personId(origin), name: site.fullName, jobTitle: site.role, url: `${origin}/` }
+}
+
+export function homeSchema(site: Site, origin: string, image: string, knowsAbout: string[]): Schema {
   const telephone = `+${site.phone.digits}`
   const address = { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: COUNTRY_CODE }
   return {
@@ -29,13 +33,26 @@ export function homeSchema(site: Site, origin: string, image: string): Schema {
         '@type': 'Person',
         '@id': personId(origin),
         name: site.fullName,
+        alternateName: site.handle,
+        description: site.intro,
         jobTitle: site.role,
+        knowsAbout,
         telephone,
         email: site.email,
         url: `${origin}/`,
         image,
         address,
         sameAs: site.links.map(({ href }) => href).filter((href) => href.startsWith('https://')),
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${origin}/#webpage`,
+        url: `${origin}/`,
+        name: `${site.fullName}, ${site.role.toLowerCase()} in ${site.city}`,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${origin}/#website` },
+        mainEntity: { '@id': personId(origin) },
+        primaryImageOfPage: image,
       },
       {
         '@type': 'ProfessionalService',
@@ -51,25 +68,5 @@ export function homeSchema(site: Site, origin: string, image: string): Schema {
         founder: { '@id': personId(origin) },
       },
     ],
-  }
-}
-
-export function postSchema(post: PostData, url: string, site: Site, origin: string, image: string): Schema {
-  const datePublished = post.date.toISOString()
-  const person = { '@type': 'Person', '@id': personId(origin), name: site.fullName, url: `${origin}/` }
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.description,
-    inLanguage: post.lang,
-    datePublished,
-    dateModified: post.updated?.toISOString() ?? datePublished,
-    url,
-    mainEntityOfPage: url,
-    image,
-    author: person,
-    publisher: person,
-    isPartOf: { '@id': `${origin}/blog/#blog` },
   }
 }

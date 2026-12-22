@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro'
 import RisingWords from './RisingWords.astro'
 import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
 import { withBreadcrumbs } from '../lib/page-schema.ts'
-import { postSchema } from '../lib/schema.ts'
+import { postSchema } from '../lib/post-schema.ts'
 import { requireSite } from '../lib/site-url.ts'
 import { formatDate } from '../lib/time.ts'
 import '../styles/prose.css'
@@ -28,12 +28,13 @@ const card = image('og/blog.png')
 const origin = requireSite(Astro.site).origin
 const posting = postSchema(
   { ...entry.data, lang: current.lang },
+  entry.body ?? '',
   absolute(current.path),
   site,
   origin,
   absolute(await cardImage(card)),
 )
-const schema = withBreadcrumbs(posting, [{ name: 'Writing', path: '/blog/' }, { name: title, path: current.path }], origin)
+const schema = withBreadcrumbs(posting, [{ name: 'Blog', path: '/blog/' }, { name: title, path: current.path }], origin)
 const alternates =
   links.length > 1
     ? [...links.map(({ lang, path }) => ({ hreflang: lang, href: absolute(path) })), { hreflang: 'x-default', href: absolute(links[0].path) }]
@@ -48,7 +49,7 @@ const alternates =
   ogImage={card}
   ogType="article"
   schema={schema}
-  article={{ published: date, modified: entry.data.updated ?? date, topic }}
+  article={{ published: date, modified: entry.data.updated ?? date, topic, tags: entry.data.tags }}
 >
   <article class="section post">
     <h1><RisingWords text={title} /></h1>

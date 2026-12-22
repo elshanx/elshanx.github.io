@@ -10,6 +10,7 @@ export interface Site {
   handle: string
   fullName: string
   headline: string
+  blogTitle: string
   role: string
   intro: string
   city: string
@@ -98,6 +99,7 @@ export interface PostData {
   date: Date
   updated?: Date
   topic: string
+  tags: string[]
   lang: Lang
   draft: boolean
 }

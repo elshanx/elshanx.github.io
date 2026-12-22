@@ -5,13 +5,13 @@ import { telHref } from '../lib/contact.ts'
 import RisingWords from '../components/RisingWords.astro'
 ---
 
-<Base noindex title="Page not found · Elshan Alkhabaz" description="This page does not exist. Go to the home page, read the writing, or call Elshan.">
+<Base noindex title="Page not found · Elshan Alkhabaz" description="This page does not exist. Go to the home page, read the blog, or call Elshan.">
   <section class="section missing">
     <h1 class="display"><RisingWords text="This page does not exist" /></h1>
     <p class="note" data-enter style="--i: 1">The link may be old, or the address may have a typo.</p>
     <p class="ways">
       <a class="link" href="/" data-enter style="--i: 2">Home</a>
-      <a class="link" href="/blog/" data-enter style="--i: 3">Writing</a>
+      <a class="link" href="/blog/" data-enter style="--i: 3">Blog</a>
       <a class="btn" href={telHref(site.phone.digits)} data-enter style="--i: 4" data-done="Calling…"><span data-label>Call {site.phone.display}</span></a>
     </p>
   </section>

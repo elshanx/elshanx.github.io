@@ -6,7 +6,7 @@ import type { PostData } from './types.ts'
 
 const entry = (id: string, data: Partial<PostData> = {}): PostEntry => ({
   id,
-  data: { title: id, description: id, date: new Date('2026-12-01'), topic: 'Web', lang: 'en', draft: false, ...data },
+  data: { title: id, description: id, date: new Date('2026-12-01'), topic: 'Web', tags: ['CSS', 'AI agents'], lang: 'en', draft: false, ...data },
 })
 const ids = (entries: PostEntry[]): string[] => entries.map(({ id }) => id)
 const words = (count: number, word: string): string => Array.from({ length: count }, () => word).join(' ')
