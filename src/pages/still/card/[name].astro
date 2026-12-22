@@ -21,6 +21,10 @@ export function getStaticPaths(): { params: { name: string }; props: Props }[] {
   return [...Object.entries(cards), ...posts].map(([name, props]) => ({ params: { name }, props }))
 }
 
+const CHIP_WIDTH = 560
+const { chip } = wideBoard
+const zoom = CHIP_WIDTH / chip.width
+const place = `width: ${wideBoard.width * zoom}px; left: ${600 - (chip.x + chip.width / 2) * zoom}px; top: ${315 - (chip.y + chip.height / 2) * zoom}px`
 const { layout, headline, line, address, picture } = Astro.props
 ---
 
@@ -34,7 +38,7 @@ const { layout, headline, line, address, picture } = Astro.props
   <body>
     <main class:list={['card', layout]}>
       {picture && <img src={image(picture).src} alt="" />}
-      {layout === 'board' && <div class="drawing"><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>}
+      {layout === 'board' && <div class="drawing" style={place}><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>}
       {(layout === 'blog' || layout === 'title') && <CardWires />}
       <p class="headline">{layout === 'board' ? headline.split(' ').map((word) => <span>{word}</span>) : headline}</p>
       <p class="line">
