@@ -8,8 +8,7 @@ const COLUMNS = [
   ['time-academy-phone', 'winechain'],
   ['diksiya', 'dayaq-phone'],
   ['winechain-phone', 'time-academy'],
-  ['manual-terapiya', 'diksiya-phone'],
-  ['fll', 'manual-terapiya-phone'],
+  ['fll', 'diksiya-phone'],
 ]
 const bySlug = new Map(clients.map((client) => [client.slug, client]))
 const columns = COLUMNS.map((shots) =>
@@ -35,7 +34,7 @@ const link = (href: string, caseStudy?: string): { href: string; target?: string
                 src={image(`pages/${shot}.jpg`)}
                 formats={['avif', 'webp']}
                 widths={[400, 800]}
-                sizes="(min-width: 1024px) 17vw, 33vw"
+                sizes="(min-width: 1024px) 20vw, 33vw"
                 loading="lazy"
                 alt=""
               />
