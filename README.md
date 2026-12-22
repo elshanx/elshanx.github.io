@@ -1,14 +1,55 @@
-# portfolio
+<a href="https://elshanx.github.io">
+  <img src="docs/readme/hero.png" alt="Home page of the site: the words Better call Elshan in white on black, with a call button and a WhatsApp link">
+</a>
 
-Personal site of Elshan Alkhabaz, built with Astro.
+# elshanx.github.io
 
-- `pnpm dev` runs the site at http://localhost:4321
-- `pnpm build` makes the static site in `dist/`
-- `pnpm preview` serves the build
-- `pnpm check` type-checks the project
-- `pnpm lint` lints it
-- `pnpm test` runs the unit tests
-- `pnpm run pages` checks, builds and publishes the site to https://elshanx.github.io
+My portfolio: client websites, my own projects, work history and a blog. It is a static site built with Astro and hosted free on GitHub Pages.
+
+**[Open the site](https://elshanx.github.io)** · [CV](https://elshanx.github.io/cv/) · [LinkedIn](https://www.linkedin.com/in/elshanx/)
+
+<a href="https://elshanx.github.io/#work">
+  <img src="docs/readme/work.jpg" alt="The client work wall: six columns of website screenshots, desktop and phone">
+</a>
+
+## Built with
+
+| | |
+|---|---|
+| [Astro](https://astro.build) | Static pages, image optimization, sitemap and RSS |
+| [TypeScript](https://www.typescriptlang.org) | Strict types for the content and the browser scripts |
+| [Motion](https://motion.dev) | Scroll-linked animations, with a fallback for reduced motion |
+| [Lenis](https://github.com/darkroomengineering/lenis) | Smooth scrolling |
+| [Geist](https://vercel.com/font) | Typeface |
+
+There is no UI framework. The animations are plain TypeScript in `src/client/`.
+
+## Run it
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The site opens at http://localhost:4321.
+
+| Command | What it does |
+|---|---|
+| `pnpm build` | Makes the static site in `dist/` |
+| `pnpm preview` | Serves the build |
+| `pnpm check` | Checks the types |
+| `pnpm lint` | Lints the code |
+| `pnpm test` | Runs the unit tests |
+| `pnpm run pages` | Checks, builds and publishes to the `gh-pages` branch |
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `src/data/` | The site's text: jobs, projects, clients and services |
+| `src/components/` | Page sections |
+| `src/client/` | Animations and other browser code |
+| `src/pages/` | Routes |
 
 ## Writing a post
 
@@ -32,3 +73,7 @@ Each post is a folder in `src/content/blog/`. The folder name is the address: `s
 4. Set `draft: false` when the post is ready.
 
 To add a translation, put `az.md` or `ru.md` next to `index.md`, with the same front matter in that language. It appears at `/blog/<slug>/az/` or `/blog/<slug>/ru/`, and every version links to the others. A translation shows only while its original is published.
+
+## License
+
+[MIT](LICENSE.md)
