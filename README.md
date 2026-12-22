@@ -74,4 +74,4 @@ To add a translation, put `az.md` or `ru.md` next to `index.md`, with the same f
 
 ## License
 
-[MIT](LICENSE.md)
+Copyright (c) 2020-2026 Elshan Alkhabaz. All rights reserved. This code is public to read, not to reuse. See [LICENSE.md](LICENSE.md).
