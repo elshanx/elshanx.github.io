@@ -1,5 +1,5 @@
 <a href="https://elshanx.github.io">
-  <img src="docs/readme/hero.png" alt="Home page of the site: the words Better call Elshan in white on black, with a call button and a WhatsApp link">
+  <img src="docs/readme/site.webp" alt="A scroll through the site: the words Better call Elshan, the work timeline, the wall of websites, the blog and the front-end processor">
 </a>
 
 # elshanx.github.io
