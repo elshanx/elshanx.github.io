@@ -41,6 +41,12 @@ export function originalsNewestFirst<T extends PostEntry>(entries: T[]): T[] {
   return entries.filter((entry) => postVersion(entry).isOriginal).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 }
 
+export function nextPost<T extends PostEntry>(entries: T[], slug: string): T | undefined {
+  const posts = originalsNewestFirst(entries)
+  const index = posts.findIndex((post) => postVersion(post).slug === slug)
+  return posts.length > 1 ? posts[(index + 1) % posts.length] : undefined
+}
+
 export function versionsOf<T extends PostEntry>(entries: T[], slug: string): T[] {
   const rank = (entry: T): number => FILES.indexOf(parts(entry.id).file)
   return entries.filter((entry) => parts(entry.id).slug === slug).sort((a, b) => rank(a) - rank(b))

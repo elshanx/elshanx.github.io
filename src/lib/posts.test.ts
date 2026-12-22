@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { deepEqual, equal, throws } from 'node:assert/strict'
-import { originalsNewestFirst, postVersion, readingMinutes, versionsOf, visiblePosts } from './posts.ts'
+import { nextPost, originalsNewestFirst, postVersion, readingMinutes, versionsOf, visiblePosts } from './posts.ts'
 import type { PostEntry } from './posts.ts'
 import type { PostData } from './types.ts'
 
@@ -71,3 +71,12 @@ test('reading time is at least one minute', () => equal(readingMinutes(''), 1))
 test('200 words take one minute', () => equal(readingMinutes(words(200, 'word')), 1))
 test('201 words take two minutes', () => equal(readingMinutes(words(201, 'word')), 2))
 test('201 Cyrillic words take two minutes', () => equal(readingMinutes(words(201, 'слово')), 2))
+
+test('the next post is the one below it in the list, and the oldest goes back to the newest', () => {
+  const posts = [entry('old/index', { date: new Date('2026-12-01') }), entry('new/index', { date: new Date('2026-12-20') }), entry('new/az')]
+
+  equal(nextPost(posts, 'new')?.id, 'old/index')
+  equal(nextPost(posts, 'old')?.id, 'new/index')
+})
+
+test('a single post has no next post', () => equal(nextPost([entry('one/index')], 'one'), undefined))

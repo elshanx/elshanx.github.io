@@ -63,7 +63,7 @@
 .prose pre {
   overflow-x: auto;
   padding: 20px 24px;
-  background: var(--surface);
+  background: var(--surface) !important;
   font-size: var(--small);
   line-height: 1.5;
 }

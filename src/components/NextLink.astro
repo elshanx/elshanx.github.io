@@ -1,0 +1,83 @@
+---
+interface Props {
+  href: string
+  title: string
+  summary: string
+  label?: string
+  size?: 'display' | 'headline'
+  lang?: string
+}
+
+const { href, title, summary, label = 'Next', size = 'display', lang } = Astro.props
+const words = title.split(' ')
+const last = words.pop()
+---
+
+<nav class="next" aria-label={label}>
+  <a href={href}>
+    <span class:list={['title', size]}>
+      <span class="muted">{label}:</span>{' '}
+      <span lang={lang}>{words.join(' ')} <span class="end">{last}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></span></span>
+    </span>
+    <span class="summary muted" lang={lang}>{summary}</span>
+  </a>
+</nav>
+
+<style>
+  .next {
+    background: var(--surface);
+  }
+
+  .next a {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    padding: clamp(56px, 8vw, 120px) var(--edge);
+  }
+
+  .next a::after {
+    bottom: 0;
+    height: 3px;
+  }
+
+  .title {
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .display {
+    font-size: var(--display);
+  }
+
+  .headline {
+    max-width: 24ch;
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  .end {
+    white-space: nowrap;
+  }
+
+  svg {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-left: 0.25em;
+    transition: transform 400ms var(--ease);
+  }
+
+  .next a:is(:hover, :focus-visible) svg {
+    transform: translateX(0.15em);
+  }
+
+  .next a:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .summary {
+    max-width: 48ch;
+  }
+</style>

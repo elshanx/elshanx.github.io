@@ -4,9 +4,11 @@ import type { CollectionEntry } from 'astro:content'
 import { cardImage, image } from '../assets/images.ts'
 import { site } from '../data/site.ts'
 import Base from '../layouts/Base.astro'
+import NextLink from './NextLink.astro'
+import { published } from './published.ts'
 import RisingWords from './RisingWords.astro'
 import Trace from './Trace.astro'
-import { LANG_NAMES, postVersion, readingMinutes } from '../lib/posts.ts'
+import { LANG_NAMES, nextPost, postVersion, readingMinutes } from '../lib/posts.ts'
 import { withBreadcrumbs } from '../lib/page-schema.ts'
 import { postSchema } from '../lib/post-schema.ts'
 import { requireSite } from '../lib/site-url.ts'
@@ -23,6 +25,7 @@ const { entry, versions } = Astro.props
 const { title, description, date, topic } = entry.data
 const { Content } = await render(entry)
 const current = postVersion(entry)
+const next = nextPost(published, current.slug)
 const links = versions.map(postVersion)
 const absolute = (path: string): string => new URL(path, Astro.site).href
 const card = image('og/blog.png')
@@ -83,6 +86,7 @@ const alternates =
       <a class="link back" href="/blog/" lang="en">All posts</a>
     </article>
   </Trace>
+  {next && <NextLink href={postVersion(next).path} title={next.data.title} summary={next.data.description} label="Next post" size="headline" lang={next.data.lang} />}
 </Base>
 
 <style>
