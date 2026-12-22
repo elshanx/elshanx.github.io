@@ -8,6 +8,7 @@ Personal site of Elshan Alkhabaz, built with Astro.
 - `pnpm check` type-checks the project
 - `pnpm lint` lints it
 - `pnpm test` runs the unit tests
+- `pnpm run pages` checks, builds and publishes the site to https://elshanx.github.io
 
 ## Writing a post
 
