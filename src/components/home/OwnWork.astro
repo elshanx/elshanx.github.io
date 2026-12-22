@@ -29,7 +29,7 @@ const github = site.links.find(({ label }) => label === 'GitHub')
       shown.map(({ slug, title, media, note, links }, index) => (
         <figure data-reveal>
           {media.page ? (
-            <ScrollShot src={media.page} href={links[0]?.href ?? `/work/${slug}/`} sizes="(min-width: 768px) 44vw, 100vw" height="clamp(240px, 30vw, 440px)" />
+            <ScrollShot src={media.page} href={links[0]?.href ?? `/work/${slug}/`} sizes="(min-width: 1500px) 630px, (min-width: 768px) 42vw, calc(100vw - 40px)" height="clamp(240px, 30vw, 440px)" />
           ) : (
           <a class="shot" href={`/work/${slug}/`} aria-label={`${title} case study`}>
             {media.video ? (

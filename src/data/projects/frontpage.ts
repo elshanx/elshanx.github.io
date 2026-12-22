@@ -8,6 +8,10 @@ export const frontpage: Project = {
   summary: 'RSS and Atom reader with search, a ranked daily digest and full keyboard control.',
   stack: ['Next.js 16', 'Prisma 7', 'Better Auth', 'Tailwind 4'],
   inProgress: false,
+  search: {
+    title: 'frontpage: RSS and Atom reader · Elshan Alkhabaz',
+    description: 'frontpage is an RSS and Atom reader with search, a ranked daily digest and full keyboard control. Built with Next.js 16 and Prisma 7.',
+  },
   media: { image: 'work/frontpage.webp', alt: 'The frontpage feed in dark mode, with categories on the left and today’s articles', page: 'pages/frontpage.jpg' },
   links: [
     { label: 'Live app', href: 'https://frontpage-delta.vercel.app', display: 'frontpage-delta.vercel.app' },

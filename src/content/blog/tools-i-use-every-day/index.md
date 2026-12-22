@@ -1,5 +1,6 @@
 ---
 title: "I made Claude talk like an aircraft manual"
+searchTitle: "Claude Code and other AI tools I use every day"
 description: "The AI tools I use every day: Claude Code, Wispr Flow, Gemini and a few skills, plus the text file that makes the biggest difference."
 date: 2026-12-22T09:01:00Z
 topic: Tools

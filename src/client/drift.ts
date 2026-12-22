@@ -20,6 +20,14 @@ function bind(wall: HTMLElement) {
   })
 }
 
+function bindAfterLayout(wall: HTMLElement) {
+  const ready = new ResizeObserver(() => {
+    ready.disconnect()
+    bind(wall)
+  })
+  ready.observe(wall)
+}
+
 if (smooth && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  document.querySelectorAll<HTMLElement>('[data-drift]').forEach(bind)
+  document.querySelectorAll<HTMLElement>('[data-drift]').forEach(bindAfterLayout)
 }

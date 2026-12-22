@@ -19,10 +19,10 @@ interface Props {
 }
 
 const { project } = Astro.props
-const { title, summary, media, sections } = project
+const { title, summary, search, media, sections } = project
 const next = nextProject(project.slug)
 const { origin } = requireSite(Astro.site)
-const card = image(media.video ? 'og/home.png' : media.image)
+const card = image(media.card ?? media.image)
 const schema = withBreadcrumbs(
   projectSchema(project, site, origin, new URL(await cardImage(card), origin).href),
   [{ name: title, path: `/work/${project.slug}/` }],
@@ -30,7 +30,7 @@ const schema = withBreadcrumbs(
 )
 ---
 
-<Base title={`${title} case study · Elshan Alkhabaz`} description={summary} ogImage={card} schema={schema}>
+<Base title={search.title} description={search.description ?? summary} ogImage={card} schema={schema}>
   <article>
     <CaseIntro project={project} />
     <div class="section parts">

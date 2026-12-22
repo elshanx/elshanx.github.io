@@ -44,7 +44,7 @@ function styled(html: string): string {
     .replace(/\n\s*\n/g, '\n')
 }
 
-const title = between(/<meta property="og:title" content="/, '"').replace(` · ${site.fullName}`, '')
+const title = between(/<meta property="og:title" content="/, '"')
 const prose = styled(between(/<div class="prose"[^>]*>/, '<a class="link back"').replace(/<\/div>\s*$/, ''))
 const link = (href: string, label: string): string => `<a href="${href}" style="color:#dedede;text-decoration:underline">${label}</a>`
 const profile = (label: string): string => site.links.find((item) => item.label === label)?.href ?? HOME

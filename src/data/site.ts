@@ -10,6 +10,7 @@ export const site: Site = {
   blogTitle: 'Better read Elshan',
   role: 'Senior Software Engineer',
   intro: 'Senior Software Engineer in Baku. Web engineering & banking payments.',
+  bio: 'Elshan Alkhabaz is a senior software engineer in Baku, Azerbaijan, with six years of front-end experience, five of them in banking. At PASHA Bank he led the front end of the onboarding app for business clients and built the React component library that 20+ engineers use.',
   city: 'Baku',
   country: 'Azerbaijan',
   email,

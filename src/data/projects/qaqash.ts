@@ -8,7 +8,11 @@ export const qaqash: Project = {
   summary: 'A macOS notch companion for Claude Code and music. Allow or deny from the notch, see sessions on hover.',
   stack: ['Swift 6', 'SwiftUI', 'macOS'],
   inProgress: true,
-  media: { image: 'work/qaqash-poster.webp', alt: 'qaqash in the Mac notch', video: '/work/qaqash.mp4' },
+  search: {
+    title: 'qaqash: Claude Code companion for the Mac notch',
+    description: 'qaqash is a macOS notch companion for Claude Code and music, built with SwiftUI. Allow or deny from the notch and see sessions on hover.',
+  },
+  media: { image: 'work/qaqash-poster.webp', alt: 'qaqash in the Mac notch', video: '/work/qaqash.mp4', card: 'og/qaqash.png' },
   links: [{ label: 'Source', href: 'https://github.com/elshanx/qaqash', display: 'github.com/elshanx/qaqash' }],
   sections: [
     {

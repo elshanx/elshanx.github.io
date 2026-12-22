@@ -1,0 +1,37 @@
+.cv .block {
+  margin-top: clamp(72px, 8vw, 120px);
+}
+
+.cv h2 {
+  font-size: var(--statement);
+}
+
+.cv .entry {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 8px clamp(24px, 4vw, 64px);
+  margin-top: 40px;
+  break-inside: avoid;
+}
+
+.cv .pet {
+  margin-top: 20px;
+}
+
+.cv .entry > :last-child {
+  max-width: 66ch;
+}
+
+.cv .side {
+  padding-top: 0.35em;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+@media screen and (max-width: 767px) {
+  .cv .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

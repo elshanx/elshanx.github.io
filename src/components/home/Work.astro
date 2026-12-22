@@ -18,28 +18,19 @@ const columns = COLUMNS.map((shots) =>
     return client ? [{ ...client, shot }] : []
   }),
 )
-const seen = new Set<string>()
-const isFirst = (slug: string): boolean => !seen.has(slug) && Boolean(seen.add(slug))
+const link = (href: string, caseStudy?: string): { href: string; target?: string; rel?: string } =>
+  caseStudy ? { href: `/work/${caseStudy}/` } : { href, target: '_blank', rel: 'noopener' }
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <h2 id="work-title" data-reveal>Things I've built</h2>
-  <div class="wall" data-drift style={`--count: ${columns.length}`}>
+  <div class="wall" data-drift aria-hidden="true" style={`--count: ${columns.length}`}>
     {
       columns.map((pages) => (
         <div class="column">
           <div class="track">
-          {pages.map(({ slug, name, href, caseStudy, shot }) => {
-            const first = isFirst(slug)
-            return (
-            <a
-              href={caseStudy ? `/work/${caseStudy}/` : href}
-              target={caseStudy ? undefined : '_blank'}
-              rel={caseStudy ? undefined : 'noopener'}
-              aria-label={first ? name : undefined}
-              aria-hidden={first ? undefined : 'true'}
-              tabindex={first ? undefined : -1}
-            >
+          {pages.map(({ href, caseStudy, shot }) => (
+            <a {...link(href, caseStudy)} tabindex="-1">
               <Picture
                 src={image(`pages/${shot}.jpg`)}
                 formats={['avif', 'webp']}
@@ -49,13 +40,27 @@ const isFirst = (slug: string): boolean => !seen.has(slug) && Boolean(seen.add(s
                 alt=""
               />
             </a>
-            )
-          })}
+          ))}
           </div>
         </div>
       ))
     }
   </div>
+  <ul class="list">
+    {
+      clients.map(({ name, kind, role, href, caseStudy }) => (
+        <li data-reveal>
+          <h3>
+            <a class="link" {...link(href, caseStudy)}>
+              {name}
+            </a>
+          </h3>
+          <p>{kind}</p>
+          <p class="muted">{role}</p>
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
 <script>
@@ -91,6 +96,34 @@ const isFirst = (slug: string): boolean => !seen.has(slug) && Boolean(seen.add(s
     object-fit: cover;
     object-position: top;
     border-radius: var(--radius);
+  }
+
+  .list {
+    margin-top: clamp(40px, 4vw, 56px);
+    list-style: none;
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px clamp(24px, 4vw, 64px);
+    padding-block: 18px;
+    border-top: var(--rule);
+  }
+
+  .list li:last-child {
+    border-bottom: var(--rule);
+  }
+
+  h3 {
+    font-size: 1em;
+    font-weight: 500;
+  }
+
+  @media (max-width: 859px) {
+    .list li {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 1023px) {

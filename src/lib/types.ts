@@ -13,6 +13,7 @@ export interface Site {
   blogTitle: string
   role: string
   intro: string
+  bio: string
   city: string
   country: string
   email: string
@@ -40,6 +41,8 @@ export interface Tool {
 export interface ClientSite {
   slug: string
   name: string
+  kind: string
+  role: string
   summary: string
   href: string
   display: string
@@ -57,6 +60,8 @@ export interface Job {
   highlights: string[]
   stack: string[]
 }
+
+export type CvEntry = Pick<Job, 'company' | 'role' | 'place' | 'dates' | 'highlights'>
 
 export interface Service {
   name: string
@@ -88,13 +93,15 @@ export interface Project {
   summary: string
   stack: string[]
   inProgress: boolean
-  media: { image: string; alt: string; video?: string; page?: string }
+  search: { title: string; description?: string }
+  media: { image: string; alt: string; video?: string; page?: string; card?: string }
   links: ExternalLink[]
   sections: CaseSection[]
 }
 
 export interface PostData {
   title: string
+  searchTitle?: string
   description: string
   date: Date
   updated?: Date

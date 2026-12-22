@@ -4,18 +4,16 @@ import '../../../styles/tokens.css'
 import { Image } from 'astro:assets'
 import { image } from '../../../assets/images.ts'
 import { cards } from '../../../data/cards.ts'
+import type { Card } from '../../../data/cards.ts'
 
-interface Props {
-  headline: string
-  line: string
-}
+type Props = Card
 
 export function getStaticPaths(): { params: { name: string }; props: Props }[] {
   if (import.meta.env.PROD) return []
   return Object.entries(cards).map(([name, props]) => ({ params: { name }, props }))
 }
 
-const { headline, line } = Astro.props
+const { headline, line, picture } = Astro.props
 ---
 
 <!doctype html>
@@ -27,7 +25,13 @@ const { headline, line } = Astro.props
   </head>
   <body>
     <main class="card">
-      <Image src={image('portrait.jpg')} width={630} height={630} densities={[1, 2]} alt="" loading="eager" />
+      {
+        picture ? (
+          <img class="picture" src={image(picture).src} alt="" />
+        ) : (
+          <Image class="portrait" src={image('portrait.jpg')} width={630} height={630} densities={[1, 2]} alt="" loading="eager" />
+        )
+      }
       <p class="headline">{headline.split(' ').map((word) => <span>{word}</span>)}</p>
       <p class="line">
         {line}
@@ -55,7 +59,21 @@ const { headline, line } = Astro.props
         justify-content: space-between;
       }
 
-      img {
+      .picture {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1200px;
+        height: 474px;
+        mask-image: linear-gradient(#000 62%, transparent);
+      }
+
+      .card:has(.picture) {
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .portrait {
         position: absolute;
         top: 0;
         right: 0;

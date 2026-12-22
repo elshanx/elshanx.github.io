@@ -18,7 +18,7 @@ What I went with was a black page with a few bright things on it. The plan even 
 
 ## Claude wrote most of it
 
-I mostly asked for a few versions of something, picked one, and then asked for half of it to be taken out. A lot got taken out. There was a 3D laptop at the top that you could spin around with your mouse, and it lasted a few days. There was a big photo of me, which is also gone. For a while the project pages opened by growing out of their cards, and the only place that still happens is the card for [my CV](/cv/).
+I mostly asked for a few versions of something, picked one, and then asked for half of it to be taken out. A lot got taken out. There was a 3D laptop at the top that you could spin around with your mouse, and it lasted a few days. There was a big photo of me, which is also gone. For a while the [project pages](/work/qaqash/) opened by growing out of their cards, and the only place that still happens is the card for [my CV](/cv/).
 
 ## The horse
 

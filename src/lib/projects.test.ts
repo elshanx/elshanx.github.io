@@ -22,12 +22,12 @@ test('projectSlugs keeps content order', () => {
   deepEqual(projectSlugs(), ['dayaq', 'frontpage', 'qaqash'])
 })
 
-test('pet projects link to their source code', () => {
+test('pet projects link to their case study, or to their source code', () => {
   deepEqual(
     petProjects().map(({ name, href }) => [name, href]),
     [
-      ['qaqash', 'https://github.com/elshanx/qaqash'],
-      ['frontpage', 'https://github.com/elshanx/frontpage'],
+      ['qaqash', '/work/qaqash/'],
+      ['frontpage', '/work/frontpage/'],
       ['devports', 'https://github.com/elshanx/devports'],
       ['devclean', 'https://github.com/elshanx/devclean'],
       ['az-jobs-mcp', 'https://github.com/elshanx/az-jobs-mcp'],

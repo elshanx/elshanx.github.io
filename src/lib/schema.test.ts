@@ -28,8 +28,6 @@ test('person on the home page', () => {
   ok(sameAs.includes('https://www.linkedin.com/in/elshanx/'))
 })
 
-test('professional service on the home page', () => {
-  const service = byType('ProfessionalService')
-  equal(service?.telephone, '+994517986771')
-  deepEqual(service?.areaServed, ['Azerbaijan', 'Worldwide'])
+test('a personal site is not marked up as a local business', () => {
+  equal(byType('ProfessionalService'), undefined)
 })

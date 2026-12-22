@@ -1,9 +1,9 @@
-import type { Job } from '../lib/types.ts'
+import type { CvEntry, Job } from '../lib/types.ts'
 
-export const cvHeadline = 'Front-End Engineer · Banking & Payments · React, Angular, TypeScript'
+export const cvHeadline = 'Senior Software Engineer · Banking & Payments · React, Angular, TypeScript'
 
 export const cvSummary =
-  'Front-end engineer with 6 years of experience, 5 of them in banking: payment monitoring (AZIPS, SWIFT), anti-money-laundering reporting and onboarding platforms in React, Angular and TypeScript, plus Web3 checkout for an NFT marketplace.'
+  'Senior software engineer with 6 years of front-end experience, 5 of them in banking: payment monitoring (AZIPS, SWIFT), anti-money-laundering reporting and onboarding platforms in React, Angular and TypeScript, plus Web3 checkout for an NFT marketplace.'
 
 export const jobs: Job[] = [
   {
@@ -68,6 +68,20 @@ export const jobs: Job[] = [
     figure: { value: '20+', label: 'static sites' },
     stack: ['HTML5', 'CSS3', 'JavaScript', 'SEO'],
     highlights: ['Built 20+ responsive static websites with HTML5, CSS3 and JavaScript, and improved their search rankings with SEO.'],
+  },
+]
+
+export const freelance: CvEntry[] = [
+  {
+    company: 'DAYAQ',
+    role: 'Sole developer, freelance',
+    place: 'Home-care service, Azerbaijan',
+    dates: '2026 – present',
+    highlights: [
+      'Build and run the marketing site and admin with Next.js, Prisma and PostgreSQL: product plan, design implementation, back end, deploys and handover to the client.',
+      'Made the site in 3 languages (AZ, EN, RU), with an admin where the team publishes posts, news and vacancies without a developer.',
+      'Set up canonical URLs, hreflang links, JSON-LD and a sitemap for local search, and end-to-end tests with Playwright that run before each release.',
+    ],
   },
 ]
 

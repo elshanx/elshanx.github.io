@@ -4,6 +4,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'dayaq',
     name: 'DAYAQ',
+    kind: 'Home-care website and admin panel',
+    role: 'Built from zero, and I maintain it',
     summary: 'Home care in Baku. A site and admin panel in Azerbaijani, Russian and English.',
     href: 'https://www.dayag.az/',
     display: 'dayag.az',
@@ -13,6 +15,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'time-academy',
     name: 'Time Academy',
+    kind: 'English and IELTS course website',
+    role: 'Built from zero, and I maintain it',
     summary: 'English and IELTS courses, with real results of past students.',
     href: 'https://www.timeacademy.az/',
     display: 'timeacademy.az',
@@ -21,6 +25,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'diksiya',
     name: 'Diksiya Akademiyası',
+    kind: 'Speech and diction courses, sold online',
+    role: 'Built from zero, and I maintain it',
     summary: 'Speech and diction courses. Students pick a course and buy it on the site.',
     href: 'https://www.diksiya.az/',
     display: 'diksiya.az',
@@ -29,6 +35,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'winechain',
     name: 'WineChain',
+    kind: 'Wine NFT marketplace',
+    role: 'Front-end, in a team at Zazmic',
     summary: 'A wine NFT marketplace I built at Zazmic, where wineries sold bottles straight to collectors. It is no longer online.',
     href: 'https://zazmic.com/',
     display: 'zazmic.com',
@@ -36,6 +44,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'fll',
     name: 'FIRST LEGO League Azerbaijan',
+    kind: 'Robotics league website, 2023 season',
+    role: 'Built from zero',
     summary: 'The national robotics league site, live for the 2023 season. The league now uses firstlegoleague.org.',
     href: 'https://firstlegoleague.org/',
     display: 'firstlegoleague.org',
@@ -43,6 +53,8 @@ export const clients: ClientSite[] = [
   {
     slug: 'manual-terapiya',
     name: 'Manual Terapiya',
+    kind: 'Manual therapy center website',
+    role: 'Built from zero, and I maintain it',
     summary: 'A manual therapy center. Patients write to it on WhatsApp in one tap.',
     href: 'https://www.manualterapiya.az/',
     display: 'manualterapiya.az',

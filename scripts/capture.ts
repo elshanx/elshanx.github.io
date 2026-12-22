@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
 import { clients } from '../src/data/clients.ts'
 import type { ClientSite } from '../src/lib/types.ts'
 import { openBrowser } from './ab.ts'
@@ -45,7 +47,11 @@ try {
   browser.run('set', 'viewport', '1440', '900', '1')
   for (const client of captured) shoot(client, `src/assets/pages/${client.slug}.jpg`, '--full')
   browser.run('set', 'viewport', '390', '844', '2')
-  for (const client of captured) shoot(client, `src/assets/pages/${client.slug}-phone.jpg`, '--full')
+  for (const client of captured) {
+    const file = `src/assets/pages/${client.slug}-phone.jpg`
+    shoot(client, file, '--full')
+    writeFileSync(file, execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', 'crop=780:2440:0:0', '-q:v', '3', '-f', 'mjpeg', '-'], { maxBuffer: 1e8 }))
+  }
 } finally {
   browser.close()
 }

@@ -1,0 +1,64 @@
+---
+import type { CvEntry } from '../../lib/types.ts'
+
+interface Props {
+  id: string
+  title: string
+  entries: CvEntry[]
+}
+
+const { id, title, entries } = Astro.props
+---
+
+<section class="block" aria-labelledby={id}>
+  <h2 id={id} data-reveal>{title}</h2>
+  {
+    entries.map(({ company, role, place, dates, highlights }) => (
+      <section class="entry job" data-reveal>
+        <p class="side">
+          {dates}
+          <br />
+          {place}
+        </p>
+        <div>
+          <h3>{company}</h3>
+          <p class="role">{role}</p>
+          <ul>
+            {highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+</section>
+
+<style>
+  .job h3 {
+    font-family: var(--mono);
+    font-size: var(--heading);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .role {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: var(--small);
+  }
+
+  .job ul {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  li::marker {
+    color: var(--muted);
+  }
+</style>

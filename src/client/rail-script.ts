@@ -27,7 +27,12 @@ export const railScript = `(() => {
   }
   history.scrollRestoration = 'manual'
   addEventListener('pagehide', () => sessionStorage.setItem(key, String(scrollY)))
-  if (!(${RESTORING}) || restore()) settle()
+  const settleAfterLayout = () => {
+    const ready = new ResizeObserver(() => (ready.disconnect(), settle()))
+    ready.observe(pin)
+  }
+  if (!(${RESTORING})) settleAfterLayout()
+  else if (restore()) settle()
   else addEventListener('DOMContentLoaded', () => (restore(), settle()), { once: true })
   addEventListener('scroll', run, { passive: true })
   addEventListener('resize', run)
