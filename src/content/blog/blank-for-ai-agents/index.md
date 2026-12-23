@@ -16,7 +16,7 @@ If you were a person you'd never see it. As you scroll down, the sections fade i
 
 The text was always in the HTML, so a crawler that only reads the source was fine. The problem was anything that runs JavaScript like a browser but doesn't scroll like a person. To see what they see, I opened the page, didn't touch anything, and looked for elements that were nearly invisible. There were dozens.
 
-Lighthouse didn't catch it either. It has a category for AI agents now, and I had 100 in it the whole time.
+Lighthouse didn't catch it either. It has a category for AI agents now, and my site passed it the whole time.
 
 This is roughly what I had, and I think most sites with scroll animations have something like it:
 
