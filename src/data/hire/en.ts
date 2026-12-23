@@ -2,8 +2,8 @@ import type { HireCopy } from '../../lib/types.ts'
 
 export const hireEn: HireCopy = {
   path: '/hire/',
-  title: 'Freelance web developer in Baku · Elshan Alkhabaz',
-  description: 'Hire Elshan Alkhabaz, a freelance developer in Baku, to build websites, online orders and payments, admin panels, Mac apps and tools. Remote work is fine.',
+  title: 'Freelance web developer, remote · Elshan Alkhabaz',
+  description: 'Hire Elshan Alkhabaz, a freelance developer who works remotely, to build websites, online orders and payments, admin panels, Mac apps and tools.',
   headline: 'Better hire Elshan',
   intro: 'I build websites, online shops, systems for teams and Mac apps. You talk to me, and I write the code.',
   start: 'I can usually start right away, or within a week.',
