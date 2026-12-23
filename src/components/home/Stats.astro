@@ -1,4 +1,6 @@
 ---
+import { rollDigits } from '../../lib/roll.ts'
+
 const stats: { value: number; suffix: string; label: string }[] = [
   { value: 6, suffix: '', label: 'years building for the web' },
   { value: 5, suffix: '', label: 'years in banking' },
@@ -12,9 +14,10 @@ const stats: { value: number; suffix: string; label: string }[] = [
   {
     stats.map(({ value, suffix, label }) => (
       <div>
-        <dt data-count={value} data-suffix={suffix}>
-          {value}
-          {suffix}
+        <dt data-roll>
+          {rollDigits(value, suffix).map(({ char, before }, index) => (
+            <span class="digit" style={`--d: ${index}; --steps: ${before ? before.split('\n').length : 0}`}><span data-before={before}>{char}</span></span>
+          ))}
         </dt>
         <dd>{label}</dd>
       </div>
@@ -23,7 +26,7 @@ const stats: { value: number; suffix: string; label: string }[] = [
 </dl>
 
 <script>
-  import '../../client/count.ts'
+  import '../../client/roll.ts'
 </script>
 
 <style>
@@ -43,6 +46,38 @@ const stats: { value: number; suffix: string; label: string }[] = [
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.08em;
+  }
+
+  .digit {
+    display: inline-block;
+    height: 1em;
+    vertical-align: top;
+    clip-path: inset(0 -0.1em);
+  }
+
+  .digit > span {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .digit > span::before {
+    content: attr(data-before);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    white-space: pre;
+  }
+
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .digit > span {
+      transform: translateY(calc((var(--steps) + 1) * 1em));
+    }
+
+    .is-rolled .digit > span {
+      transform: none;
+      transition: transform calc(1100ms + var(--d) * 250ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms);
+    }
   }
 
   dd {
