@@ -30,6 +30,7 @@ export function poseRail(pin: HTMLElement): void {
   const insetY = (sheet.offsetHeight - first.offsetHeight) / 2
   sheet.style.visibility = shrink < 1 ? 'visible' : 'hidden'
   sheet.style.clipPath = `inset(${amount * insetY}px ${amount * insetX}px round ${amount * 2}px)`
+  pin.style.setProperty('--melt', `${clamp(shrink / 0.4) * 100}%`)
   rest.forEach((card, index) => {
     const arrive = ease(clamp((shrink - 0.5 - index * 0.05) / 0.25))
     card.style.translate = `${(1 - arrive) * 60}vw 0`

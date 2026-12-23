@@ -114,6 +114,12 @@ import { jobYears } from '../../lib/job-dates.ts'
     pointer-events: auto;
   }
 
+  @media (hover: none) {
+    .pin {
+      background: color-mix(in srgb, transparent var(--melt, 100%), var(--ink));
+    }
+  }
+
   @media (max-width: 767px) {
     .points {
       display: none;
