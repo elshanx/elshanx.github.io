@@ -1,7 +1,7 @@
 import { getImage } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 
-const files = import.meta.glob<{ default: ImageMetadata }>('./**/*.{jpg,png,webp}', { eager: true })
+const files = import.meta.glob<{ default: ImageMetadata }>('./**/*.{jpg,png,webp,avif}', { eager: true })
 
 export const hasImage = (key: string): boolean => `./${key}` in files
 

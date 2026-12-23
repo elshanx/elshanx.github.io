@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets'
+import { image } from '../../assets/images.ts'
+
+const finished = image('board/059.avif')
+const { width, height } = finished
+---
+
+<div class="board" data-board>
+  <Image src={finished} alt="" widths={[960, 1440, width]} sizes="(min-width: 1440px) 1440px, 100vw" quality={70} loading="lazy" />
+  <canvas width={width} height={height}></canvas>
+  <canvas width={width} height={height}></canvas>
+</div>
+
+<script>
+  import '../../client/board.ts'
+</script>
+
+<style>
+  .board {
+    position: relative;
+    isolation: isolate;
+    max-width: min(var(--content), 138svh);
+    margin-inline: auto;
+  }
+
+  .board :is(img, canvas) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    transform-origin: 0 0;
+    mix-blend-mode: plus-lighter;
+    will-change: transform, opacity;
+  }
+
+  .board[data-playing] canvas {
+    visibility: visible;
+  }
+
+  .board[data-playing] img {
+    visibility: hidden;
+  }
+</style>

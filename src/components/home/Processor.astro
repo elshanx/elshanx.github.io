@@ -1,10 +1,11 @@
 ---
+import Board from './Board.astro'
 import ProcessorDrawing from './ProcessorDrawing.astro'
-import { narrowBoard, wideBoard } from '../../data/processor.ts'
+import { narrowBoard } from '../../data/processor.ts'
 ---
 
 <div class="processor" aria-hidden="true">
-  <div class="wide"><ProcessorDrawing layout={wideBoard} textSize={16} nameSize={60} /></div>
+  <div class="wide"><Board /></div>
   <div class="narrow"><ProcessorDrawing layout={narrowBoard} textSize={12} nameSize={36} /></div>
 </div>
 
@@ -15,6 +16,10 @@ import { narrowBoard, wideBoard } from '../../data/processor.ts'
 <style>
   .processor {
     margin-top: calc(var(--section) * 0.75);
+  }
+
+  .wide {
+    padding-bottom: calc(var(--section) * 0.5);
   }
 
   .narrow {
