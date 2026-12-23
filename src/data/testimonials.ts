@@ -14,7 +14,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Orkhan Huseynli',
-    title: 'Software Engineer, Backend and Infrastructure',
+    title: 'Software Engineer, Xsolla',
     relation: 'Senior to Elshan, did not manage him directly',
     date: '2026-12-12',
     pull: 'He understands problems quickly and finds simple and effective ways to solve them.',
@@ -26,7 +26,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Galib Huseynzade',
-    title: 'Senior Software Engineer, FinTech',
+    title: 'Senior Software Engineer, Birbank',
     relation: 'Worked with Elshan on a different team',
     date: '2026-12-07',
     pull: 'He is reliable, detail-oriented, and always willing to support his colleagues.',
