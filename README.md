@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/41ccc2bd-66e7-46c3-b950-42025572a289
+https://github.com/user-attachments/assets/a9054784-59eb-419d-978f-339af2ceb64c
 
 # elshanx.github.io
 
