@@ -79,14 +79,26 @@ const suffix = site.handle.slice(first.length)
     opacity: 0;
   }
 
-  .mark:is(:hover, :focus-visible) .out {
+  .mark:focus-visible .out {
     grid-template-columns: 0fr;
     opacity: 0;
   }
 
-  .mark:is(:hover, :focus-visible) .in {
+  .mark:focus-visible .in {
     grid-template-columns: 1fr;
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .mark:hover .out {
+      grid-template-columns: 0fr;
+      opacity: 0;
+    }
+
+    .mark:hover .in {
+      grid-template-columns: 1fr;
+      opacity: 1;
+    }
   }
 
   ul {
