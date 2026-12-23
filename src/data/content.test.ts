@@ -34,9 +34,8 @@ test('four jobs, newest first, each with CV highlights', () => {
   ok(jobs.every(({ highlights }) => highlights.length > 0))
 })
 
-test('two recommendations of three paragraphs, each pull quote taken from the text', () => {
-  deepEqual(testimonials.map(({ name }) => name), ['Orkhan Huseynli', 'Galib Huseynzade'])
-  ok(testimonials.every(({ paragraphs }) => paragraphs.length === 3))
+test('three recommendations, newest first, each pull quote taken from the text', () => {
+  deepEqual(testimonials.map(({ name }) => name), ['Parvin Yagubzade', 'Orkhan Huseynli', 'Galib Huseynzade'])
   ok(testimonials.every(({ pull, paragraphs }) => paragraphs.some((paragraph) => paragraph.includes(pull))))
 })
 

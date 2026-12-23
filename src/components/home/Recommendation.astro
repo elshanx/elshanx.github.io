@@ -43,11 +43,14 @@ const { name, title, relation, date, pull, paragraphs } = Astro.props
   }
 
   .rec + .rec {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
     margin-top: clamp(96px, 11vw, 176px);
   }
 
-  .rec + .rec .said {
+  .rec:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  }
+
+  .rec:nth-child(even) .said {
     order: 1;
   }
 
@@ -103,11 +106,11 @@ const { name, title, relation, date, pull, paragraphs } = Astro.props
 
   @media (max-width: 767px) {
     .rec,
-    .rec + .rec {
+    .rec:nth-child(even) {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .rec + .rec .said {
+    .rec:nth-child(even) .said {
       order: 0;
     }
   }
