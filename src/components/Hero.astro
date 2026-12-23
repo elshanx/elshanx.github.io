@@ -55,6 +55,11 @@ import RisingWords from './RisingWords.astro'
   }
 
   @media (max-width: 767px) {
+    .hero {
+      min-height: calc(100lvh - 6rem);
+      padding-bottom: 10rem;
+    }
+
     .name {
       margin-top: 0.2em;
       font-size: calc((100vw - 2 * var(--edge)) / 4.25);
