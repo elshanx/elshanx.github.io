@@ -10,7 +10,7 @@ const { origin } = requireSite(Astro.site)
 const schema = withBreadcrumbs(profileSchema(site, origin), [{ name: 'CV', path: '/cv/' }], origin)
 ---
 
-<Base title="CV · Elshan Alkhabaz, senior software engineer" description="CV of Elshan Alkhabaz, senior software engineer in Baku. Six years of front-end, five in banking, with React, Angular and TypeScript." schema={schema}>
+<Base title="CV · Elshan Alkhabaz, senior software engineer" description="CV of Elshan Alkhabaz, senior software engineer in Baku. Six years of front-end, five in banking, with React, Next.js, Angular and TypeScript." schema={schema}>
   <script is:inline>
     if (sessionStorage.getItem('expand')) {
       sessionStorage.removeItem('expand')

@@ -1,9 +1,9 @@
 import type { CvEntry, Job } from '../lib/types.ts'
 
-export const cvHeadline = 'Senior Software Engineer · Banking & Payments · React, Angular, TypeScript'
+export const cvHeadline = 'Senior Software Engineer · Banking & Payments · React, Next.js, Angular, TypeScript'
 
 export const cvSummary =
-  'Senior software engineer with 6 years of front-end experience, 5 of them in banking: payment monitoring (AZIPS, SWIFT), anti-money-laundering reporting and onboarding platforms in React, Angular and TypeScript, plus Web3 checkout for an NFT marketplace.'
+  "Senior software engineer with 6 years of front-end experience, 5 of them in banking. I led the front end of PASHA Bank's business onboarding app and built the component library used by 20+ developers. Open to remote work and relocation."
 
 export const jobs: Job[] = [
   {
@@ -15,12 +15,12 @@ export const jobs: Job[] = [
     figure: { value: '80+', label: 'front-end repos' },
     stack: ['React', 'TypeScript', 'Module Federation', 'Storybook', 'Jest'],
     highlights: [
-      "Led front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online.",
-      "Migrated monolithic front-end apps to Micro Frontends with Webpack 5 Module Federation, and worked in most of the platform's 80+ repositories (2 host apps, 75+ MFEs) that share dependencies without version conflicts.",
+      "Led front-end development of the bank's digital onboarding app for SME and Corporate & Investment Banking (CIB) clients, so business clients can open accounts fully online, which replaced a branch visit and emails.",
+      'Built the "become a customer" sign-up flow, where business clients register with an ASAN İmza digital signature.',
+      'Migrated monolithic front-end apps to micro frontends with Webpack 5 Module Federation (2 host apps, 75+ micro frontends), so they share dependencies without version conflicts.',
       'Architected a React and TypeScript UI component library, documented in Storybook and used by all 20+ front-end developers.',
-      'Wrote multi-step onboarding forms in React and TypeScript, with client-side validation and REST API integration.',
-      'Wrote unit and integration tests with Jest and React Testing Library to keep code coverage at 80% or higher in every repository.',
-      'Reviewed code and set front-end standards for the team in Agile sprints with back-end, design and business teams.',
+      'Wrote multi-step sign-up forms in React and TypeScript, with ASAN İmza digital signature and REST APIs.',
+      'Set front-end standards, reviewed code, and wrote unit and integration tests with Jest and React Testing Library to keep coverage at 80% or higher in every repository.',
     ],
   },
   {
@@ -86,7 +86,7 @@ export const freelance: CvEntry[] = [
 ]
 
 export const skills: string[] = [
-  'TypeScript', 'JavaScript', 'React', 'React Hooks', 'Next.js', 'Angular', 'RxJS', 'Astro', 'React Native',
+  'TypeScript', 'JavaScript', 'React', 'React Hooks', 'Next.js', 'Angular', 'RxJS', 'Astro',
   'Redux', 'Redux Toolkit', 'Redux-Saga', 'Flux', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod', 'jQuery',
   'Micro Frontends', 'Module Federation', 'Webpack', 'Vite', 'Storybook',
   'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'Styled-components', 'Ant Design', 'Angular Material', 'Motion', 'Figma',
@@ -94,5 +94,6 @@ export const skills: string[] = [
   'PostgreSQL', 'Prisma', 'MongoDB', 'Mongoose', 'JWT', 'OAuth',
   'Jest', 'React Testing Library', 'Vitest', 'Playwright', 'Unit testing',
   'Git', 'GitHub', 'Bitbucket', 'GitHub Actions', 'CI/CD', 'Docker', 'Vercel', 'pnpm', 'Husky',
-  'Front-end development', 'Accessibility', 'Web performance', 'SEO', 'Internationalization (i18n)', 'Code review', 'Agile', 'Jira',
+  'Front-end development', 'Accessibility (WCAG)', 'Web performance', 'SEO', 'Internationalization (i18n)', 'Code review', 'Agile', 'Jira',
+  'Claude Code', 'Codex', 'GitHub Copilot', 'MCP',
 ]

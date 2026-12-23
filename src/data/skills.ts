@@ -5,7 +5,8 @@ const fullStack: string[] = [
   'NgRx', 'Redux', 'Zustand', 'TanStack Query', 'Express', 'NestJS', 'Fastify', 'REST APIs', 'GraphQL', 'tRPC',
   'WebSockets', 'PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'OAuth', 'JWT', 'Docker', 'AWS', 'Vercel', 'Git',
   'GitHub Actions', 'CI/CD', 'Vite', 'Webpack', 'pnpm', 'Jest', 'Vitest', 'Playwright', 'Cypress', 'Motion',
-  'React Native', 'Electron', 'Accessibility', 'Web performance', 'SEO', 'Figma',
+  'Electron', 'Accessibility', 'Web performance', 'SEO', 'Figma',
+  'Claude Code', 'Codex', 'GitHub Copilot', 'MCP',
 ]
 
 export const skills: string[] = [...new Set([...mine, ...fullStack])]

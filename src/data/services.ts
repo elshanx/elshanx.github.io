@@ -18,7 +18,7 @@ export const services: Service[] = [
   {
     name: 'Leading',
     problem: 'Business clients needed to open accounts online.',
-    work: 'I led the front-end of the onboarding app, with multi-step forms and validation.',
+    work: 'I led the front-end of the onboarding app, with multi-step forms and ASAN İmza digital signatures.',
     result: 'Accounts opened fully online',
     company: 'PASHA Bank',
   },
