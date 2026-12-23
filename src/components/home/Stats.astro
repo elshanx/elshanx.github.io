@@ -25,10 +25,6 @@ const stats: { value: number; suffix: string; label: string }[] = [
   }
 </dl>
 
-<script>
-  import '../../client/roll.ts'
-</script>
-
 <style>
   .stats {
     display: grid;
@@ -69,13 +65,12 @@ const stats: { value: number; suffix: string; label: string }[] = [
     white-space: pre;
   }
 
-  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .digit > span {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .is-waiting .digit > span {
       transform: translateY(calc((var(--steps) + 1) * 1em));
     }
 
-    .is-rolled .digit > span {
-      transform: none;
+    .is-in .digit > span {
       transition: transform calc(1100ms + var(--d) * 250ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms);
     }
   }

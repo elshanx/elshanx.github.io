@@ -42,6 +42,10 @@ button {
     animation: none;
   }
 
+  [data-reveal].is-waiting {
+    opacity: 0;
+  }
+
   [data-reveal].is-in {
     animation: reveal 900ms var(--ease) calc(var(--i, 0) * 70ms) backwards;
   }
@@ -62,8 +66,7 @@ button {
 
 @keyframes reveal {
   from {
-    opacity: 0.3;
-    filter: blur(8px);
-    transform: translateY(24px);
+    opacity: 0;
+    transform: translateY(32px);
   }
 }

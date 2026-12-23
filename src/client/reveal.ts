@@ -1,23 +1,29 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-const REACHED_SCREEN_EDGE = '100000px 0px 0px 0px'
+const BROWSER_BAR = 100
 
-function revealParts(): void {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      let step = 0
-      for (const { isIntersecting, target, boundingClientRect } of entries) {
-        if (!isIntersecting || !(target instanceof HTMLElement)) continue
-        observer.unobserve(target)
-        if (boundingClientRect.bottom <= 0) continue
-        target.style.setProperty('--i', String(step++))
-        target.classList.add('is-in')
-      }
-    },
-    { rootMargin: REACHED_SCREEN_EDGE },
-  )
-  for (const part of document.querySelectorAll('[data-reveal]')) {
-    if (part.getBoundingClientRect().top >= innerHeight) observer.observe(part)
+function revealOnScroll(selector: string, options: IntersectionObserverInit = {}): void {
+  const observer = new IntersectionObserver((entries) => {
+    let step = 0
+    for (const { isIntersecting, target, boundingClientRect } of entries) {
+      const isPassed = boundingClientRect.bottom <= 0
+      if ((!isIntersecting && !isPassed) || !(target instanceof HTMLElement)) continue
+      observer.unobserve(target)
+      target.classList.remove('is-waiting')
+      if (isPassed) continue
+      target.style.setProperty('--i', String(step++))
+      target.classList.add('is-in')
+    }
+  }, options)
+  for (const part of document.querySelectorAll(selector)) {
+    if (part.getBoundingClientRect().top < innerHeight + BROWSER_BAR) continue
+    part.classList.add('is-waiting')
+    observer.observe(part)
   }
 }
 
-if (!calm.matches) revealParts()
+function start(): void {
+  revealOnScroll('[data-reveal]')
+  revealOnScroll('[data-roll]', { rootMargin: '0px 0px -12% 0px', threshold: 0.6 })
+}
+
+if (!calm.matches) addEventListener('scroll', start, { once: true, passive: true })
