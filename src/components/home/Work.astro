@@ -29,7 +29,7 @@ const link = (href: string, caseStudy?: string): { href: string; target?: string
         <div class="column">
           <div class="track">
           {pages.map(({ href, caseStudy, shot }) => (
-            <a {...link(href, caseStudy)} tabindex="-1" data-phone={shot.endsWith('-phone')}>
+            <a {...link(href, caseStudy)} tabindex="-1" data-phone={shot.endsWith('-phone')} data-lead={shot === 'winechain'}>
               <Picture
                 src={image(`pages/${shot}.jpg`)}
                 formats={['avif', 'webp']}
@@ -150,8 +150,9 @@ const link = (href: string, caseStudy?: string): { href: string; target?: string
       display: none;
     }
 
-    .wall .column:first-child a:first-child {
+    .wall a[data-lead='true'] {
       grid-column: 1 / -1;
+      order: -1;
     }
 
     .wall :global(img) {
