@@ -1,5 +1,5 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-const BROWSER_BAR = 100
+const browserBar = matchMedia('(hover: none)').matches ? 100 : 0
 
 function revealOnScroll(selector: string, options: IntersectionObserverInit = {}): void {
   const observer = new IntersectionObserver((entries) => {
@@ -15,7 +15,7 @@ function revealOnScroll(selector: string, options: IntersectionObserverInit = {}
     }
   }, options)
   for (const part of document.querySelectorAll(selector)) {
-    if (part.getBoundingClientRect().top < innerHeight + BROWSER_BAR) continue
+    if (part.getBoundingClientRect().top < innerHeight + browserBar) continue
     part.classList.add('is-waiting')
     observer.observe(part)
   }
