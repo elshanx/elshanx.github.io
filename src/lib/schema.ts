@@ -8,7 +8,7 @@ export function jsonLd(data: Schema): string {
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
 
-export const personId = (origin: string): string => `${origin}/#person`
+const personId = (origin: string): string => `${origin}/#person`
 
 export function author(site: Site, origin: string): Schema {
   return { '@type': 'Person', '@id': personId(origin), name: site.fullName, jobTitle: site.role, url: `${origin}/` }

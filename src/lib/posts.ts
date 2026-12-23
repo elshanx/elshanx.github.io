@@ -8,7 +8,7 @@ export interface PostEntry {
   data: PostData
 }
 
-export interface PostVersion {
+interface PostVersion {
   slug: string
   lang: Lang
   isOriginal: boolean

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 
-export interface Browser {
+interface Browser {
   run(...args: string[]): string
   close(): void
 }

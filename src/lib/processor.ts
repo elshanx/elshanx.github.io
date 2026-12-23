@@ -28,7 +28,7 @@ export interface BoardLayout {
   holes: Point[]
 }
 
-export interface Wire {
+interface Wire {
   path: string
   start: number
   end: number
@@ -45,8 +45,8 @@ export interface Module {
 }
 
 const LEG = 7
-export const CHIP_LEG = 10
-export const FINGER = 46
+const CHIP_LEG = 10
+const FINGER = 46
 export const CHIP_ON = 0.58
 const INPUT_SPREAD = 0.2
 const INPUT_LENGTH = 0.34

@@ -1,0 +1,98 @@
+---
+interface Props {
+  cite: string
+  paragraphs: string[]
+}
+
+const { cite, paragraphs } = Astro.props
+---
+
+<details>
+  <summary>
+    <span class="sign" aria-hidden="true"></span>
+    Read it in full
+  </summary>
+  <blockquote class="full" {cite}>
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </blockquote>
+</details>
+
+<style>
+  details {
+    margin-top: clamp(24px, 2.5vw, 36px);
+    padding-left: calc(0.34 * clamp(2.25rem, 1rem + 4.2vw, 5rem));
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding-block: 8px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sign {
+    position: relative;
+    width: 11px;
+    height: 11px;
+  }
+
+  .sign::before,
+  .sign::after {
+    content: '';
+    position: absolute;
+    inset: 5px 0;
+    background: currentColor;
+  }
+
+  .sign::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .sign::after {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sign,
+    .sign::after {
+      transition: transform 480ms var(--ease);
+    }
+
+    details[open] .sign {
+      transform: rotate(180deg);
+    }
+
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 560ms var(--ease),
+        opacity 320ms var(--ease),
+        content-visibility 560ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  .full {
+    display: grid;
+    gap: 12px;
+    max-width: 62ch;
+    padding-top: 12px;
+  }
+</style>

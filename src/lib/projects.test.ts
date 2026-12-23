@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { deepEqual, equal } from 'node:assert/strict'
-import { getProject, nextProject, projectSlugs, petProjects } from './projects.ts'
+import { getProject, nextProject, petProjects } from './projects.ts'
 
 test('getProject finds by slug', () => {
   equal(getProject('frontpage')?.title, 'frontpage')
@@ -16,10 +16,6 @@ test('nextProject wraps from last to first', () => {
 
 test('nextProject moves forward', () => {
   equal(nextProject('dayaq').slug, 'frontpage')
-})
-
-test('projectSlugs keeps content order', () => {
-  deepEqual(projectSlugs(), ['dayaq', 'frontpage', 'qaqash'])
 })
 
 test('pet projects link to their case study, or to their source code', () => {

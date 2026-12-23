@@ -1,7 +1,7 @@
 export type Lang = 'en' | 'az' | 'ru'
 export type PageLang = Exclude<Lang, 'ru'>
 
-export interface ExternalLink {
+interface ExternalLink {
   label: string
   href: string
   display: string
@@ -83,7 +83,7 @@ export interface Offer {
   message: string
 }
 
-export interface SystemExample {
+interface SystemExample {
   name: string
   steps: [name: string, note: string][]
 }
@@ -120,7 +120,7 @@ export interface Testimonial {
   paragraphs: string[]
 }
 
-export interface CaseSection {
+interface CaseSection {
   heading: string
   paragraphs: string[]
 }

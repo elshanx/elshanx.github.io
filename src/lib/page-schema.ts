@@ -2,7 +2,7 @@ import type { PetProject, Project, Site } from './types.ts'
 import { author } from './schema.ts'
 import type { Schema } from './schema.ts'
 
-export interface Crumb {
+interface Crumb {
   name: string
   path: string
 }
@@ -21,7 +21,7 @@ export function withBreadcrumbs(schema: Schema, crumbs: Crumb[], origin: string)
   return { '@context': context, '@graph': [node, trail] }
 }
 
-export interface BlogEntry {
+interface BlogEntry {
   title: string
   path: string
   date: Date

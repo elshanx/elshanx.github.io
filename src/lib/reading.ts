@@ -1,6 +1,6 @@
 import { readingSeconds } from './posts.ts'
 
-export interface ReadingProgress {
+interface ReadingProgress {
   seconds: number
   parts: number[]
 }

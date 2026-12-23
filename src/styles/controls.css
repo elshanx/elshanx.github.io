@@ -1,0 +1,77 @@
+.skips {
+  position: absolute;
+  z-index: 10;
+  left: var(--edge);
+  top: 12px;
+}
+
+.skips .skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.skips .skip-link:focus-visible {
+  transform: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 26px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-control);
+}
+
+:is(.btn, button):hover {
+  background: var(--accent-hover);
+}
+
+:is(.btn, button):is(:active, [data-active]) {
+  background: var(--accent-press);
+}
+
+:is(.btn, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+:is(.btn, button):is(:disabled, [aria-disabled='true']) {
+  background: var(--disabled);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+a.link {
+  font-weight: 500;
+  border-bottom: 2px solid var(--muted);
+}
+
+a.link::after {
+  bottom: -2px;
+  height: 2px;
+  background: var(--ink);
+}
+
+@media (max-width: 319px) {
+  .btn {
+    padding-inline: 14px;
+    white-space: normal;
+  }
+}
