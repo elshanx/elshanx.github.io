@@ -3,8 +3,8 @@ import type { Testimonial } from '../lib/types.ts'
 export const testimonials: Testimonial[] = [
   {
     name: 'Parvin Yagubzade',
-    title: 'Software Engineer, Revolut',
-    relation: 'Worked with Elshan on the same team',
+    title: 'Software Engineer, now at Revolut',
+    relation: 'Worked with Elshan at PASHA Bank, on the same team',
     date: '2026-12-23',
     pull: 'His technical expertise and experience helped us move significantly faster',
     paragraphs: [
@@ -14,8 +14,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Orkhan Huseynli',
-    title: 'Software Engineer, Xsolla',
-    relation: 'Senior to Elshan, did not manage him directly',
+    title: 'Software Engineer, now at Xsolla',
+    relation: 'Senior to Elshan at PASHA Bank, did not manage him directly',
     date: '2026-12-12',
     pull: 'He understands problems quickly and finds simple and effective ways to solve them.',
     paragraphs: [
@@ -26,8 +26,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Galib Huseynzade',
-    title: 'Senior Software Engineer, Birbank',
-    relation: 'Worked with Elshan on a different team',
+    title: 'Senior Software Engineer, now at Birbank',
+    relation: 'Worked with Elshan at AccessBank, on a different team',
     date: '2026-12-07',
     pull: 'He is reliable, detail-oriented, and always willing to support his colleagues.',
     paragraphs: [
