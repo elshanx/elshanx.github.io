@@ -1,4 +1,5 @@
 import { analytics } from '../data/accounts.ts'
+import { applyOwnerChoice, isOwner } from './owner.ts'
 
 type Details = Record<string, string | number | boolean>
 
@@ -22,12 +23,15 @@ async function start(): Promise<void> {
     disable_surveys: true,
     disable_external_dependency_loading: true,
     advanced_disable_flags: true,
+    before_send: (event) => event && { ...event, properties: { ...event.properties, is_owner: isOwner() } },
   })
   send = (name, details) => void posthog.capture(name, details, { transport: 'sendBeacon' })
   waiting.splice(0).forEach(([name, details]) => send?.(name, details))
 }
 
 const isLiveSite = import.meta.env.PROD && location.origin === new URL(import.meta.env.SITE).origin
+
+applyOwnerChoice()
 
 if (isLiveSite && analytics.key) {
   const soon = (): void => void setTimeout(() => void start(), 200)

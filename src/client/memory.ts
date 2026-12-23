@@ -16,3 +16,4 @@ export function remember(key: string, value: string): void {
 
 export const READS = 'posts-read'
 export const INVITED = 'newsletter-invited'
+export const OWNER = 'owner'
