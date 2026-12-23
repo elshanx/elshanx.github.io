@@ -2,7 +2,7 @@ import type { HireCopy } from '../../lib/types.ts'
 
 export const hireAz: HireCopy = {
   path: '/hire/az/',
-  title: 'Saytların hazırlanması və avtomatlaşdırma, Bakı · Elshan Alkhabaz',
+  title: 'Sayt hazırlanması və avtomatlaşdırma · Elshan Alkhabaz',
   description: 'Bakıda frilans proqramçı. Sayt, onlayn mağaza, biznes üçün sistem, süni intellekt və Mac proqramları. WhatsApp-da yazın, danışaq.',
   headline: 'Elşənə zəng et',
   intro: 'Sayt, onlayn mağaza, biznesiniz üçün sistem və Mac proqramları yazıram. Mənimlə danışırsınız, işi də özüm görürəm.',

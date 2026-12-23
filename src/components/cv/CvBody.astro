@@ -5,10 +5,16 @@ import CvJobs from './CvJobs.astro'
 import Tags from '../Tags.astro'
 import { petProjects } from '../../lib/projects.ts'
 import '../../styles/cv.css'
+
+interface Props {
+  title: 'h1' | 'h2'
+}
+
+const { title } = Astro.props
 ---
 
 <article class="section cv">
-  <CvHeader />
+  <CvHeader {title} />
   <CvJobs id="cv-experience" title="Experience" entries={jobs} />
   <CvJobs id="cv-freelance" title="Freelance" entries={freelance} />
   <section class="block" aria-labelledby="cv-pet">

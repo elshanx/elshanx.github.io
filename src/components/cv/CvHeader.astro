@@ -4,6 +4,11 @@ import { site } from '../../data/site.ts'
 import { telHref } from '../../lib/contact.ts'
 import RisingWords from '../RisingWords.astro'
 
+interface Props {
+  title: 'h1' | 'h2'
+}
+
+const { title: Title } = Astro.props
 const bare = (href: string): string => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 const profiles = ['LinkedIn', 'GitHub', 'Telegram'].flatMap((label) =>
   site.links.filter((link) => link.label === label).map(({ href }) => ({ text: bare(href), href })),
@@ -17,7 +22,7 @@ const contacts: { text: string; href?: string }[] = [
 ---
 
 <header class="top">
-  <h1><RisingWords text={site.fullName} /></h1>
+  <Title><RisingWords text={site.fullName} /></Title>
   <a class="btn download" href="/cv.pdf" download="Elshan_Alkhabaz_CV.pdf" data-done="Downloading…"><span data-label>Download CV</span></a>
   <p class="headline" data-enter style="--i: 1">{cvHeadline}</p>
   <ul class="contacts" data-enter style="--i: 2">
@@ -33,7 +38,8 @@ const contacts: { text: string; href?: string }[] = [
     align-items: end;
   }
 
-  h1 {
+  h1,
+  h2 {
     font-family: var(--mono);
     font-size: var(--heading);
     font-weight: 500;
