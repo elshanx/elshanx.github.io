@@ -8,7 +8,7 @@ export interface Card {
   picture?: string
 }
 
-const address = 'elshanx.github.io'
+const address = 'elshanx.dev'
 
 export const cards: Record<'home' | 'hire-en' | 'hire-az' | 'blog' | 'qaqash', Card> = {
   home: { layout: 'board', headline: site.headline, line: `${site.role} in ${site.city}`, address },

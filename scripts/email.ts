@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { site } from '../src/data/site.ts'
 
-const HOME = 'https://elshanx.github.io'
+const HOME = 'https://elshanx.dev'
 const SANS = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"
 const MONO = 'font-family:Menlo,Consolas,monospace'
 const [slug, out = `${slug}.html`] = process.argv.slice(2)

@@ -1,9 +1,9 @@
 {
   "specVersion": "1.0",
-  "host": { "displayName": "Elshan Alkhabaz", "identifier": "elshanx.github.io" },
+  "host": { "displayName": "Elshan Alkhabaz", "identifier": "elshanx.dev" },
   "entries": [
     {
-      "identifier": "urn:air:elshanx.github.io:az-jobs-mcp",
+      "identifier": "urn:air:elshanx.dev:az-jobs-mcp",
       "displayName": "az-jobs-mcp",
       "type": "application/mcp-server-card+json",
       "url": "https://raw.githubusercontent.com/elshanx/az-jobs-mcp/main/server.json",

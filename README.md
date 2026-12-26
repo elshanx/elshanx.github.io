@@ -1,12 +1,12 @@
 https://github.com/user-attachments/assets/c75e24db-32b9-4b15-ace6-495d92477008
 
-# elshanx.github.io
+# elshanx.dev
 
 My portfolio: client websites, my own projects, work history and a blog. It is a static site built with Astro and hosted free on GitHub Pages.
 
-**[Open the site](https://elshanx.github.io)** · [CV](https://elshanx.github.io/cv/) · [LinkedIn](https://www.linkedin.com/in/elshanx/)
+**[Open the site](https://elshanx.dev)** · [CV](https://elshanx.dev/cv/) · [LinkedIn](https://www.linkedin.com/in/elshanx/)
 
-<a href="https://elshanx.github.io/#work">
+<a href="https://elshanx.dev/#work">
   <img src="docs/readme/work.jpg" alt="The client work wall: five columns of website screenshots, desktop and phone">
 </a>
 

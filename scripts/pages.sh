@@ -5,7 +5,7 @@ remote=${PAGES_REMOTE:-https://github.com/elshanx/elshanx.github.io.git}
 
 pnpm check
 pnpm test
-pnpm exec astro build --site https://elshanx.github.io
+pnpm exec astro build --site https://elshanx.dev
 
 if grep -rqF 'localhost:4321' dist; then
   echo 'dist still points to localhost' >&2
