@@ -20,7 +20,6 @@ const { cite, paragraphs } = Astro.props
 <style>
   details {
     margin-top: clamp(24px, 2.5vw, 36px);
-    padding-left: calc(0.34 * clamp(2.25rem, 1rem + 4.2vw, 5rem));
   }
 
   summary {
@@ -69,23 +68,15 @@ const { cite, paragraphs } = Astro.props
       transform: rotate(180deg);
     }
 
-    details {
-      interpolate-size: allow-keywords;
+    details[open] .full {
+      animation: open 480ms var(--ease);
     }
+  }
 
-    details::details-content {
-      block-size: 0;
-      overflow: clip;
+  @keyframes open {
+    from {
       opacity: 0;
-      transition:
-        block-size 560ms var(--ease),
-        opacity 320ms var(--ease),
-        content-visibility 560ms allow-discrete;
-    }
-
-    details[open]::details-content {
-      block-size: auto;
-      opacity: 1;
+      transform: translateY(-12px);
     }
   }
 

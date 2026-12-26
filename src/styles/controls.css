@@ -71,7 +71,17 @@ a.link::after {
 
 @media (max-width: 319px) {
   .btn {
-    padding-inline: 14px;
-    white-space: normal;
+    padding-inline: 10px;
+    font-size: 0.875rem;
+    letter-spacing: 0;
   }
+}
+
+.field:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.rail > .card:nth-child(odd) :is(.btn, a):focus-visible {
+  outline-color: var(--bg);
 }

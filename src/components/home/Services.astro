@@ -27,14 +27,20 @@ import { services } from '../../data/services.ts'
 </section>
 
 <style>
+  .claim,
+  li {
+    --columns: minmax(0, 0.62fr) minmax(0, 1.25fr) minmax(0, 1.5fr);
+  }
+
   .claim {
     display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    grid-template-columns: var(--columns);
     gap: 24px clamp(24px, 4vw, 64px);
     align-items: end;
   }
 
   h2 {
+    grid-column: span 2;
     font-size: clamp(2rem, 1rem + 3.4vw, 4rem);
     line-height: 1.03;
   }
@@ -53,7 +59,7 @@ import { services } from '../../data/services.ts'
 
   li {
     display: grid;
-    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.25fr) minmax(0, 1.5fr);
+    grid-template-columns: var(--columns);
     gap: 14px clamp(24px, 4vw, 64px);
     padding-block: clamp(26px, 2.8vw, 40px);
     border-top: var(--rule);
@@ -90,6 +96,10 @@ import { services } from '../../data/services.ts'
     .claim,
     li {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2 {
+      grid-column: auto;
     }
   }
 </style>

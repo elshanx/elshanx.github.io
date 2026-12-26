@@ -74,7 +74,7 @@ body {
   left: 0;
   width: 1200px;
   height: 474px;
-  mask-image: linear-gradient(#000 45%, transparent 78%);
+  mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 0.84) 53%, rgb(0 0 0 / 0.5) 61.5%, rgb(0 0 0 / 0.16) 70%, transparent 78%);
 }
 
 .board {
