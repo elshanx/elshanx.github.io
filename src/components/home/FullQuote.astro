@@ -68,15 +68,23 @@ const { cite, paragraphs } = Astro.props
       transform: rotate(180deg);
     }
 
-    details[open] .full {
-      animation: open 480ms var(--ease);
+    details {
+      interpolate-size: allow-keywords;
     }
-  }
 
-  @keyframes open {
-    from {
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
       opacity: 0;
-      transform: translateY(-12px);
+      transition:
+        block-size 560ms var(--ease),
+        opacity 320ms var(--ease),
+        content-visibility 560ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
     }
   }
 
