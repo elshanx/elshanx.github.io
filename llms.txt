@@ -1,0 +1,32 @@
+# Elshan Alkhabaz
+
+> Elshan Alkhabaz is a senior software engineer in Baku, Azerbaijan, with six years of front-end experience, five of them in banking. At PASHA Bank he led the front end of the onboarding app for business clients and built the React component library that 20+ engineers use.
+
+I build websites, online shops, systems for teams and Mac apps. You talk to me, and I write the code. I can usually start right away, or within a week.
+
+## What I build
+
+- [Websites](https://elshanx.github.io/hire/#websites): For a clinic, a school, a restaurant or a company. It works well on phones, Google can read it, and it can be in more than one language.
+- [Online orders and payments](https://elshanx.github.io/hire/#orders): Your customers choose something and pay by card, or write to you on WhatsApp. All of it starts on your own site.
+- [Systems and admin panels](https://elshanx.github.io/hire/#systems): The screens your team works in every day, with accounts, permissions, reports and whatever still lives in Excel.
+- [Mac apps](https://elshanx.github.io/hire/#mac-apps): Native apps in Swift for the desktop, the menu bar or even the notch.
+- [Tools and automation](https://elshanx.github.io/hire/#tools): If somebody on your team does the same boring job every week, a small program can probably do it.
+
+## Pages
+
+- [Hire me](https://elshanx.github.io/hire/): services and how to start
+- [Hire me in Azerbaijani](https://elshanx.github.io/hire/az/): the same page in Azerbaijani
+- [CV](https://elshanx.github.io/cv/): experience and skills
+- [Blog](https://elshanx.github.io/blog/): posts about front-end work and tools
+
+## Contact
+
+- [Email](mailto:elshan.alkhabaz@icloud.com): elshan.alkhabaz@icloud.com
+- [GitHub](https://github.com/elshanx): @elshanx
+- [LinkedIn](https://www.linkedin.com/in/elshanx/): in/elshanx
+- [Telegram](https://t.me/elshanx): @elshanx
+- Phone and WhatsApp: +994 51 798 67 71
+
+## Tools for agents
+
+- [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp): MCP server that searches jobs, internships and companies on jobsearch.az and Glorri. Unofficial, no login or API key.

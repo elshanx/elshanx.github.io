@@ -1,0 +1,1 @@
+import{a as e,n as t,t as n}from"./analytics.CJ7ydR3j.js";for(let r of document.querySelectorAll(`[data-subscribe]`))r.addEventListener(`submit`,()=>{e(t,`subscribed`),n(`newsletter_subscribed`,{place:r.dataset.subscribe??``}),setTimeout(()=>{r.hidden=!0;let e=r.nextElementSibling;e&&(e.textContent=`Almost done. Open the email I just sent you and confirm.`)})});
