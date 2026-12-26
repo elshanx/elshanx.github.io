@@ -12,6 +12,7 @@ import RisingWords from './RisingWords.astro'
   <p class="act">
     <a class="btn" href={telHref(site.phone.digits)} data-done="Calling…"><span data-label>Call {site.phone.display}</span></a>
     <OutLink href={whatsappUrl(site.phone.digits)} label="WhatsApp" />
+    <OutLink href={site.booking} label="Book 20 minutes" />
   </p>
   <p class="intro">{site.intro}</p>
 </section>

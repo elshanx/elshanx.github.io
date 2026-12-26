@@ -18,6 +18,7 @@ export interface Site {
   city: string
   country: string
   email: string
+  booking: string
   phone: { display: string; digits: string }
   links: ExternalLink[]
   recommendationsUrl: string
@@ -96,6 +97,7 @@ export interface HireCopy {
   intro: string
   start: string
   write: string
+  book: string
   call: string
   hello: string
   opening: string

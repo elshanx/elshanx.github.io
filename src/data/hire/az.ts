@@ -9,6 +9,7 @@ export const hireAz: HireCopy = {
   start: 'Çox vaxt dərhal başlayıram, uzağı bir həftəyə.',
   write: 'WhatsApp-da yazın',
   call: 'Zəng edin',
+  book: '20 dəqiqə danışaq',
   hello: 'Salam Elşən, bir işim var.',
   opening: 'Açılır…',
   calling: 'Zəng edilir…',

@@ -9,6 +9,7 @@ export const hireEn: HireCopy = {
   start: 'I can usually start right away, or within a week.',
   write: 'Write on WhatsApp',
   call: 'Call',
+  book: 'Book 20 minutes',
   hello: 'Hi Elshan, I have a project for you.',
   opening: 'Opening…',
   calling: 'Calling…',

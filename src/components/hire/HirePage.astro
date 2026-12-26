@@ -1,6 +1,7 @@
 ---
 import { image } from '../../assets/images.ts'
 import { site } from '../../data/site.ts'
+import OutLink from '../OutLink.astro'
 import Base from '../../layouts/Base.astro'
 import { telHref, whatsappUrl } from '../../lib/contact.ts'
 import { hireSchema } from '../../lib/hire-schema.ts'
@@ -39,6 +40,7 @@ const schema = withBreadcrumbs(hireSchema(copy, lang, site, origin), [{ name: co
         <p class="act">
           <a class="btn" href={whatsappUrl(site.phone.digits, copy.hello)} target="_blank" rel="noopener" data-done={copy.opening}><span data-label>{copy.write}</span></a>
           <a class="link" href={telHref(site.phone.digits)} data-done={copy.calling}><span data-label>{copy.call} {site.phone.display}</span></a>
+          <OutLink href={site.booking} label={copy.book} done={copy.opening} />
         </p>
         <p class="muted start">{copy.start}</p>
         <p><a class="link" href={copy.other.path} hreflang={copy.other.lang} lang={copy.other.lang}>{copy.other.label}</a></p>

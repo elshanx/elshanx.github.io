@@ -14,6 +14,7 @@ export const site: Site = {
   city: 'Baku',
   country: 'Azerbaijan',
   email,
+  booking: 'https://cal.com/elshanx/20min',
   phone: { display: '+994 51 798 67 71', digits: '994517986771' },
   links: [
     { label: 'Email', href: `mailto:${email}`, display: email },
