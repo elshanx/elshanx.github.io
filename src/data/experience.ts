@@ -74,26 +74,73 @@ export const jobs: Job[] = [
 export const freelance: CvEntry[] = [
   {
     company: 'DAYAQ',
-    role: 'Sole developer, freelance',
+    role: 'Freelance developer',
     place: 'Home-care service, Azerbaijan',
     dates: '2026 – present',
     highlights: [
       'Build and run the marketing site and admin with Next.js, Prisma and PostgreSQL: product plan, design implementation, back end, deploys and handover to the client.',
       'Made the site in 3 languages (AZ, EN, RU), with an admin where the team publishes posts, news and vacancies without a developer.',
+      'Secured the admin with HttpOnly, Secure, SameSite session cookies, CSRF origin checks, role checks and rate limits on sign-in and job applications.',
+      'Added Content Security Policy, HSTS and anti-clickjacking headers, and server-side Zod validation of form data.',
       'Set up canonical URLs, hreflang links, JSON-LD and a sitemap for local search, and end-to-end tests with Playwright that run before each release.',
+    ],
+  },
+  {
+    company: 'FIRST LEGO League Azerbaijan',
+    role: 'Freelance developer',
+    place: 'Robotics league, Azerbaijan',
+    dates: '2022 – 2023',
+    highlights: [
+      'Built the national robotics league website from zero with Next.js, in Azerbaijani and English with next-i18next.',
+      'Built a role-based React dashboard where admins and team consultants manage teams and members, with email verification and password reset.',
+      'Wrote the Express and MongoDB API with JWT authentication, bcrypt password hashing and admin-only Excel export of all teams.',
+      'Secured the API with rate limiting, Helmet security headers and protection against NoSQL injection, XSS and parameter pollution.',
+    ],
+  },
+  {
+    company: 'Elal',
+    role: 'Freelance developer',
+    place: 'E-commerce marketplace, Azerbaijan',
+    dates: '2021 – 2022',
+    highlights: [
+      'Built the front end of an e-commerce marketplace with Next.js and TypeScript, where users list, request and save products.',
+      'Designed the data layer with Redux Toolkit Query: token-based authentication, request caching and automatic logout on expired sessions.',
+      'Implemented sign-up with one-time confirmation codes, schema-validated forms, debounced filters, drag-and-drop image upload and keyboard navigation.',
+    ],
+  },
+  {
+    company: 'Time Academy',
+    role: 'Freelance developer',
+    place: 'English and IELTS courses, Azerbaijan',
+    dates: '2021 – 2023',
+    highlights: [
+      'Built the course website from zero as a static site with Gatsby, React and styled-components.',
+      'Made the blog, alumni, certificates, reviews, team and service pages from Markdown and MDX content queried with GraphQL.',
+      'Improved search and speed with optimized responsive images, a sitemap, robots rules, page metadata and Google Analytics.',
+      'Kept the attack surface small with no server or database, and protected external links with noopener noreferrer.',
+    ],
+  },
+  {
+    company: 'Diksiya Akademiyası',
+    role: 'Freelance developer',
+    place: 'Speech and diction courses, Azerbaijan',
+    dates: '2021',
+    highlights: [
+      'Built a video course platform from zero with Next.js and Redux: course catalog, lesson pages and a personal course library.',
+      'Implemented registration, sign-in and password reset, course ratings and reviews, and instructor applications.',
     ],
   },
 ]
 
 export const skills: string[] = [
-  'TypeScript', 'JavaScript', 'React', 'React Hooks', 'Next.js', 'Angular', 'RxJS', 'Astro',
-  'Redux', 'Redux Toolkit', 'Redux-Saga', 'Flux', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod', 'jQuery',
+  'TypeScript', 'JavaScript', 'React', 'React Hooks', 'Next.js', 'Angular', 'RxJS', 'Astro', 'Gatsby',
+  'Redux', 'Redux Toolkit', 'RTK Query', 'Redux-Saga', 'Flux', 'Zustand', 'TanStack Query', 'React Hook Form', 'Formik', 'Zod', 'Yup', 'jQuery',
   'Micro Frontends', 'Module Federation', 'Webpack', 'Vite', 'Storybook',
-  'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'Styled-components', 'Ant Design', 'Angular Material', 'Motion', 'Figma',
-  'Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets', 'Socket.IO', 'SignalR', 'Web3.js',
+  'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS', 'shadcn/ui', 'Styled-components', 'Ant Design', 'Angular Material', 'Material UI', 'Motion', 'Figma',
+  'Node.js', 'Express', 'NestJS', 'REST APIs', 'GraphQL', 'WebSockets', 'Socket.IO', 'SignalR', 'Web3.js',
   'PostgreSQL', 'Prisma', 'MongoDB', 'Mongoose', 'JWT', 'OAuth',
   'Jest', 'React Testing Library', 'Vitest', 'Playwright', 'Unit testing',
   'Git', 'GitHub', 'Bitbucket', 'GitHub Actions', 'CI/CD', 'Docker', 'Vercel', 'pnpm', 'Husky',
-  'Front-end development', 'Accessibility (WCAG)', 'Web performance', 'SEO', 'Internationalization (i18n)', 'Code review', 'Agile', 'Jira',
+  'Front-end development', 'Accessibility (WCAG)', 'Web security (CSRF, CSP, XSS)', 'Web performance', 'SEO', 'Internationalization (i18n)', 'Code review', 'Agile', 'Jira',
   'Claude Code', 'Codex', 'GitHub Copilot', 'MCP',
 ]
