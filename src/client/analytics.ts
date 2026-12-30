@@ -12,13 +12,15 @@ export function track(name: string, details: Details = {}): void {
 }
 
 async function start(): Promise<void> {
-  const { default: posthog } = await import('posthog-js')
+  const [{ default: posthog }] = await Promise.all([import('posthog-js'), import('posthog-js/dist/web-vitals')])
   posthog.init(analytics.key, {
     api_host: analytics.host,
+    ui_host: 'https://eu.posthog.com',
     defaults: '2026-08-30',
     cookieless_mode: 'always',
     person_profiles: 'never',
     capture_pageleave: true,
+    capture_performance: { web_vitals: true, web_vitals_attribution: false },
     disable_session_recording: true,
     disable_surveys: true,
     disable_external_dependency_loading: true,
