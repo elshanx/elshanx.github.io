@@ -1,4 +1,5 @@
 import { analytics } from '../data/accounts.ts'
+import { looksAutomated } from '../lib/automated.ts'
 import { applyOwnerChoice, isOwner } from './owner.ts'
 
 type Details = Record<string, string | number | boolean>
@@ -13,6 +14,7 @@ export function track(name: string, details: Details = {}): void {
 
 async function start(): Promise<void> {
   const [{ default: posthog }] = await Promise.all([import('posthog-js'), import('posthog-js/dist/web-vitals')])
+  const is_automated = looksAutomated({ innerWidth, innerHeight, outerWidth, screenHeight: screen.height })
   posthog.init(analytics.key, {
     api_host: analytics.host,
     ui_host: 'https://eu.posthog.com',
@@ -25,7 +27,7 @@ async function start(): Promise<void> {
     disable_surveys: true,
     disable_external_dependency_loading: true,
     advanced_disable_flags: true,
-    before_send: (event) => event && { ...event, properties: { ...event.properties, is_owner: isOwner() } },
+    before_send: (event) => event && { ...event, properties: { ...event.properties, is_owner: isOwner(), is_automated } },
   })
   send = (name, details) => void posthog.capture(name, details, { transport: 'sendBeacon' })
   waiting.splice(0).forEach(([name, details]) => send?.(name, details))
