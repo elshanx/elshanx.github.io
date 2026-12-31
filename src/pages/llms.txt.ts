@@ -30,7 +30,8 @@ ${profile.links.map(({ label, href, display }) => `- [${label}](${href}): ${disp
 
 ## Tools for agents
 
-- [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp): MCP server that searches jobs, internships and companies on jobsearch.az and Glorri. Unofficial, no login or API key.
+- [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp): MCP server that searches jobs on jobsearch.az, Glorri, Staffy and SmartJob. Unofficial, no login or API key.
+- [az-jobs](https://az-jobs-chat.netlify.app): web app on top of the server that answers job questions from jobsearch.az
 `
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

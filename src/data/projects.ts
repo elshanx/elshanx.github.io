@@ -1,9 +1,10 @@
 import type { PetProject, Project, Tool } from '../lib/types.ts'
+import { azJobs } from './projects/az-jobs.ts'
 import { dayaq } from './projects/dayaq.ts'
 import { frontpage } from './projects/frontpage.ts'
 import { qaqash } from './projects/qaqash.ts'
 
-export const projects: Project[] = [dayaq, frontpage, qaqash]
+export const projects: Project[] = [dayaq, frontpage, azJobs, qaqash]
 
 export const tools: Tool[] = [
   {
@@ -25,12 +26,6 @@ export const tools: Tool[] = [
 ]
 
 export const repos: PetProject[] = [
-  {
-    name: 'az-jobs-mcp',
-    href: 'https://github.com/elshanx/az-jobs-mcp',
-    summary: 'MCP server that lets AI assistants search jobs, internships and companies on jobsearch.az and Glorri.',
-    stack: 'TypeScript, MCP, npm',
-  },
   {
     name: 'chronosphere',
     href: 'https://github.com/elshanx/chronosphere',

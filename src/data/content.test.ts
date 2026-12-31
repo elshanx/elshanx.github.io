@@ -45,7 +45,7 @@ test('every service names a company from the experience list', () => {
 })
 
 test('case studies keep their order, only qaqash is in progress, DAYAQ links dayag.az', () => {
-  deepEqual(projects.map(({ slug }) => slug), ['dayaq', 'frontpage', 'qaqash'])
+  deepEqual(projects.map(({ slug }) => slug), ['dayaq', 'frontpage', 'az-jobs', 'qaqash'])
   deepEqual(projects.filter(({ inProgress }) => inProgress).map(({ slug }) => slug), ['qaqash'])
   equal(projects[0].links[0].href, 'https://www.dayag.az/')
 })

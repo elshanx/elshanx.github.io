@@ -11,7 +11,7 @@ export function nextProject(slug: string): Project {
 }
 
 export function petProjects(): PetProject[] {
-  const own = ['qaqash', 'frontpage'].flatMap((slug) => getProject(slug) ?? [])
+  const own = ['qaqash', 'frontpage', 'az-jobs'].flatMap((slug) => getProject(slug) ?? [])
   return [
     ...own.map(({ slug, title, summary, stack }) => ({
       name: title,

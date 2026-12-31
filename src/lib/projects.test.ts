@@ -24,9 +24,9 @@ test('pet projects link to their case study, or to their source code', () => {
     [
       ['qaqash', '/work/qaqash/'],
       ['frontpage', '/work/frontpage/'],
+      ['az-jobs', '/work/az-jobs/'],
       ['devports', 'https://github.com/elshanx/devports'],
       ['devclean', 'https://github.com/elshanx/devclean'],
-      ['az-jobs-mcp', 'https://github.com/elshanx/az-jobs-mcp'],
       ['chronosphere', 'https://github.com/elshanx/chronosphere'],
       ['portfolio', 'https://github.com/elshanx/elshanx.github.io'],
     ],
