@@ -1,0 +1,1 @@
+var e=matchMedia(`(prefers-reduced-motion: no-preference)`);for(let t of document.querySelectorAll(`video[data-clip]`))e.matches?new IntersectionObserver(([e])=>{e.isIntersecting?t.play().catch(()=>t.controls=!0):t.pause()},{threshold:.5}).observe(t):t.controls=!0;

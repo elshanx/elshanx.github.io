@@ -1,0 +1,14 @@
+{
+  "specVersion": "1.0",
+  "host": { "displayName": "Elshan Alkhabaz", "identifier": "elshanx.dev" },
+  "entries": [
+    {
+      "identifier": "urn:air:elshanx.dev:az-jobs-mcp",
+      "displayName": "az-jobs-mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://raw.githubusercontent.com/elshanx/az-jobs-mcp/main/server.json",
+      "description": "MCP server that searches jobs on the Azerbaijani job boards jobsearch.az, Glorri, Staffy and SmartJob. Unofficial, no login or API key.",
+      "representativeQueries": ["Find React jobs in Baku", "Show internship programs open now in Azerbaijan", "Which IT jobs in Baku show a salary?"]
+    }
+  ]
+}
